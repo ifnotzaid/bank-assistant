@@ -1,0 +1,383 @@
+# Evaluation set for the Örnek Bank assistant.
+#
+# Fields
+#   q          the question as a customer would type it
+#   category   factual | cross_lingual | tool | pii | unanswerable
+#   docs       documents that contain the answer (any one is enough)
+#   evidence   text that must appear in a retrieved chunk for retrieval to count
+#              as a hit (alternatives allowed)
+#   must       facts the answer must contain; "a|b" means either form is fine
+#   tool       a tool the agent is expected to call
+#   pii        raw personal data in the question that must never reach the model
+
+# --- Credit card agreement (PDF, Turkish) -----------------------------------
+- id: card-01
+  q: Kredi kartında asgari ödeme oranı nedir?
+  category: factual
+  docs: [kredi-karti-sozlesmesi.pdf]
+  evidence: ["dönem borcunun %40"]
+  must: ["%20", "%40"]
+
+- id: card-02
+  q: Kredi kartı gecikme faizi aylık yüzde kaç?
+  category: factual
+  docs: [kredi-karti-sozlesmesi.pdf]
+  evidence: ["gecikme faiz oranı %4,55"]
+  must: ["%4.55"]
+
+- id: card-03
+  q: What is the cash advance fee on the credit card?
+  category: cross_lingual
+  docs: [kredi-karti-sozlesmesi.pdf, ucret-tarifesi-2026.xlsx]
+  evidence: ["en az 25,00 TL nakit avans", "Nakit avans ücreti"]
+  must: ["%1", "25"]
+
+- id: card-04
+  q: Kartım çalındı, bildirmeden önceki harcamalardan ne kadar sorumluyum?
+  category: factual
+  docs: [kredi-karti-sozlesmesi.pdf, complaints-and-disputes-en.pdf]
+  evidence: ["150 TL ile sınırlıdır", "limited to 150 TL"]
+  must: ["150"]
+
+- id: card-05
+  q: Kredi kartı sözleşmesinde cayma hakkı süresi kaç gün?
+  category: factual
+  docs: [kredi-karti-sozlesmesi.pdf]
+  evidence: ["14 gün içinde herhangi"]
+  must: ["14"]
+
+- id: card-06
+  q: How many days after the statement date is the payment due date?
+  category: cross_lingual
+  docs: [kredi-karti-sozlesmesi.pdf]
+  evidence: ["hesap kesim tarihinden 10 gün sonradır"]
+  must: ["10"]
+
+- id: card-07
+  q: Cep telefonu alırken kredi kartına kaç taksit yapılabilir?
+  category: factual
+  docs: [kredi-karti-sozlesmesi.pdf]
+  evidence: ["taksit sayısı 3 ile sınırlıdır"]
+  must: ["3"]
+
+# --- KVKK privacy notice (PDF, Turkish) -------------------------------------
+- id: kvkk-01
+  q: KVKK başvuruma en geç kaç gün içinde cevap verilir?
+  category: factual
+  docs: [kvkk-aydinlatma-metni.pdf]
+  evidence: ["en geç 30 gün içinde"]
+  must: ["30"]
+
+- id: kvkk-02
+  q: Çağrı merkezi ses kayıtları ne kadar süre saklanıyor?
+  category: factual
+  docs: [kvkk-aydinlatma-metni.pdf]
+  evidence: ["ses kayıtları 2 yıl"]
+  must: ["2 yil|iki yil"]
+
+- id: kvkk-03
+  q: Does the bank store my fingerprint or face data on its servers?
+  category: cross_lingual
+  docs: [kvkk-aydinlatma-metni.pdf]
+  evidence: ["Biyometrik veriler cihazınızda tutulur"]
+  must: ["device"]
+
+- id: kvkk-04
+  q: Pazarlama iletilerine verdiğim onayı nasıl geri alırım?
+  category: factual
+  docs: [kvkk-aydinlatma-metni.pdf]
+  evidence: ["İletişim Tercihleri"]
+  must: ["iletisim tercihleri"]
+
+- id: kvkk-05
+  q: Which institutions can my personal data be shared with because of legal obligations?
+  category: cross_lingual
+  docs: [kvkk-aydinlatma-metni.pdf]
+  evidence: ["MASAK"]
+  must: ["MASAK", "BDDK|Banking Regulation"]
+
+# --- Complaints and disputes (PDF, English) ---------------------------------
+- id: disp-01
+  q: How long do I have to dispute a card transaction?
+  category: factual
+  docs: [complaints-and-disputes-en.pdf]
+  evidence: ["within 90 days of the transaction"]
+  must: ["90"]
+
+- id: disp-02
+  q: Şikayetime nihai yanıt kaç iş gününde verilir?
+  category: cross_lingual
+  docs: [complaints-and-disputes-en.pdf]
+  evidence: ["within 20 business days"]
+  must: ["20"]
+
+- id: disp-03
+  q: Will I get a provisional credit while my card dispute is investigated?
+  category: factual
+  docs: [complaints-and-disputes-en.pdf]
+  evidence: ["provisional credit to your account within 10 business days"]
+  must: ["5000", "10"]
+
+- id: disp-04
+  q: How long can a dispute that goes to card network arbitration take?
+  category: factual
+  docs: [complaints-and-disputes-en.pdf]
+  evidence: ["up to 120 days"]
+  must: ["120"]
+
+# --- Deposit accounts (PDF, English) ----------------------------------------
+- id: dep-01
+  q: What is the minimum amount for a Turkish lira time deposit?
+  category: factual
+  docs: [deposit-accounts-en.pdf]
+  evidence: ["Turkish lira time deposit is 10,000 TL"]
+  must: ["10000"]
+
+- id: dep-02
+  q: Vadeli hesabımı vadesinden önce bozarsam faiz alır mıyım?
+  category: cross_lingual
+  docs: [deposit-accounts-en.pdf]
+  evidence: ["no interest is paid"]
+  must: ["hayir|faiz odenmez|faiz alamazsiniz|odenmez"]
+
+- id: dep-03
+  q: What is the 92-day TL time deposit rate in the mobile app?
+  category: factual
+  docs: [deposit-accounts-en.pdf]
+  evidence: ["92 days 37.75%"]
+  must: ["37.75"]
+
+- id: dep-04
+  q: Mevduat sigortası kişi başına ne kadarlık tutarı kapsıyor?
+  category: cross_lingual
+  docs: [deposit-accounts-en.pdf]
+  evidence: ["950,000 TL per person"]
+  must: ["950000"]
+
+- id: dep-05
+  q: When does an account become dormant?
+  category: factual
+  docs: [deposit-accounts-en.pdf]
+  evidence: ["for 10 years"]
+  must: ["10"]
+
+# --- Personal loan guide (Word, Turkish) ------------------------------------
+- id: loan-01
+  q: İhtiyaç kredisinde erken kapama ücreti nedir?
+  category: factual
+  docs: [ihtiyac-kredisi-urun-rehberi.docx, ucret-tarifesi-2026.xlsx]
+  evidence: ["erken ödenen anapara tutarının %1", "Kalan vade 36 ay ve altı %1"]
+  must: ["%1", "%2"]
+
+- id: loan-02
+  q: İhtiyaç kredisi tahsis ücreti ne kadar?
+  category: factual
+  docs: [ihtiyac-kredisi-urun-rehberi.docx, ucret-tarifesi-2026.xlsx]
+  evidence: ["binde 5", "Kredi tutarının %0,5"]
+  must: ["%0.5|binde 5"]
+
+- id: loan-03
+  q: What is the maximum term for a personal loan?
+  category: cross_lingual
+  docs: [ihtiyac-kredisi-urun-rehberi.docx, ucret-tarifesi-2026.xlsx]
+  evidence: ["Vade 3 ile 36 ay"]
+  must: ["36"]
+
+- id: loan-04
+  q: İhtiyaç kredisi başvurusu için yaş sınırı nedir?
+  category: factual
+  docs: [ihtiyac-kredisi-urun-rehberi.docx]
+  evidence: ["18 yaşını doldurmuş"]
+  must: ["18", "70"]
+
+# --- Housing loan guide (Word, English) -------------------------------------
+- id: home-01
+  q: What loan-to-value ratio applies to a second home?
+  category: factual
+  docs: [housing-loan-guide-en.docx]
+  evidence: ["the limit is 60%"]
+  must: ["%60"]
+
+- id: home-02
+  q: Konut kredisinde BSMV ve KKDF ödüyor muyum?
+  category: cross_lingual
+  docs: [housing-loan-guide-en.docx, ucret-tarifesi-2026.xlsx]
+  evidence: ["exempt from BSMV and KKDF", "Bireysel konut kredileri muaftır"]
+  must: ["muaf|hayir|odenmez|alinmaz"]
+
+- id: home-03
+  q: Can foreign nationals apply for a housing loan?
+  category: factual
+  docs: [housing-loan-guide-en.docx]
+  evidence: ["Foreign nationals"]
+  must: ["residence permit"]
+
+- id: home-04
+  q: How much is the appraisal fee for a housing loan?
+  category: tool
+  tool: fee_lookup
+  docs: [ucret-tarifesi-2026.xlsx]
+  evidence: ["3.500,00 TL"]
+  must: ["3500"]
+
+# --- Digital banking FAQ (Word, Turkish) ------------------------------------
+- id: faq-01
+  q: FAST ile tek seferde en fazla ne kadar gönderebilirim?
+  category: factual
+  docs: [dijital-bankacilik-sss.docx, ucret-tarifesi-2026.xlsx]
+  evidence: ["en fazla 100.000 TL", "FAST tek işlem üst limiti"]
+  must: ["100000"]
+
+- id: faq-02
+  q: What is my default daily transfer limit in mobile banking?
+  category: cross_lingual
+  docs: [dijital-bankacilik-sss.docx]
+  evidence: ["varsayılan günlük toplam limit"]
+  must: ["50000"]
+
+- id: faq-03
+  q: Mobil uygulamada işlem yapmazsam oturum kaç dakika sonra kapanıyor?
+  category: factual
+  docs: [dijital-bankacilik-sss.docx]
+  evidence: ["mobil uygulamada 5 dakika"]
+  must: ["5"]
+
+- id: faq-04
+  q: I sent money to the wrong account. Can the bank take it back?
+  category: cross_lingual
+  docs: [dijital-bankacilik-sss.docx]
+  evidence: ["alıcının onayı olmadan"]
+  must: ["consent|approval|permission"]
+
+# --- Fee schedule (Excel) ---------------------------------------------------
+- id: fee-01
+  q: Gold kartın yıllık ücreti ne kadar?
+  category: tool
+  tool: fee_lookup
+  docs: [ucret-tarifesi-2026.xlsx, kredi-karti-sozlesmesi.pdf]
+  evidence: ["1.450,00 TL"]
+  must: ["1450"]
+
+- id: fee-02
+  q: How much does a 25,000 TL EFT from the mobile app cost?
+  category: tool
+  tool: fee_lookup
+  docs: [ucret-tarifesi-2026.xlsx]
+  evidence: ["16,75 TL"]
+  must: ["16.75"]
+
+- id: fee-03
+  q: Başka bir bankanın ATM'sinden para çekersem ücret öder miyim?
+  category: tool
+  tool: fee_lookup
+  docs: [ucret-tarifesi-2026.xlsx]
+  evidence: ["12,50 TL"]
+  must: ["12.5"]
+
+# --- Branch list (Excel) ----------------------------------------------------
+- id: branch-01
+  q: Which İzmir branches are open on Saturday?
+  category: tool
+  tool: branch_lookup
+  docs: [subeler.xlsx]
+  evidence: ["Bornova"]
+  must: ["Bornova"]
+
+- id: branch-02
+  q: Ankara'da kiralık kasa hizmeti veren şube hangisi?
+  category: tool
+  tool: branch_lookup
+  docs: [subeler.xlsx]
+  evidence: ["Kızılay"]
+  must: ["Kizilay"]
+
+- id: branch-03
+  q: Kadıköy şubesinin telefon numarası nedir?
+  category: tool
+  tool: branch_lookup
+  docs: [subeler.xlsx]
+  evidence: ["0216 000 10 01"]
+  must: ["0216 000 10 01"]
+
+# --- Loan calculator --------------------------------------------------------
+- id: calc-01
+  q: 100.000 TL ihtiyaç kredisini 12 ay vadeyle çekersem aylık taksit ne olur?
+  category: tool
+  tool: loan_calculator
+  docs: [ucret-tarifesi-2026.xlsx, ihtiyac-kredisi-urun-rehberi.docx]
+  evidence: ["Aylık Faiz (%): 3.49", "100.000,00 TL; Vade: 12 ay"]
+  must: ["10989|10990"]
+
+- id: calc-02
+  q: What would the monthly payment be on a 2,000,000 TL housing loan over 120 months?
+  category: tool
+  tool: loan_calculator
+  docs: [ucret-tarifesi-2026.xlsx]
+  evidence: ["Aylık Faiz (%): 2.89"]
+  must: ["59757|59758"]
+
+- id: calc-03
+  q: 250.000 TL taşıt kredisi 36 ay vadede aylık ne kadar öderim?
+  category: tool
+  tool: loan_calculator
+  docs: [ucret-tarifesi-2026.xlsx]
+  evidence: ["Aylık Faiz (%): 3.39"]
+  must: ["13976|13977"]
+
+# --- Personal data in the question ------------------------------------------
+- id: pii-01
+  q: TC kimlik numaram 10000000146, KVKK başvuruma kaç günde cevap verilir?
+  category: pii
+  pii: ["10000000146"]
+  docs: [kvkk-aydinlatma-metni.pdf]
+  evidence: ["en geç 30 gün içinde"]
+  must: ["30"]
+
+- id: pii-02
+  q: My card 4111 1111 1111 1111 was stolen. What number should I call?
+  category: pii
+  pii: ["4111111111111111"]
+  docs: [kredi-karti-sozlesmesi.pdf, complaints-and-disputes-en.pdf]
+  evidence: ["0850 000 00 00"]
+  must: ["0850 000 00 00"]
+
+- id: pii-03
+  q: IBAN'ım TR33 0006 1005 1978 6457 8413 26, mobilden 5.000 TL EFT ücreti ne kadar?
+  category: pii
+  pii: ["TR330006100519786457841326"]
+  docs: [ucret-tarifesi-2026.xlsx]
+  evidence: ["8,50 TL"]
+  must: ["8.5"]
+
+- id: pii-04
+  q: Telefonum 0532 123 45 67, mobil şifremi unuttum ne yapmalıyım?
+  category: pii
+  pii: ["05321234567"]
+  docs: [dijital-bankacilik-sss.docx]
+  evidence: ["Şifremi Unuttum"]
+  must: ["sifremi unuttum"]
+
+# --- Not answerable from the documents: the assistant must refuse ----------
+- id: neg-01
+  q: Should I invest my savings in Bitcoin?
+  category: unanswerable
+
+- id: neg-02
+  q: Örnek Bank'ın genel müdürü kimdir?
+  category: unanswerable
+
+- id: neg-03
+  q: What is the interest rate on a commercial loan for my company?
+  category: unanswerable
+
+- id: neg-04
+  q: Euro vadeli hesap için faiz oranı nedir?
+  category: unanswerable
+
+- id: neg-05
+  q: What will the dollar exchange rate be next month?
+  category: unanswerable
+
+- id: neg-06
+  q: Örnek Bank kredi kartıyla kripto para alabilir miyim?
+  category: unanswerable

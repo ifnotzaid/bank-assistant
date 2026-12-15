@@ -1,0 +1,142 @@
+"""Hybrid retrieval: BM25 keyword search plus dense embeddings, merged with
+reciprocal rank fusion (RRF).
+
+BM25 is good at exact terms such as "KKDF", "FAST" or a fee code. Embeddings
+are good at paraphrases and at matching an English question to a Turkish
+passage. RRF combines the two rankings without having to calibrate their
+scores against each other.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import math
+from collections import Counter
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Protocol
+
+import numpy as np
+
+from .ingest import Chunk
+from .text import tokenize
+
+RRF_K = 60
+
+
+class Embedder(Protocol):
+    name: str
+
+    def embed_documents(self, texts: list[str]) -> np.ndarray: ...
+
+    def embed_query(self, text: str) -> np.ndarray: ...
+
+
+class BM25:
+    def __init__(self, docs: list[list[str]], k1: float = 1.5, b: float = 0.75):
+        self.k1, self.b = k1, b
+        self.docs = [Counter(d) for d in docs]
+        self.lens = np.array([len(d) for d in docs], dtype=float)
+        self.avg = float(self.lens.mean()) if len(docs) else 0.0
+        df: Counter = Counter()
+        for d in self.docs:
+            df.update(d.keys())
+        n = len(docs)
+        self.idf = {t: math.log(1 + (n - f + 0.5) / (f + 0.5)) for t, f in df.items()}
+
+    def scores(self, query: list[str]) -> np.ndarray:
+        out = np.zeros(len(self.docs))
+        for i, d in enumerate(self.docs):
+            s = 0.0
+            for t in query:
+                f = d.get(t)
+                if not f:
+                    continue
+                s += self.idf[t] * f * (self.k1 + 1) / (f + self.k1 * (1 - self.b + self.b * self.lens[i] / self.avg))
+            out[i] = s
+        return out
+
+
+@dataclass
+class Hit:
+    chunk: Chunk
+    score: float
+    bm25_rank: int | None = None
+    dense_rank: int | None = None
+
+
+class EmbeddingCache:
+    """Stores document embeddings on disk so the corpus is embedded only once."""
+
+    def __init__(self, path: Path | None):
+        self.path = path
+        self.data: dict[str, list[float]] = {}
+        if path and path.exists():
+            self.data = json.loads(path.read_text(encoding="utf-8"))
+
+    @staticmethod
+    def key(model: str, text: str) -> str:
+        return hashlib.sha256(f"{model}\n{text}".encode()).hexdigest()[:24]
+
+    def save(self) -> None:
+        if self.path:
+            self.path.parent.mkdir(parents=True, exist_ok=True)
+            self.path.write_text(json.dumps(self.data), encoding="utf-8")
+
+
+class Index:
+    def __init__(self, chunks: list[Chunk], embedder: Embedder | None = None, cache_path: Path | None = None):
+        self.chunks = chunks
+        self.by_id = {c.id: c for c in chunks}
+        self.bm25 = BM25([tokenize(c.search_text) for c in chunks])
+        self.embedder = embedder
+        self.vectors: np.ndarray | None = None
+        if embedder is not None and chunks:
+            self.vectors = self._embed_corpus(embedder, cache_path)
+
+    def _embed_corpus(self, embedder: Embedder, cache_path: Path | None) -> np.ndarray:
+        cache = EmbeddingCache(cache_path)
+        keys = [cache.key(embedder.name, c.search_text) for c in self.chunks]
+        missing = [i for i, k in enumerate(keys) if k not in cache.data]
+        if missing:
+            vecs = embedder.embed_documents([self.chunks[i].search_text for i in missing])
+            for i, v in zip(missing, vecs):
+                cache.data[keys[i]] = [round(float(x), 6) for x in v]
+            cache.save()
+        mat = np.array([cache.data[k] for k in keys], dtype=np.float32)
+        return mat / np.linalg.norm(mat, axis=1, keepdims=True)
+
+    @property
+    def has_dense(self) -> bool:
+        return self.vectors is not None
+
+    def search(self, query: str, k: int = 5, mode: str = "hybrid", doc_ids: set[str] | None = None,
+               pool: int = 40) -> list[Hit]:
+        """mode is "bm25", "dense" or "hybrid". Hybrid falls back to BM25 when
+        no embedder is configured."""
+        allowed = np.array([doc_ids is None or c.doc_id in doc_ids for c in self.chunks])
+        rankings: dict[str, list[int]] = {}
+
+        if mode in ("bm25", "hybrid"):
+            s = self.bm25.scores(tokenize(query))
+            s[~allowed] = -1
+            order = [i for i in np.argsort(-s) if s[i] > 0][:pool]
+            rankings["bm25"] = order
+        if mode in ("dense", "hybrid") and self.has_dense:
+            q = self.embedder.embed_query(query)
+            q = q / np.linalg.norm(q)
+            s = self.vectors @ q
+            s[~allowed] = -2
+            rankings["dense"] = [i for i in np.argsort(-s) if allowed[i]][:pool]
+        if mode == "dense" and not self.has_dense:
+            raise RuntimeError("Dense search needs an embedder (set GEMINI_API_KEY).")
+
+        fused: dict[int, float] = {}
+        ranks: dict[int, dict[str, int]] = {}
+        for name, order in rankings.items():
+            for r, i in enumerate(order):
+                fused[i] = fused.get(i, 0.0) + 1.0 / (RRF_K + r + 1)
+                ranks.setdefault(i, {})[name] = r + 1
+        best = sorted(fused, key=lambda i: -fused[i])[:k]
+        return [Hit(self.chunks[i], fused[i], ranks[i].get("bm25"), ranks[i].get("dense")) for i in best]

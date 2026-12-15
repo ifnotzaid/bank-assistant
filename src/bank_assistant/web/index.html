@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Örnek Bank · Document Assistant</title>
+  <link rel="stylesheet" href="/static/app.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%2316324f'/><path d='M8 13l8-5 8 5M10 14v8M16 14v8M22 14v8M7 24h18' stroke='white' stroke-width='2' fill='none' stroke-linecap='round'/></svg>">
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">
+          <svg viewBox="0 0 32 32"><path d="M8 13l8-5 8 5M10 14v8M16 14v8M22 14v8M7 24h18" /></svg>
+        </div>
+        <div>
+          <div class="brand-name">Örnek Bank</div>
+          <div class="brand-sub">Document Assistant</div>
+        </div>
+      </div>
+
+      <div class="status" id="status">
+        <span class="dot"></span><span id="status-text">Connecting…</span>
+      </div>
+
+      <section>
+        <h2>Documents</h2>
+        <ul class="docs" id="docs"></ul>
+        <p class="note">All documents are synthetic and belong to a fictional bank.</p>
+      </section>
+
+      <section>
+        <h2>Try asking</h2>
+        <div class="examples" id="examples"></div>
+      </section>
+    </aside>
+
+    <main class="chat">
+      <header class="chat-head">
+        <div>
+          <h1>Ask about cards, loans, fees and branches</h1>
+          <p>Answers come only from the bank's documents and cite the page, section or table row they used.</p>
+        </div>
+        <button class="ghost" id="clear" title="Start a new conversation">New chat</button>
+      </header>
+
+      <div class="messages" id="messages">
+        <div class="empty" id="empty">
+          <div class="empty-icon">
+            <svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg>
+          </div>
+          <p>Ask a question in Turkish or English.</p>
+          <p class="muted">Personal data such as T.C. kimlik numbers, IBANs and card numbers is masked before the question is sent to the model.</p>
+        </div>
+      </div>
+
+      <form class="composer" id="composer">
+        <textarea id="input" rows="1" placeholder="Ask a question…" maxlength="2000"></textarea>
+        <button type="submit" id="send" aria-label="Send">
+          <svg viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-2-7z"/></svg>
+        </button>
+      </form>
+    </main>
+
+    <aside class="source-panel" id="source-panel" aria-hidden="true">
+      <div class="source-head">
+        <div>
+          <div class="source-kicker" id="src-kicker"></div>
+          <div class="source-title" id="src-title"></div>
+          <div class="source-loc" id="src-loc"></div>
+        </div>
+        <button class="ghost icon" id="src-close" aria-label="Close">✕</button>
+      </div>
+      <div class="source-body" id="src-body"></div>
+      <a class="source-file" id="src-file" target="_blank" rel="noopener">Open original file</a>
+    </aside>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
