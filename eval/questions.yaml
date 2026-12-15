@@ -138,7 +138,7 @@
   category: cross_lingual
   docs: [deposit-accounts-en.pdf]
   evidence: ["no interest is paid"]
-  must: ["hayir|faiz odenmez|faiz alamazsiniz|odenmez"]
+  must: ["hayir|faiz odenmez|faiz alamazsiniz|odenmez|faiz odemesi yapilmaz"]
 
 - id: dep-03
   q: What is the 92-day TL time deposit rate in the mobile app?

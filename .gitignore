@@ -6,3 +6,4 @@ __pycache__/
 data/index/
 logs/
 eval/runs/
+eval_run.log

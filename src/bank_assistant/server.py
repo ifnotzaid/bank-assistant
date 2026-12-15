@@ -14,6 +14,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from .config import Assistant
+from .llm import DailyQuotaExceeded
 from .pii import mask_text
 
 WEB = Path(__file__).parent / "web"
@@ -54,7 +55,7 @@ def create_app(assistant: Assistant) -> FastAPI:
             "status": "ok",
             "model": assistant.agent.model.name,
             "llm": assistant.settings.api_key is not None,
-            "retrieval": "hybrid (BM25 + embeddings)" if index.has_dense else "BM25 only",
+            "retrieval": "embeddings" if index.has_dense else "BM25 only",
             "chunks": len(index.chunks),
         }
 
@@ -89,6 +90,9 @@ def create_app(assistant: Assistant) -> FastAPI:
         except Exception as e:
             log.exception("chat failed")
             msg = str(e)
+            if isinstance(e, DailyQuotaExceeded):
+                raise HTTPException(429, "The Gemini free-tier daily limit for this model is used up. "
+                                         "It resets at midnight Pacific time, or set GEMINI_MODEL to another model.")
             if "429" in msg or "RESOURCE_EXHAUSTED" in msg:
                 raise HTTPException(429, "The Gemini free-tier rate limit was reached. Wait a minute and try again.")
             raise HTTPException(502, f"The model call failed: {type(e).__name__}")

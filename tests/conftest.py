@@ -63,7 +63,8 @@ def search_then_answer(answer_fn, query=None):
 
     def script(step, data):
         if step == 0:
-            return ModelTurn(tool_calls=[ToolCall("search_documents", {"query": query or data})])
+            question = data.split("\n\n(Reply language:")[0]
+            return ModelTurn(tool_calls=[ToolCall("search_documents", {"query": query or question})])
         _, result = data[0]
         return ModelTurn(text=answer_fn(result))
 

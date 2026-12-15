@@ -1,10 +1,9 @@
-"""Hybrid retrieval: BM25 keyword search plus dense embeddings, merged with
-reciprocal rank fusion (RRF).
+"""Retrieval: BM25 keyword search, dense embeddings, and reciprocal rank fusion
+(RRF) of the two.
 
-BM25 is good at exact terms such as "KKDF", "FAST" or a fee code. Embeddings
-are good at paraphrases and at matching an English question to a Turkish
-passage. RRF combines the two rankings without having to calibrate their
-scores against each other.
+BM25 is good at exact terms such as "KKDF", "FAST" or a fee code and needs no
+API. Embeddings are good at paraphrases and at matching an English question to
+a Turkish passage. All three modes are kept so the evaluation can compare them.
 """
 
 from __future__ import annotations
@@ -111,10 +110,18 @@ class Index:
     def has_dense(self) -> bool:
         return self.vectors is not None
 
-    def search(self, query: str, k: int = 5, mode: str = "hybrid", doc_ids: set[str] | None = None,
+    @property
+    def default_mode(self) -> str:
+        # On this corpus embeddings alone beat RRF fusion with BM25 (see
+        # eval/report.md), so dense is the default whenever it is available.
+        return "dense" if self.has_dense else "bm25"
+
+    def search(self, query: str, k: int = 5, mode: str | None = None, doc_ids: set[str] | None = None,
                pool: int = 40) -> list[Hit]:
-        """mode is "bm25", "dense" or "hybrid". Hybrid falls back to BM25 when
-        no embedder is configured."""
+        """mode is "bm25", "dense" or "hybrid" (reciprocal rank fusion). The
+        default is dense when an embedder is configured, otherwise BM25.
+        Hybrid without an embedder is BM25."""
+        mode = mode or self.default_mode
         allowed = np.array([doc_ids is None or c.doc_id in doc_ids for c in self.chunks])
         rankings: dict[str, list[int]] = {}
 

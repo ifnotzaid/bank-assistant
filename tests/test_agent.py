@@ -102,3 +102,36 @@ def test_customer_numbers_in_answers_are_masked(make_agent):
     agent, _ = make_agent(search_then_answer(lambda res: f"IBAN TR33 0006 1005 1978 6457 8413 26 [{res['results'][0]['id']}]"))
     r = agent.ask("iban?")
     assert "[IBAN]" in r.answer
+
+
+def test_reply_language_hint_follows_the_question(make_agent):
+    agent, model = make_agent(search_then_answer(lambda res: "NO_ANSWER"))
+    agent.ask("Which İzmir branches are open on Saturday?")
+    agent.ask("İzmir'de cumartesi açık şube hangisi?")
+    prompts = [s for s in model.seen if isinstance(s, str)]
+    assert prompts[0].endswith("(Reply language: English)")
+    assert prompts[1].endswith("(Reply language: Türkçe)")
+
+
+def test_refusal_without_search_triggers_one_automatic_search(make_agent):
+    def script(step, data):
+        if step == 0 and "Before concluding" not in str(data):
+            return ModelTurn(tool_calls=[ToolCall("fee_lookup", {"query": "gecikme faizi"})])
+        if step == 1:
+            return ModelTurn(text="NO_ANSWER")
+        # second chance: the agent sent search results as a user message
+        assert "Before concluding" in data
+        sid = data.split('"id": "')[1].split('"')[0]
+        return ModelTurn(text=f"Gecikme faizi aylık %4,55 [{sid}].")
+
+    agent, _ = make_agent(script)
+    r = agent.ask("Kredi kartı gecikme faizi aylık yüzde kaç?")
+    assert not r.refused
+    assert [t.name for t in r.tool_calls] == ["fee_lookup", "search_documents"]
+    assert r.tool_calls[1].summary.endswith("(automatic)")
+
+
+def test_refusal_after_search_is_accepted(make_agent):
+    agent, model = make_agent(search_then_answer(lambda res: "NO_ANSWER"))
+    r = agent.ask("Who is the CEO?")
+    assert r.refused and [t.name for t in r.tool_calls] == ["search_documents"]

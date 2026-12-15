@@ -56,14 +56,36 @@ class ChatModel(Protocol):
 # ---------------------------------------------------------------------------
 
 
-def with_retry(fn: Callable[[], Any], attempts: int = 6, base: float = 2.0) -> Any:
+HTTP_TIMEOUT_MS = 60_000
+
+
+def _client(api_key: str):
+    from google import genai
+    from google.genai import types
+
+    return genai.Client(api_key=api_key, http_options=types.HttpOptions(timeout=HTTP_TIMEOUT_MS))
+
+
+class DailyQuotaExceeded(RuntimeError):
+    """The free tier's requests-per-day limit for this model is used up."""
+
+
+def with_retry(fn: Callable[[], Any], attempts: int = 5, base: float = 2.0) -> Any:
+    """Retry rate limits and transient server errors. A 504 (the model timed
+    out) is retried only once, so a stuck model fails fast."""
     from google.genai import errors
 
+    timeouts = 0
     for attempt in range(attempts):
         try:
             return fn()
         except errors.APIError as e:
-            retryable = getattr(e, "code", None) in (429, 500, 502, 503, 504)
+            code = getattr(e, "code", None)
+            if code == 429 and "PerDay" in str(e):
+                # Retrying a daily limit only burns time; it resets at midnight Pacific.
+                raise DailyQuotaExceeded(str(e)) from e
+            timeouts += code == 504
+            retryable = code in (429, 500, 502, 503) or (code == 504 and timeouts < 2)
             if not retryable or attempt == attempts - 1:
                 raise
             wait = base * (2 ** attempt) + random.uniform(0, 1)
@@ -78,9 +100,7 @@ def with_retry(fn: Callable[[], Any], attempts: int = 6, base: float = 2.0) -> A
 
 class GeminiModel:
     def __init__(self, api_key: str, model: str, temperature: float = 0.1):
-        from google import genai
-
-        self.client = genai.Client(api_key=api_key)
+        self.client = _client(api_key)
         self.name = model
         self.temperature = temperature
 
@@ -157,9 +177,7 @@ class GeminiSession:
 
 class GeminiEmbedder:
     def __init__(self, api_key: str, model: str, dims: int = 768):
-        from google import genai
-
-        self.client = genai.Client(api_key=api_key)
+        self.client = _client(api_key)
         self.model = model
         self.dims = dims
         self.name = f"{model}@{dims}"

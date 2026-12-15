@@ -26,10 +26,11 @@ import yaml
 
 from .config import ROOT, Settings, build
 from .index import Index
-from .llm import ChatModel, GeminiModel
+from .llm import ChatModel, DailyQuotaExceeded, GeminiModel
 from .text import norm_for_match
 
 EVAL_DIR = ROOT / "eval"
+RUNS_DIR = EVAL_DIR / "runs"
 KS = (1, 3, 5)
 
 
@@ -162,15 +163,40 @@ class Row:
     error: str | None = None
 
 
-def run_end_to_end(assistant, questions: list[dict], judge: GeminiModel | None, delay: float) -> list[Row]:
+def _cache_key(q: dict) -> str:
+    import hashlib
+
+    return hashlib.sha256(json.dumps(q, sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:12]
+
+
+def run_end_to_end(assistant, questions: list[dict], judge: GeminiModel | None, delay: float,
+                   cache_path: Path | None = None) -> tuple[list[Row], bool]:
+    """Returns (rows, complete). Finished questions are cached in cache_path,
+    so a run stopped by the free tier's daily limit continues where it left off."""
+    cached: dict[str, dict] = {}
+    if cache_path and cache_path.exists():
+        for line in cache_path.read_text(encoding="utf-8").splitlines():
+            rec = json.loads(line)
+            cached[rec["key"]] = rec["row"]
     recorder = RecordingModel(assistant.agent.model)
     assistant.agent.model = recorder
     rows = []
+    complete = True
     for i, q in enumerate(questions, 1):
+        key = _cache_key(q)
+        if key in cached:
+            rows.append(Row(**cached[key]))
+            print(f"[{i:2d}/{len(questions)}] {q['id']:<10} cached")
+            continue
         row = Row(q["id"], q["category"], q["q"])
         start_sent = len(recorder.sent)
         try:
             r = assistant.agent.ask(q["q"])
+        except DailyQuotaExceeded:
+            print(f"Daily free-tier limit reached for {assistant.agent.model.name} at question {i}. "
+                  "Run the same command again after the reset to continue.")
+            complete = False
+            break
         except Exception as e:  # keep going; the report lists the failure
             row.error = f"{type(e).__name__}: {e}"[:300]
             rows.append(row)
@@ -188,6 +214,10 @@ def run_end_to_end(assistant, questions: list[dict], judge: GeminiModel | None, 
                     verdict = judge_faithfulness(judge, q["q"], r)
                     row.faithful = bool(verdict["faithful"])
                     row.unsupported = verdict.get("unsupported_claims", [])
+                except DailyQuotaExceeded:
+                    print(f"Daily free-tier limit reached for the judge model at question {i}.")
+                    complete = False
+                    break
                 except Exception as e:
                     row.error = f"judge: {type(e).__name__}"
         if q.get("tool"):
@@ -198,9 +228,13 @@ def run_end_to_end(assistant, questions: list[dict], judge: GeminiModel | None, 
         status = "refused" if r.refused else ("ok" if row.correct in (True, None) else "WRONG")
         print(f"[{i:2d}/{len(questions)}] {q['id']:<10} {status:<8} {r.latency_ms:>6} ms  {', '.join(row.tools)}")
         rows.append(row)
+        if cache_path and row.error is None:
+            cache_path.parent.mkdir(parents=True, exist_ok=True)
+            with cache_path.open("a", encoding="utf-8") as f:
+                f.write(json.dumps({"key": key, "row": row.__dict__}, ensure_ascii=False) + "\n")
         time.sleep(delay)
     assistant.agent.model = recorder.inner
-    return rows
+    return rows, complete
 
 
 def _rate(values: list) -> tuple[float | None, int, int]:
@@ -248,7 +282,7 @@ def _pct(v: tuple | None) -> str:
 
 
 def write_report(settings: Settings, index: Index, questions, retrieval: list[dict], rows: list[Row] | None,
-                 summary: dict | None) -> Path:
+                 summary: dict | None, complete: bool = True) -> Path:
     now = datetime.now().strftime("%Y-%m-%d %H:%M")
     docs = len({c.doc_id for c in index.chunks})
     lines = [
@@ -267,7 +301,8 @@ def write_report(settings: Settings, index: Index, questions, retrieval: list[di
         "",
         "## Retrieval",
         "",
-        "A hit means a chunk containing the expected evidence was retrieved (not only the right document).",
+        "A hit means a chunk containing the expected evidence was retrieved (not only the right document). "
+        "The app uses embeddings when a key is set and BM25 otherwise.",
         "",
         "| Method | Hit@1 | Hit@3 | Hit@5 | MRR@5 | Right document in top 5 |",
         "|---|---|---|---|---|---|",
@@ -282,10 +317,11 @@ def write_report(settings: Settings, index: Index, questions, retrieval: list[di
 
     if rows is not None and summary is not None:
         s = summary
+        lines += ["", "## Answers", ""]
+        if not complete:
+            lines += [f"**Partial run:** {len(rows)} of {len(questions)} questions answered before the free-tier "
+                      "daily limit. Run `bank-assistant eval` again after the reset to finish.", ""]
         lines += [
-            "",
-            "## Answers",
-            "",
             "| Metric | Result |",
             "|---|---|",
             f"| Answer correctness (expected facts present) | {_pct(s['answer_correctness'])} |",
@@ -333,7 +369,7 @@ def write_report(settings: Settings, index: Index, questions, retrieval: list[di
     return path
 
 
-def run(retrieval_only: bool = False, limit: int | None = None, delay: float = 4.0) -> None:
+def run(retrieval_only: bool = False, limit: int | None = None, delay: float = 4.0, fresh: bool = False) -> None:
     settings = Settings.load()
     questions = load_questions()
     if limit:
@@ -347,9 +383,13 @@ def run(retrieval_only: bool = False, limit: int | None = None, delay: float = 4
         print(f"retrieval {r['mode']:<6} hit@1 {r['hit@1']:.2f}  hit@5 {r['hit@5']:.2f}  mrr {r['mrr@5']:.2f}")
 
     rows = summary = None
+    complete = True
     if settings.api_key and not retrieval_only:
         judge = GeminiModel(settings.api_key, settings.judge_model, temperature=0)
-        rows = run_end_to_end(assistant, questions, judge, delay)
+        cache = RUNS_DIR / f"{settings.model}__{settings.judge_model}__{index.default_mode}.jsonl"
+        if fresh and cache.exists():
+            cache.unlink()
+        rows, complete = run_end_to_end(assistant, questions, judge, delay, cache)
         summary = summarise(rows)
         (EVAL_DIR / "results.json").write_text(
             json.dumps({"summary": summary, "retrieval": retrieval, "rows": [r.__dict__ for r in rows]},
@@ -357,5 +397,5 @@ def run(retrieval_only: bool = False, limit: int | None = None, delay: float = 4
     elif not settings.api_key:
         print("GEMINI_API_KEY is not set: only retrieval (BM25) was evaluated.")
 
-    path = write_report(settings, index, questions, retrieval, rows, summary)
+    path = write_report(settings, index, questions, retrieval, rows, summary, complete)
     print(f"report written to {path.relative_to(ROOT)}")

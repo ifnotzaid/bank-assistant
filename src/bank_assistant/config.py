@@ -30,7 +30,7 @@ class Settings:
         key = (os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY") or "").strip() or None
         return cls(
             api_key=key,
-            model=os.getenv("GEMINI_MODEL", "gemini-3.8-flash"),
+            model=os.getenv("GEMINI_MODEL", "gemini-3.1-flash-lite"),
             judge_model=os.getenv("GEMINI_JUDGE_MODEL", "gemini-3.5-flash-lite"),
             embed_model=os.getenv("GEMINI_EMBED_MODEL", "gemini-embedding-001"),
             docs_dir=Path(os.getenv("DOCS_DIR", ROOT / "data" / "docs")),

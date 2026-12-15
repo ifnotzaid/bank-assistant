@@ -3,6 +3,7 @@ answer is grounded in what the tools returned."""
 
 from __future__ import annotations
 
+import json
 import re
 import time
 from dataclasses import dataclass, field
@@ -112,20 +113,38 @@ class Agent:
         outputs: list[dict] = []
         retrieved: list[str] = []
         session = self.model.start(SYSTEM_PROMPT, self.toolbox.specs, hist)
-        turn = session.send_user(q)
+        # Tool results are often in the other language, which pulls the model
+        # towards it; an explicit hint keeps the reply in the user's language.
+        hint = "Türkçe" if turkish else "English"
+        turn = session.send_user(f"{q}\n\n(Reply language: {hint})")
 
         steps = 0
-        while turn.tool_calls and steps < MAX_STEPS:
-            steps += 1
-            results: list[tuple[ToolCall, dict]] = []
-            for call in turn.tool_calls:
-                before = len(sources.by_sid)
-                result = self.toolbox.call(call.name, call.args, sources)
-                retrieved.extend(c.id for c in list(sources.by_sid.values())[before:])
-                traces.append(ToolTrace(call.name, call.args, _summarise(call.name, result)))
-                outputs.append({"tool": call.name, "args": call.args, "result": result})
-                results.append((call, result))
-            turn = session.send_tool_results(results)
+
+        def run_tools(turn):
+            nonlocal steps
+            while turn.tool_calls and steps < MAX_STEPS:
+                steps += 1
+                results: list[tuple[ToolCall, dict]] = []
+                for call in turn.tool_calls:
+                    results.append((call, self._call_tool(call.name, call.args, sources, traces, outputs, retrieved)))
+                turn = session.send_tool_results(results)
+            return turn
+
+        turn = run_tools(turn)
+
+        # Guard: a refusal is only trusted after the documents were searched.
+        # Models sometimes try one narrow tool (e.g. the fee schedule), find
+        # nothing there and give up. In that case search once ourselves and let
+        # the model look again.
+        searched = any(t.name == "search_documents" for t in traces)
+        if (turn.text or "").strip().upper().startswith("NO_ANSWER") and not searched and steps < MAX_STEPS:
+            result = self._call_tool("search_documents", {"query": q}, sources, traces, outputs, retrieved, auto=True)
+            turn = session.send_user(
+                "Before concluding, check these passages from search_documents for the same question:\n"
+                + json.dumps(result, ensure_ascii=False)
+                + "\nAnswer with citations if they contain the answer; otherwise reply NO_ANSWER."
+            )
+            turn = run_tools(turn)
 
         text = (turn.text or "").strip()
         answer, refused, reason, citations = self._finalise(text, sources, turkish, steps >= MAX_STEPS)
@@ -146,6 +165,14 @@ class Agent:
             retrieved_chunk_ids=retrieved,
             tool_outputs=outputs,
         )
+
+    def _call_tool(self, name, args, sources, traces, outputs, retrieved, auto: bool = False) -> dict:
+        before = len(sources.by_sid)
+        result = self.toolbox.call(name, args, sources)
+        retrieved.extend(c.id for c in list(sources.by_sid.values())[before:])
+        traces.append(ToolTrace(name, args, _summarise(name, result) + (" (automatic)" if auto else "")))
+        outputs.append({"tool": name, "args": args, "result": result})
+        return result
 
     def _finalise(self, text: str, sources: SourceRegistry, turkish: bool, ran_out: bool):
         default = REFUSAL_TR if turkish else REFUSAL_EN

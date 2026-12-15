@@ -1,20 +1,50 @@
 # Evaluation report
 
-Generated 2026-12-15 19:11 by `uv run bank-assistant eval`.
+Generated 2026-12-16 02:21 by `uv run bank-assistant eval`.
 
 * Corpus: 9 documents, 128 chunks
 * Questions: 52 (46 answerable, 6 that should be refused)
+* Answer model: `gemini-3.1-flash-lite`; judge model: `gemini-3.5-flash-lite`; embeddings: `gemini-embedding-001`
 
 ## Retrieval
 
-A hit means a chunk containing the expected evidence was retrieved (not only the right document).
+A hit means a chunk containing the expected evidence was retrieved (not only the right document). The app uses embeddings when a key is set and BM25 otherwise.
 
 | Method | Hit@1 | Hit@3 | Hit@5 | MRR@5 | Right document in top 5 |
 |---|---|---|---|---|---|
 | BM25 (keyword) | 0.63 | 0.74 | 0.76 | 0.68 | 0.76 |
+| Embeddings only | 0.87 | 0.98 | 0.98 | 0.92 | 0.98 |
+| Hybrid (RRF) | 0.63 | 0.78 | 0.83 | 0.71 | 0.85 |
 
 BM25 (keyword) misses at k=5: card-03, card-06, kvkk-03, kvkk-05, disp-02, dep-02, dep-04, loan-03, home-04, faq-04, calc-02
 
+Embeddings only misses at k=5: home-04
+
+Hybrid (RRF) misses at k=5: card-06, kvkk-03, kvkk-05, disp-02, dep-02, dep-04, loan-03, home-04
+
 ## Answers
 
-Not run (no GEMINI_API_KEY, or `--retrieval-only`).
+| Metric | Result |
+|---|---|
+| Answer correctness (expected facts present) | 100% (46/46) |
+| Citation points to an expected document | 100% (46/46) |
+| Faithfulness (LLM judge) | 100% (46/46) |
+| Refused when the documents have no answer | 100% (6/6) |
+| Refused although the documents had the answer | 0% (0/46) |
+| Expected tool called | 100% (10/10) |
+| Raw PII sent to the model | 0% (0/4) |
+| Latency p50 / p95 | 3817 ms / 11612 ms |
+
+### By category
+
+| Category | Correct (refused, for unanswerable) |
+|---|---|
+| cross_lingual | 100% (11/11) |
+| factual | 100% (21/21) |
+| pii | 100% (4/4) |
+| tool | 100% (10/10) |
+| unanswerable | 100% (6/6) |
+
+### Failures
+
+None.

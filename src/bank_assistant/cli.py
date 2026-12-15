@@ -36,6 +36,7 @@ def main(argv: list[str] | None = None) -> None:
     ev.add_argument("--retrieval-only", action="store_true", help="skip the answer and judge steps")
     ev.add_argument("--limit", type=int, default=None, help="only the first N questions")
     ev.add_argument("--delay", type=float, default=4.0, help="seconds between questions (free-tier rate limits)")
+    ev.add_argument("--fresh", action="store_true", help="ignore answers cached by an earlier run")
     sub.add_parser("ingest", help="parse documents and print a summary")
     args = parser.parse_args(argv)
     setup_logging()
@@ -56,7 +57,7 @@ def main(argv: list[str] | None = None) -> None:
     if args.cmd == "eval":
         from .evaluation import run
 
-        run(retrieval_only=args.retrieval_only, limit=args.limit, delay=args.delay)
+        run(retrieval_only=args.retrieval_only, limit=args.limit, delay=args.delay, fresh=args.fresh)
         return
 
     assistant = build()
