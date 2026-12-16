@@ -130,7 +130,7 @@ Answer model `gemini-3.1-flash-lite`, judge model `gemini-3.5-flash-lite`:
 | Refused an answerable question | 0/46 |
 | Called the expected tool | 10/10 |
 | Raw PII sent to the model | 0/4 |
-| Latency p50 / p95 | 3.8 s / 11.6 s |
+| Latency p50 / p95 | 4.1 s / 11.9 s |
 
 How the score got there: the first full run scored 43/46. One miss was the grader, which didn't accept "faiz ödemesi yapılmaz" as a correct paraphrase, so I widened the accepted phrasings. The other two were real. The model called only `fee_lookup`, which holds neither card interest nor deposit rates, and then refused without searching. That led to the search-before-refusal guard, and the second full run scored 46/46. The same person wrote the questions, the documents and the fixes, so read these numbers as a regression baseline for this corpus rather than a general benchmark.
 

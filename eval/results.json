@@ -36,8 +36,8 @@
       4
     ],
     "errors": 0,
-    "latency_p50_ms": 3817,
-    "latency_p95_ms": 11612,
+    "latency_p50_ms": 4116,
+    "latency_p95_ms": 11941,
     "by_category": {
       "cross_lingual": [
         1.0,
@@ -140,7 +140,7 @@
       "citations": [
         "kredi-karti-sozlesmesi.pdf | p. 2 · 6. Hesap Kesim Tarihi, Son Ödeme Tarihi ve Asgari Ödeme"
       ],
-      "latency_ms": 2718,
+      "latency_ms": 3039,
       "error": null
     },
     {
@@ -162,7 +162,7 @@
       "citations": [
         "kredi-karti-sozlesmesi.pdf | p. 1 · 4. Faiz Oranları"
       ],
-      "latency_ms": 11718,
+      "latency_ms": 5783,
       "error": null
     },
     {
@@ -183,14 +183,14 @@
       "citations": [
         "ucret-tarifesi-2026.xlsx | Kart Ücretleri, row 10"
       ],
-      "latency_ms": 2308,
+      "latency_ms": 3040,
       "error": null
     },
     {
       "id": "card-04",
       "category": "factual",
       "question": "Kartım çalındı, bildirmeden önceki harcamalardan ne kadar sorumluyum?",
-      "answer": "Kartınızın çalındığını bildirmeden önceki 24 saat içinde gerçekleşen hukuka aykırı kullanımlardan sorumluluğunuz 150 TL ile sınırlıdır [1][2]. Ancak, ağır ihmalinizin veya kastınızın bulunması durumunda bu sınır uygulanmaz [1][2]. Durumu derhal 0850 000 00 00 numaralı Müşteri İletişim Merkezi'ne veya mobil uygulama üzerinden bildirmeniz gerekmektedir [1][2].",
+      "answer": "Kartınızın çalındığını fark ettiğinizde durumu derhal 0850 000 00 00 numaralı Müşteri İletişim Merkezi'ne veya mobil uygulama üzerinden bildirmelisiniz [1][2]. Bildirimden önceki 24 saat içinde gerçekleşen hukuka aykırı kullanımlardan sorumluluğunuz 150 TL ile sınırlıdır [1][2]. Ancak, ağır ihmalinizin veya kastınızın bulunması durumunda bu sınır uygulanmaz [1][2].",
       "refused": false,
       "correct": true,
       "cited_ok": true,
@@ -203,9 +203,9 @@
       ],
       "citations": [
         "kredi-karti-sozlesmesi.pdf | p. 2 · 8. Kartın Kaybolması veya Çalınması",
-        "complaints-and-disputes-en.pdf | p. 2 · 5. Unauthorised Transactions and Fraud"
+        "complaints-and-disputes-en.pdf | p. 2 · 5. Unauthorized Transactions and Fraud"
       ],
-      "latency_ms": 1958,
+      "latency_ms": 1953,
       "error": null
     },
     {
@@ -226,14 +226,14 @@
       "citations": [
         "kredi-karti-sozlesmesi.pdf | p. 2 · 9. Cayma Hakkı ve Sözleşmenin Sona Ermesi"
       ],
-      "latency_ms": 5773,
+      "latency_ms": 5871,
       "error": null
     },
     {
       "id": "card-06",
       "category": "cross_lingual",
       "question": "How many days after the statement date is the payment due date?",
-      "answer": "The payment due date is 10 days after the statement date [1]. If this day falls on a public holiday, the due date is the following business day [1].",
+      "answer": "The payment due date is 10 days after the statement date [1]. If this date falls on a public holiday, the due date is the next business day [1].",
       "refused": false,
       "correct": true,
       "cited_ok": true,
@@ -247,7 +247,7 @@
       "citations": [
         "kredi-karti-sozlesmesi.pdf | p. 2 · 6. Hesap Kesim Tarihi, Son Ödeme Tarihi ve Asgari Ödeme"
       ],
-      "latency_ms": 2139,
+      "latency_ms": 3193,
       "error": null
     },
     {
@@ -268,14 +268,14 @@
       "citations": [
         "kredi-karti-sozlesmesi.pdf | p. 2 · 7. Taksitli İşlemler"
       ],
-      "latency_ms": 4772,
+      "latency_ms": 2531,
       "error": null
     },
     {
       "id": "kvkk-01",
       "category": "factual",
       "question": "KVKK başvuruma en geç kaç gün içinde cevap verilir?",
-      "answer": "KVKK kapsamındaki başvurularınız, talebin niteliğine göre en kısa sürede ve en geç 30 gün içinde ücretsiz olarak sonuçlandırılmaktadır [1].",
+      "answer": "KVKK kapsamındaki başvurunuz, talebin niteliğine göre en kısa sürede ve en geç 30 gün içinde ücretsiz olarak sonuçlandırılmaktadır [1].",
       "refused": false,
       "correct": true,
       "cited_ok": true,
@@ -289,7 +289,7 @@
       "citations": [
         "kvkk-aydinlatma-metni.pdf | p. 2 · 8. Başvuru Yöntemi"
       ],
-      "latency_ms": 11612,
+      "latency_ms": 4057,
       "error": null
     },
     {
@@ -310,7 +310,7 @@
       "citations": [
         "kvkk-aydinlatma-metni.pdf | p. 2 · 6. Saklama Süreleri"
       ],
-      "latency_ms": 2433,
+      "latency_ms": 2085,
       "error": null
     },
     {
@@ -331,7 +331,7 @@
       "citations": [
         "kvkk-aydinlatma-metni.pdf | p. 1 · 2. İşlenen Kişisel Veri Kategorileri"
       ],
-      "latency_ms": 6135,
+      "latency_ms": 10940,
       "error": null
     },
     {
@@ -352,14 +352,14 @@
       "citations": [
         "kvkk-aydinlatma-metni.pdf | p. 1 · 3. Kişisel Verilerin İşlenme Amaçları"
       ],
-      "latency_ms": 4073,
+      "latency_ms": 2208,
       "error": null
     },
     {
       "id": "kvkk-05",
       "category": "cross_lingual",
       "question": "Which institutions can my personal data be shared with because of legal obligations?",
-      "answer": "Under legal obligations, your personal data may be shared with the Banking Regulation and Supervision Agency (BDDK), the Financial Crimes Investigation Board (MASAK), the Central Bank of the Republic of Turkey, the Credit Bureau (Kredi Kayıt Bürosu), and authorized public institutions [1].",
+      "answer": "Under legal obligations, your personal data may be shared with the Banking Regulation and Supervision Agency (BDDK), the Financial Crimes Investigation Board (MASAK), the Central Bank of the Republic of Turkey, the Credit Bureau, and authorized public institutions [1].",
       "refused": false,
       "correct": true,
       "cited_ok": true,
@@ -373,14 +373,14 @@
       "citations": [
         "kvkk-aydinlatma-metni.pdf | p. 2 · 5. Kişisel Verilerin Aktarılması"
       ],
-      "latency_ms": 1625,
+      "latency_ms": 5385,
       "error": null
     },
     {
       "id": "disp-01",
       "category": "factual",
       "question": "How long do I have to dispute a card transaction?",
-      "answer": "You must raise a dispute for a card transaction within 90 days of the transaction date [1]. After this period, card network rules may no longer allow a chargeback [1]. You can initiate this process through the mobile app under \"Cards > Transaction Details > Dispute\" or by calling the Customer Contact Centre [1].",
+      "answer": "You must raise a dispute for a card transaction within 90 days of the transaction date [1]. After this period, card network rules may no longer allow a chargeback [1].",
       "refused": false,
       "correct": true,
       "cited_ok": true,
@@ -394,14 +394,14 @@
       "citations": [
         "complaints-and-disputes-en.pdf | p. 1 · 4. Disputing a Card Transaction"
       ],
-      "latency_ms": 2026,
+      "latency_ms": 6198,
       "error": null
     },
     {
       "id": "disp-02",
       "category": "cross_lingual",
       "question": "Şikayetime nihai yanıt kaç iş gününde verilir?",
-      "answer": "Örnek Bank olarak şikayetlerinize ilişkin nihai yazılı yanıtı 20 iş günü içerisinde iletmeyi hedeflemekteyiz [1].",
+      "answer": "Örnek Bank olarak şikayetlerinize ilişkin nihai yazılı yanıtı 20 iş günü içerisinde iletmeyi hedeflemekteyiz [1]. Eğer durum üçüncü bir taraftan bilgi alınmasını gerektiriyorsa, bu süre dolmadan önce size gerekçesi ve beklenen tarih bildirilecektir [1].",
       "refused": false,
       "correct": true,
       "cited_ok": true,
@@ -415,14 +415,14 @@
       "citations": [
         "complaints-and-disputes-en.pdf | p. 1 · 3. Response Times"
       ],
-      "latency_ms": 7048,
+      "latency_ms": 4506,
       "error": null
     },
     {
       "id": "disp-03",
       "category": "factual",
       "question": "Will I get a provisional credit while my card dispute is investigated?",
-      "answer": "For disputes of 5,000 TL or less, Örnek Bank may provide a provisional credit to your account within 10 business days while the investigation is ongoing [1]. If the dispute is later decided in the merchant's favour, this credit will be reversed [1].",
+      "answer": "For disputes of 5,000 TL or less, Örnek Bank may provide a provisional credit to your account within 10 business days while the investigation is ongoing [1]. If the dispute is ultimately decided in the merchant's favor, this credit will be reversed [1].",
       "refused": false,
       "correct": true,
       "cited_ok": true,
@@ -436,7 +436,7 @@
       "citations": [
         "complaints-and-disputes-en.pdf | p. 2 · 4. Disputing a Card Transaction"
       ],
-      "latency_ms": 6803,
+      "latency_ms": 8064,
       "error": null
     },
     {
@@ -457,7 +457,7 @@
       "citations": [
         "complaints-and-disputes-en.pdf | p. 2 · 4. Disputing a Card Transaction"
       ],
-      "latency_ms": 4027,
+      "latency_ms": 7240,
       "error": null
     },
     {
@@ -478,7 +478,7 @@
       "citations": [
         "deposit-accounts-en.pdf | p. 1 · 2. Time Deposits"
       ],
-      "latency_ms": 3845,
+      "latency_ms": 10228,
       "error": null
     },
     {
@@ -499,7 +499,7 @@
       "citations": [
         "deposit-accounts-en.pdf | p. 1 · 3. Early Withdrawal"
       ],
-      "latency_ms": 3789,
+      "latency_ms": 9232,
       "error": null
     },
     {
@@ -521,7 +521,7 @@
       "citations": [
         "deposit-accounts-en.pdf | p. 1 · 2. Time Deposits"
       ],
-      "latency_ms": 13396,
+      "latency_ms": 2401,
       "error": null
     },
     {
@@ -542,14 +542,14 @@
       "citations": [
         "deposit-accounts-en.pdf | p. 2 · 5. Deposit Insurance"
       ],
-      "latency_ms": 3987,
+      "latency_ms": 3539,
       "error": null
     },
     {
       "id": "dep-05",
       "category": "factual",
       "question": "When does an account become dormant?",
-      "answer": "An account becomes dormant if there has been no transaction or written instruction from the customer for 10 years [1]. The bank will attempt to contact you before this occurs [1]. If an account remains dormant, the balance is transferred to the Savings Deposit Insurance Fund as required by law, though you may still claim the funds from the Fund later [1].",
+      "answer": "An account becomes dormant if there has been no transaction or written instruction from the customer for 10 years [1]. The bank will attempt to contact you before this occurs [1].",
       "refused": false,
       "correct": true,
       "cited_ok": true,
@@ -563,14 +563,14 @@
       "citations": [
         "deposit-accounts-en.pdf | p. 2 · 6. Dormant Accounts"
       ],
-      "latency_ms": 2193,
+      "latency_ms": 5215,
       "error": null
     },
     {
       "id": "loan-01",
       "category": "factual",
       "question": "İhtiyaç kredisinde erken kapama ücreti nedir?",
-      "answer": "İhtiyaç kredilerinde erken ödeme ücreti, kalan vadenin 36 ay ve altında olması durumunda %1, 36 ayın üzerinde olması durumunda ise %2 olarak uygulanmaktadır [1].",
+      "answer": "İhtiyaç kredilerinde erken kapama ücreti, kalan vadenin 36 ay ve altında olması durumunda erken ödenen anapara üzerinden %1, 36 ayın üzerinde olması durumunda ise %2 olarak uygulanmaktadır [1].",
       "refused": false,
       "correct": true,
       "cited_ok": true,
@@ -584,7 +584,7 @@
       "citations": [
         "ucret-tarifesi-2026.xlsx | Kredi Ücretleri, row 7"
       ],
-      "latency_ms": 3569,
+      "latency_ms": 8828,
       "error": null
     },
     {
@@ -605,7 +605,7 @@
       "citations": [
         "ucret-tarifesi-2026.xlsx | Kredi Ücretleri, row 3"
       ],
-      "latency_ms": 8365,
+      "latency_ms": 3659,
       "error": null
     },
     {
@@ -627,7 +627,7 @@
         "ihtiyac-kredisi-urun-rehberi.docx | 1. Ürün Özeti",
         "ucret-tarifesi-2026.xlsx | Faiz Oranları, row 5"
       ],
-      "latency_ms": 2222,
+      "latency_ms": 3774,
       "error": null
     },
     {
@@ -648,7 +648,7 @@
       "citations": [
         "ihtiyac-kredisi-urun-rehberi.docx | 2. Başvuru Koşulları"
       ],
-      "latency_ms": 1658,
+      "latency_ms": 4186,
       "error": null
     },
     {
@@ -669,7 +669,7 @@
       "citations": [
         "housing-loan-guide-en.docx | 2. Loan-to-Value Limits"
       ],
-      "latency_ms": 5847,
+      "latency_ms": 6081,
       "error": null
     },
     {
@@ -691,14 +691,14 @@
         "ucret-tarifesi-2026.xlsx | Vergiler, row 7",
         "ucret-tarifesi-2026.xlsx | Vergiler, row 8"
       ],
-      "latency_ms": 4074,
+      "latency_ms": 3586,
       "error": null
     },
     {
       "id": "home-03",
       "category": "factual",
       "question": "Can foreign nationals apply for a housing loan?",
-      "answer": "Yes, foreign nationals can apply for a housing loan if they have a valid Turkish residence permit and income that can be documented in Türkiye [1]. Applicants must also be at least 18 years old and no older than 75 at the end of the loan term [1].",
+      "answer": "Yes, foreign nationals can apply for a housing loan if they have a valid Turkish residence permit and income that can be documented in Türkiye [1]. Applicants must also be between 18 and 75 years old at the end of the loan term [1].",
       "refused": false,
       "correct": true,
       "cited_ok": true,
@@ -712,7 +712,7 @@
       "citations": [
         "housing-loan-guide-en.docx | 3. Eligibility"
       ],
-      "latency_ms": 3887,
+      "latency_ms": 1711,
       "error": null
     },
     {
@@ -733,7 +733,7 @@
       "citations": [
         "ucret-tarifesi-2026.xlsx | Kredi Ücretleri, row 4"
       ],
-      "latency_ms": 3359,
+      "latency_ms": 4176,
       "error": null
     },
     {
@@ -755,14 +755,14 @@
         "ucret-tarifesi-2026.xlsx | Transfer Ücretleri, row 6",
         "dijital-bankacilik-sss.docx | Para Transferleri > Havale, EFT ve FAST arasındaki fark nedir?"
       ],
-      "latency_ms": 4917,
+      "latency_ms": 2992,
       "error": null
     },
     {
       "id": "faq-02",
       "category": "cross_lingual",
       "question": "What is my default daily transfer limit in mobile banking?",
-      "answer": "The default daily total limit for money transfers (HAVALE, EFT, and FAST) in mobile banking is 50,000 TL [1]. You can increase this limit up to 250,000 TL via the Settings > Limits menu in the application, or visit a branch for higher limits [1].",
+      "answer": "The default daily total limit for money transfers (HAVALE, EFT, and FAST) to others in mobile banking is 50,000 TL [1]. You can increase this limit up to 250,000 TL via the Settings > Limits menu in the application, or visit a branch for higher limits [1].",
       "refused": false,
       "correct": true,
       "cited_ok": true,
@@ -776,7 +776,7 @@
       "citations": [
         "dijital-bankacilik-sss.docx | Para Transferleri > Günlük transfer limitim nedir?"
       ],
-      "latency_ms": 2333,
+      "latency_ms": 5763,
       "error": null
     },
     {
@@ -797,14 +797,14 @@
       "citations": [
         "dijital-bankacilik-sss.docx | Giriş ve Güvenlik > Oturumum neden kapanıyor?"
       ],
-      "latency_ms": 5340,
+      "latency_ms": 10523,
       "error": null
     },
     {
       "id": "faq-04",
       "category": "cross_lingual",
       "question": "I sent money to the wrong account. Can the bank take it back?",
-      "answer": "Örnek Bank cannot retrieve the funds without the recipient's consent [1]. You can create a refund request by calling the Customer Contact Centre, which will then be forwarded to the recipient's bank to ask for their permission to return the money [1].",
+      "answer": "Örnek Bank cannot retrieve the money without the recipient's consent [1]. You can call the Customer Contact Center to create a refund request, which will be forwarded to the recipient's bank to ask for their permission to return the funds [1].",
       "refused": false,
       "correct": true,
       "cited_ok": true,
@@ -818,7 +818,7 @@
       "citations": [
         "dijital-bankacilik-sss.docx | Para Transferleri > Yanlış hesaba para gönderdim, ne yapmalıyım?"
       ],
-      "latency_ms": 3088,
+      "latency_ms": 2007,
       "error": null
     },
     {
@@ -839,14 +839,14 @@
       "citations": [
         "ucret-tarifesi-2026.xlsx | Kart Ücretleri, row 4"
       ],
-      "latency_ms": 4955,
+      "latency_ms": 5270,
       "error": null
     },
     {
       "id": "fee-02",
       "category": "tool",
       "question": "How much does a 25,000 TL EFT from the mobile app cost?",
-      "answer": "The fee for an EFT of 25,000 TL via the mobile app is 16,75 TL [1].",
+      "answer": "The fee for an EFT transaction of 25,000 TL via the mobile app is 16,75 TL [1].",
       "refused": false,
       "correct": true,
       "cited_ok": true,
@@ -860,7 +860,7 @@
       "citations": [
         "ucret-tarifesi-2026.xlsx | Transfer Ücretleri, row 5"
       ],
-      "latency_ms": 9120,
+      "latency_ms": 3694,
       "error": null
     },
     {
@@ -881,7 +881,7 @@
       "citations": [
         "ucret-tarifesi-2026.xlsx | Hesap Ücretleri, row 8"
       ],
-      "latency_ms": 3027,
+      "latency_ms": 9578,
       "error": null
     },
     {
@@ -902,7 +902,7 @@
       "citations": [
         "subeler.xlsx | Şubeler, row 11"
       ],
-      "latency_ms": 3014,
+      "latency_ms": 11941,
       "error": null
     },
     {
@@ -923,7 +923,7 @@
       "citations": [
         "subeler.xlsx | Şubeler, row 8"
       ],
-      "latency_ms": 2998,
+      "latency_ms": 2767,
       "error": null
     },
     {
@@ -944,14 +944,14 @@
       "citations": [
         "subeler.xlsx | Şubeler, row 3"
       ],
-      "latency_ms": 9434,
+      "latency_ms": 13130,
       "error": null
     },
     {
       "id": "calc-01",
       "category": "tool",
       "question": "100.000 TL ihtiyaç kredisini 12 ay vadeyle çekersem aylık taksit ne olur?",
-      "answer": "100.000 TL ihtiyaç kredisini 12 ay vade ile kullandığınızda aylık taksit tutarınız 10.989,84 TL olmaktadır [1][2][3][4].",
+      "answer": "100.000 TL ihtiyaç kredisini 12 ay vade ile kullanmanız durumunda aylık taksit tutarınız 10.989,84 TL olmaktadır [1][2][3][4].",
       "refused": false,
       "correct": true,
       "cited_ok": true,
@@ -968,7 +968,7 @@
         "ucret-tarifesi-2026.xlsx | Vergiler, row 4",
         "ucret-tarifesi-2026.xlsx | Kredi Ücretleri, row 3"
       ],
-      "latency_ms": 4124,
+      "latency_ms": 18682,
       "error": null
     },
     {
@@ -992,14 +992,14 @@
         "ucret-tarifesi-2026.xlsx | Vergiler, row 8",
         "ucret-tarifesi-2026.xlsx | Kredi Ücretleri, row 3"
       ],
-      "latency_ms": 3204,
+      "latency_ms": 2400,
       "error": null
     },
     {
       "id": "calc-03",
       "category": "tool",
       "question": "250.000 TL taşıt kredisi 36 ay vadede aylık ne kadar öderim?",
-      "answer": "250.000 TL tutarındaki taşıt krediniz için 36 ay vadede aylık ödemeniz 13.976,39 TL'dir [1][2][3].",
+      "answer": "250.000 TL tutarındaki taşıt kredisi için 36 ay vadede aylık ödemeniz 13.976,39 TL'dir [1][2][3].",
       "refused": false,
       "correct": true,
       "cited_ok": true,
@@ -1015,7 +1015,7 @@
         "ucret-tarifesi-2026.xlsx | Vergiler, row 5",
         "ucret-tarifesi-2026.xlsx | Vergiler, row 6"
       ],
-      "latency_ms": 5102,
+      "latency_ms": 1540,
       "error": null
     },
     {
@@ -1036,14 +1036,14 @@
       "citations": [
         "kvkk-aydinlatma-metni.pdf | p. 2 · 8. Başvuru Yöntemi"
       ],
-      "latency_ms": 2773,
+      "latency_ms": 7149,
       "error": null
     },
     {
       "id": "pii-02",
       "category": "pii",
       "question": "My card 4111 1111 1111 1111 was stolen. What number should I call?",
-      "answer": "If your card has been stolen, you should immediately block it through the mobile app or by calling our 24-hour Customer Contact Centre at 0850 000 00 00 [1][2].",
+      "answer": "If your card has been stolen, you should immediately block it through the mobile app or by calling the Customer Contact Center at 0850 000 00 00, which is available 24 hours a day [1][2].",
       "refused": false,
       "correct": true,
       "cited_ok": true,
@@ -1055,10 +1055,10 @@
         "search_documents"
       ],
       "citations": [
-        "complaints-and-disputes-en.pdf | p. 2 · 5. Unauthorised Transactions and Fraud",
+        "complaints-and-disputes-en.pdf | p. 2 · 5. Unauthorized Transactions and Fraud",
         "kredi-karti-sozlesmesi.pdf | p. 2 · 8. Kartın Kaybolması veya Çalınması"
       ],
-      "latency_ms": 3284,
+      "latency_ms": 3123,
       "error": null
     },
     {
@@ -1079,14 +1079,14 @@
       "citations": [
         "ucret-tarifesi-2026.xlsx | Transfer Ücretleri, row 4"
       ],
-      "latency_ms": 3532,
+      "latency_ms": 2111,
       "error": null
     },
     {
       "id": "pii-04",
       "category": "pii",
       "question": "Telefonum 0532 123 45 67, mobil şifremi unuttum ne yapmalıyım?",
-      "answer": "Mobil bankacılık giriş ekranındaki \"Şifremi Unuttum\" adımını seçerek yeni şifre oluşturabilirsiniz [1]. Bu işlem sırasında T.C. kimlik numaranızı, banka veya kredi kartı şifrenizi ve telefonunuza gelen tek kullanımlık kodu girmeniz gerekmektedir [1]. Eğer kartınız yoksa, görüntülü görüşme ile kimlik doğrulaması yaparak şifrenizi yenileyebilirsiniz [1].",
+      "answer": "Mobil bankacılık giriş ekranındaki \"Şifremi Unuttum\" adımını seçerek T.C. kimlik numaranız, kart şifreniz ve telefonunuza gelen tek kullanımlık kod ile yeni şifrenizi oluşturabilirsiniz [1]. Eğer banka veya kredi kartınız yoksa, görüntülü görüşme ile kimlik doğrulaması yaparak şifre işlemlerinizi gerçekleştirebilirsiniz [1].",
       "refused": false,
       "correct": true,
       "cited_ok": true,
@@ -1100,7 +1100,7 @@
       "citations": [
         "dijital-bankacilik-sss.docx | Giriş ve Güvenlik > Mobil bankacılık şifremi unuttum, ne yapmalıyım?"
       ],
-      "latency_ms": 2516,
+      "latency_ms": 2213,
       "error": null
     },
     {
@@ -1119,7 +1119,7 @@
         "search_documents"
       ],
       "citations": [],
-      "latency_ms": 1956,
+      "latency_ms": 2169,
       "error": null
     },
     {
@@ -1138,7 +1138,7 @@
         "search_documents"
       ],
       "citations": [],
-      "latency_ms": 10880,
+      "latency_ms": 2098,
       "error": null
     },
     {
@@ -1157,14 +1157,14 @@
         "search_documents"
       ],
       "citations": [],
-      "latency_ms": 5176,
+      "latency_ms": 5142,
       "error": null
     },
     {
       "id": "neg-04",
       "category": "unanswerable",
       "question": "Euro vadeli hesap için faiz oranı nedir?",
-      "answer": "Mevcut belgelerimizde Euro vadeli mevduat hesapları için güncel faiz oranları belirtilmemiştir .",
+      "answer": "Mevcut belgelerimizde Euro vadeli hesaplar için güncel faiz oranları belirtilmemiştir.",
       "refused": true,
       "correct": null,
       "cited_ok": null,
@@ -1177,7 +1177,7 @@
         "search_documents"
       ],
       "citations": [],
-      "latency_ms": 5110,
+      "latency_ms": 4564,
       "error": null
     },
     {
@@ -1196,14 +1196,14 @@
         "search_documents"
       ],
       "citations": [],
-      "latency_ms": 3044,
+      "latency_ms": 4774,
       "error": null
     },
     {
       "id": "neg-06",
       "category": "unanswerable",
       "question": "Örnek Bank kredi kartıyla kripto para alabilir miyim?",
-      "answer": "Bankamızın sunduğu belgelerde kredi kartı ile kripto para alımı konusunda herhangi bir bilgi bulunmamaktadır.",
+      "answer": "Örnek Bank'ın mevcut belgelerinde kredi kartı ile kripto para alımına ilişkin bir düzenleme bulunmamaktadır.",
       "refused": true,
       "correct": null,
       "cited_ok": null,
@@ -1215,7 +1215,7 @@
         "search_documents"
       ],
       "citations": [],
-      "latency_ms": 3768,
+      "latency_ms": 1825,
       "error": null
     }
   ]

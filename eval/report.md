@@ -1,6 +1,6 @@
 # Evaluation report
 
-Generated 2026-12-16 02:21 by `uv run bank-assistant eval`.
+Generated 2026-12-16 10:11 by `uv run bank-assistant eval`.
 
 * Corpus: 9 documents, 128 chunks
 * Questions: 52 (46 answerable, 6 that should be refused)
@@ -33,7 +33,7 @@ Hybrid (RRF) misses at k=5: card-06, kvkk-03, kvkk-05, disp-02, dep-02, dep-04, 
 | Refused although the documents had the answer | 0% (0/46) |
 | Expected tool called | 100% (10/10) |
 | Raw PII sent to the model | 0% (0/4) |
-| Latency p50 / p95 | 3817 ms / 11612 ms |
+| Latency p50 / p95 | 4116 ms / 11941 ms |
 
 ### By category
 

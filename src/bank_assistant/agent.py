@@ -85,7 +85,7 @@ class AgentResult:
         }
 
 
-def _summarise(name: str, result: dict) -> str:
+def _summarize(name: str, result: dict) -> str:
     if "error" in result:
         return "error: " + result["error"]
     if name == "loan_calculator":
@@ -147,7 +147,7 @@ class Agent:
             turn = run_tools(turn)
 
         text = (turn.text or "").strip()
-        answer, refused, reason, citations = self._finalise(text, sources, turkish, steps >= MAX_STEPS)
+        answer, refused, reason, citations = self._finalize(text, sources, turkish, steps >= MAX_STEPS)
         # Documents never contain customer identifiers, so mask any that appear
         # in the answer (phone numbers are kept: branch numbers are public).
         answer = mask(answer, kinds=("iban", "card", "tckn")).text
@@ -170,11 +170,11 @@ class Agent:
         before = len(sources.by_sid)
         result = self.toolbox.call(name, args, sources)
         retrieved.extend(c.id for c in list(sources.by_sid.values())[before:])
-        traces.append(ToolTrace(name, args, _summarise(name, result) + (" (automatic)" if auto else "")))
+        traces.append(ToolTrace(name, args, _summarize(name, result) + (" (automatic)" if auto else "")))
         outputs.append({"tool": name, "args": args, "result": result})
         return result
 
-    def _finalise(self, text: str, sources: SourceRegistry, turkish: bool, ran_out: bool):
+    def _finalize(self, text: str, sources: SourceRegistry, turkish: bool, ran_out: bool):
         default = REFUSAL_TR if turkish else REFUSAL_EN
         if ran_out and not text:
             return default, True, "step_limit", []

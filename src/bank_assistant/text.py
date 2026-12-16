@@ -1,4 +1,4 @@
-"""Text normalisation shared by retrieval and the tools.
+"""Text normalization shared by retrieval and the tools.
 
 Turkish needs two special cases that str.lower() gets wrong: dotted capital
 "İ" lowers to "i" and dotless capital "I" lowers to "ı". After lowering we fold

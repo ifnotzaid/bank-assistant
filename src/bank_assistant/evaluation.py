@@ -244,7 +244,7 @@ def _rate(values: list) -> tuple[float | None, int, int]:
     return sum(vals) / len(vals), sum(vals), len(vals)
 
 
-def summarise(rows: list[Row]) -> dict:
+def summarize(rows: list[Row]) -> dict:
     ans = [r for r in rows if r.category != "unanswerable"]
     neg = [r for r in rows if r.category == "unanswerable"]
     lat = sorted(r.latency_ms for r in rows if r.latency_ms)
@@ -390,7 +390,7 @@ def run(retrieval_only: bool = False, limit: int | None = None, delay: float = 4
         if fresh and cache.exists():
             cache.unlink()
         rows, complete = run_end_to_end(assistant, questions, judge, delay, cache)
-        summary = summarise(rows)
+        summary = summarize(rows)
         (EVAL_DIR / "results.json").write_text(
             json.dumps({"summary": summary, "retrieval": retrieval, "rows": [r.__dict__ for r in rows]},
                        ensure_ascii=False, indent=2), encoding="utf-8")

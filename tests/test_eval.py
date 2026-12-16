@@ -1,4 +1,4 @@
-from bank_assistant.evaluation import _is_evidence, contains_fact, load_questions, summarise, Row
+from bank_assistant.evaluation import _is_evidence, contains_fact, load_questions, summarize, Row
 from bank_assistant.text import looks_turkish
 
 QUESTIONS = load_questions()
@@ -39,7 +39,7 @@ def test_summary_counts_refusals_and_leaks():
         Row("c", "unanswerable", "q", refused=True, latency_ms=300),
         Row("d", "pii", "q", correct=True, cited_ok=True, pii_leak=False, latency_ms=400),
     ]
-    s = summarise(rows)
+    s = summarize(rows)
     assert s["answer_correctness"][1:] == (2, 3)
     assert s["refusal_on_unanswerable"][0] == 1.0
     assert s["false_refusal"][1:] == (1, 3)

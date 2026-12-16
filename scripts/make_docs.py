@@ -219,13 +219,13 @@ COMPLAINTS = {
     "sections": [
         ("1. Purpose and Scope", [
             "This procedure explains how customers of Örnek Bank can submit a complaint, how long each step takes, and "
-            "how to dispute a card transaction they do not recognise or did not receive goods or services for.",
+            "how to dispute a card transaction they do not recognize or did not receive goods or services for.",
             "It applies to all retail customers, including holders of debit cards, credit cards and prepaid cards "
             "issued by Örnek Bank.",
         ]),
         ("2. How to Submit a Complaint", [
             "You can submit a complaint through any of these channels: any Örnek Bank branch, the Customer Contact "
-            "Centre on 0850 000 00 00, the Complaints form in the mobile app, or the contact form on the website.",
+            "Center on 0850 000 00 00, the Complaints form in the mobile app, or the contact form on the website.",
             "Please include your name, a way to reach you, the product concerned, and a short description of what "
             "happened. Do not send your full card number, PIN or mobile banking password in any message. Our staff "
             "will never ask for your PIN or password.",
@@ -243,20 +243,20 @@ COMPLAINTS = {
             "you can open a dispute (chargeback request). Disputes must be raised within 90 days of the transaction "
             "date. After 90 days the card network rules may no longer allow a chargeback.",
             "To open a dispute, use Cards > Transaction Details > Dispute in the mobile app, or call the Customer "
-            "Contact Centre. You will be asked for the transaction date, amount, merchant name and, where relevant, "
+            "Contact Center. You will be asked for the transaction date, amount, merchant name and, where relevant, "
             "proof that you tried to resolve the issue with the merchant first.",
             "For disputes of 5,000 TL or less, we may give a provisional credit to your account within 10 business "
-            "days while the investigation continues. If the dispute is later decided in the merchant's favour, the "
+            "days while the investigation continues. If the dispute is later decided in the merchant's favor, the "
             "provisional credit is reversed and we will explain why.",
             "Most investigations are completed within 45 days. Cases that go to card network arbitration can take up "
             "to 120 days.",
         ]),
-        ("5. Unauthorised Transactions and Fraud", [
+        ("5. Unauthorized Transactions and Fraud", [
             "If you think your card details have been stolen, block the card at once from the mobile app (Cards > "
             "Temporarily Block) or by calling 0850 000 00 00, which is open 24 hours a day.",
-            "Your liability for unauthorised use in the 24 hours before you report a lost or stolen credit card is "
+            "Your liability for unauthorized use in the 24 hours before you report a lost or stolen credit card is "
             "limited to 150 TL, unless you acted with gross negligence or intent. After you report it, you are not "
-            "liable for further unauthorised use.",
+            "liable for further unauthorized use.",
             "We will never call or message you to ask you to move money to a \"safe account\". If anyone asks you to "
             "do this, end the call and contact us through the official numbers.",
         ]),
