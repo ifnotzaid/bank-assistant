@@ -16,6 +16,49 @@ const usd = (x) => x === null || x === undefined ? "unknown" : x === 0 ? "$0" : 
 const plural = (n, one, many = one + "s") => `${n} ${n === 1 ? one : many}`;
 const shortTitle = (t) => t.replace(/^Erguvan Bank /, "");
 
+const motionButton = $("motion");
+function labelMotion() {
+  motionButton.title = calm.matches ? "Play animations" : "Pause animations";
+  motionButton.setAttribute("aria-label", motionButton.title);
+}
+motionButton.onclick = () => calm.toggle();
+calm.addEventListener("change", labelMotion);
+labelMotion();
+
+/* ---------- The flower ---------- */
+
+// The erguvan flower in the question box shows what the assistant is doing:
+// it leans in while you type, ripples while it works, blooms on an answer and
+// shakes its head on a refusal. All of it is decoration for sighted visitors;
+// the same states are announced as text.
+const flower = $("mood");
+let moodTimer = 0;
+
+function mood(name, ms) {
+  clearTimeout(moodTimer);
+  flower.classList.remove("listen", "think", "bloom", "no");
+  void flower.getBoundingClientRect(); // restarts the animation if the mood repeats
+  if (name) flower.classList.add(name);
+  if (ms) moodTimer = setTimeout(() => mood(input.value ? "listen" : ""), ms);
+}
+
+function shedPetals() {
+  if (calm.matches) return;
+  const box = flower.getBoundingClientRect();
+  for (let i = 0; i < 9; i++) {
+    const p = el(`<span class="petal" aria-hidden="true"></span>`);
+    p.style.left = `${box.left + box.width / 2}px`;
+    p.style.top = `${box.top + box.height / 2}px`;
+    document.body.append(p);
+    const x = (Math.random() - 0.35) * 190, up = -40 - Math.random() * 90, spin = (Math.random() - 0.5) * 700;
+    p.animate([
+      { transform: "translate(-50%, -50%) scale(.4)", opacity: 1 },
+      { transform: `translate(${x * 0.6}px, ${up}px) rotate(${spin * 0.5}deg)`, opacity: 1, offset: 0.4, easing: "ease-in" },
+      { transform: `translate(${x}px, ${up + 120}px) rotate(${spin}deg)`, opacity: 0 },
+    ], { duration: 1300 + Math.random() * 700, easing: "cubic-bezier(.2,.7,.4,1)" }).onfinish = () => p.remove();
+  }
+}
+
 /* ---------- Receipt ---------- */
 
 const PII = { tckn: ["ID number"], iban: ["IBAN"], card: ["card number"], phone: ["phone number"], email: ["email address", "email addresses"] };
@@ -110,7 +153,7 @@ function showAnswer(turn, r) {
   main.querySelector(".thinking").remove();
   showMasked(turn, r.masked_question, r.pii_masked);
   if (r.refused) main.append(el(`<div class="stamp">REFUSED</div>`));
-  main.append(el(`<div class="answer">${renderAnswer(r.answer, r.citations)}</div>`));
+  main.append(el(`<div class="answer reveal">${renderAnswer(r.answer, r.citations)}</div>`));
   if (r.refused) main.append(el(`<p class="why">The assistant only answers from the bank's documents. When they do not cover a question, it says so instead of guessing.</p>`));
   if (r.citations.length) {
     main.append(el(`<ul class="sources" aria-label="Sources">${r.citations.map((c) => `<li><button data-n="${c.n}">
@@ -123,23 +166,76 @@ function showAnswer(turn, r) {
     const c = r.citations.find((x) => String(x.n) === e.target.closest("[data-n]")?.dataset.n);
     if (c) openSource(c, r.answer);
   });
+  // Pointing at a number in the text lights up its source below, and the other way round.
+  const link = (e) => {
+    const n = e.type === "pointerleave" ? null : e.target.closest("[data-n]")?.dataset.n;
+    for (const b of main.querySelectorAll("[data-n]")) b.classList.toggle("linked", b.dataset.n === n);
+  };
+  for (const type of ["pointerover", "focusin", "pointerleave"]) main.addEventListener(type, link);
+}
+
+/* ---------- While the assistant works ---------- */
+
+// Pages of the bank's documents pass by under a highlighter. The line next to
+// them follows the real steps the server reports, so it is never made up.
+let titles = ["Credit Card Agreement", "Schedule of Fees", "Branches"];
+
+function newDesk() {
+  const first = Math.floor(Math.random() * titles.length);
+  const sheet = (i) => `<div class="sheet"><b>${esc(titles[(first + i) % titles.length])}</b><i></i><i></i><i></i><i></i><i></i><i></i></div>`;
+  const desk = el(`<div class="thinking"><div class="desk" aria-hidden="true">${sheet(0)}${sheet(1)}${sheet(2)}</div>
+    <div class="doing"><svg class="flower think" viewBox="-16 -16 32 32" aria-hidden="true">${flower.innerHTML}</svg>
+    <p class="now"></p><p class="slow" hidden>The model is slow right now. Still waiting for it.</p></div></div>`);
+  let next = first + 3;
+  for (const s of desk.querySelectorAll(".sheet")) {
+    s.addEventListener("animationiteration", (e) => { if (e.target === s) s.firstChild.textContent = titles[next++ % titles.length]; });
+  }
+  return desk;
+}
+
+function say(turn, text) {
+  const now = turn.querySelector(".now");
+  if (now) now.replaceWith(el(`<p class="now">${[...text.matchAll(/\S+\s*/g)].map(([w]) => `<span>${esc(w)}</span>`).join("")}</p>`));
+}
+
+function afterTool(e) {
+  const n = Number(e.summary.match(/(\d+) result/)?.[1]);
+  if (e.name === "loan_calculator") return "Worked out the loan. Checking it against the documents";
+  if (n === 0) return "Nothing found there. Thinking again";
+  if (n) return `Found ${plural(n, "match", "matches")}. Reading ${n === 1 ? "it" : "them"} closely`;
+  return "Reading what came back";
 }
 
 async function ask(text) {
   text = text.trim();
-  if (busy || !text) return;
+  if (busy) return;
+  if (!text) { mood("no", 700); input.focus(); return; }
   busy = true;
   $("send").disabled = true;
   input.value = "";
+  stopTyping();
+  $("composer").classList.remove("ready");
   autosize();
   showPage(false);
+  mood("think");
 
   const id = chatId;
   const turn = el(`<article class="turn"><div class="main"><h2 class="asked">${esc(text)}</h2>
-    <p class="answer thinking">Reading the documents…</p></div></article>`);
+    </div></article>`);
+  turn.firstElementChild.append(newDesk());
+  say(turn, "Looking for personal data to hide");
   const rec = newReceipt(`Receipt no. ${String(++receiptNo).padStart(3, "0")}`);
   const list = rec.querySelector("ol");
-  const wait = (name) => { list.querySelector(".wait")?.remove(); list.append(el(lineHTML({ name }, "wait"))); };
+  const began = performance.now();
+  const wait = (name) => { list.querySelector(".wait")?.remove(); list.append(el(lineHTML({ name }, "wait"))); tickClock(); };
+  // A running clock on the receipt, so a slow model never looks like a frozen page.
+  const tickClock = () => {
+    const passed = performance.now() - began, span = list.querySelector(".wait span");
+    if (span) span.textContent = `${(passed / 1000).toFixed(1)} s`;
+    const slow = turn.querySelector(".slow");
+    if (slow && passed > 9000) slow.hidden = false;
+  };
+  const clock = setInterval(tickClock, 100);
   const print = (line) => { list.querySelector(".wait")?.remove(); list.append(el(lineHTML(line, "new"))); };
   turn.append(rec);
   thread.append(turn);
@@ -148,14 +244,16 @@ async function ask(text) {
   $("announce").textContent = "Working on the answer.";
 
   const onEvent = (e) => {
-    if (e.type === "masked") { print(maskLine(e.pii_masked)); showMasked(turn, e.question, e.pii_masked); wait("Asking the model"); }
-    else if (e.type === "tool") { print(toolLine(e)); wait("Asking the model"); }
-    else if (e.type === "switch") { print(switchLine(e.from, e.to)); wait(e.to === NO_MODEL ? "Searching" : "Asking the backup model"); }
+    if (e.type === "masked") { print(maskLine(e.pii_masked)); showMasked(turn, e.question, e.pii_masked); wait("Asking the model"); say(turn, "Thinking about your question"); }
+    else if (e.type === "tool") { print(toolLine(e)); wait("Asking the model"); say(turn, afterTool(e)); }
+    else if (e.type === "switch") { print(switchLine(e.from, e.to)); wait(e.to === NO_MODEL ? "Searching" : "Asking the backup model"); say(turn, e.to === NO_MODEL ? "No model is answering. Searching the documents directly" : "The first model is busy. Asking a second one"); }
     else if (e.type === "error") throw new Error(e.detail);
     else if (e.type === "result") {
       const r = e.result;
       fillReceipt(rec, r);
       showAnswer(turn, r);
+      rec.classList.add("done");
+      if (r.refused) mood("no", 900); else { mood("bloom", 1200); if (id === chatId) shedPetals(); }
       if (id === chatId) turn.scrollIntoView({ block: "start" });
       if (id === chatId) {
         $("announce").textContent = `${r.refused ? "Refused. " : ""}${r.answer}`;
@@ -176,12 +274,14 @@ async function ask(text) {
     }
     if (!await readLines(res.body, onEvent)) throw new Error("The connection closed before the answer arrived. Ask again.");
   } catch (err) {
+    mood("no", 900);
     const msg = err instanceof TypeError ? "The server cannot be reached. Check that it is running, then ask again." : err.message;
     turn.querySelector(".thinking")?.replaceWith(el(`<p class="answer">${esc(msg)}</p>`));
     list.querySelector(".wait")?.remove();
     list.append(el(lineHTML({ name: "Stopped", detail: "No answer was produced.", bad: true })));
     if (id === chatId) { $("announce").textContent = msg; input.value ||= text; autosize(); }
   } finally {
+    clearInterval(clock);
     busy = false;
     $("send").disabled = false;
     if (matchMedia("(hover: hover)").matches) input.focus({ preventScroll: true }); // no keyboard pop-up on phones
@@ -272,10 +372,15 @@ function showEvaluation(e) {
     [secs(s.latency_p50_ms), "median time to answer"],
   ];
   if (s.usage) facts.push([`$${s.usage.cost_mean_usd.toFixed(4)}`, "estimated cost per answer"]);
-  $("proof").innerHTML = facts.map(([n, w]) => `<div><div class="num">${n}</div><div class="what">${w}</div></div>`).join("")
+  $("proof").innerHTML = facts.map(([n, w]) => `<div><div class="num" data-to="${esc(n)}">${n}</div><div class="what">${w}</div></div>`).join("")
     + `<button type="button">See all results</button>`;
   $("proof").querySelector("button").onclick = () => $("eval").showModal();
   $("proof").hidden = false;
+  if (!calm.matches) new IntersectionObserver(([entry], seen) => {
+    if (!entry.isIntersecting) return;
+    seen.disconnect();
+    for (const n of $("proof").querySelectorAll(".num")) countUp(n);
+  }).observe($("proof"));
 
   const rows = [
     ["Answer contains the expected facts", frac(s.answer_correctness)],
@@ -306,12 +411,63 @@ function showEvaluation(e) {
   for (const b of $("eval-body").querySelectorAll(".bar")) b.style.width = `${b.dataset.w * 100}%`;
 }
 
+// Counts the first number in "46/46", "4.7 s" or "$0.0008" up from zero.
+function countUp(node) {
+  const text = node.dataset.to, [first] = text.match(/[\d.]+/), digits = (first.split(".")[1] || "").length;
+  const start = performance.now();
+  const step = (now) => {
+    const k = Math.min(1, Math.max(0, now - start) / 1100), eased = 1 - (1 - k) ** 3;
+    node.textContent = k === 1 ? text : text.replace(first, (Number(first) * eased).toFixed(digits));
+    if (k < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
+// Types a few example questions into the empty question box, once, then stops.
+const PLACEHOLDER = input.placeholder;
+let typing = 0;
+function stopTyping() { clearTimeout(typing); typing = 0; input.placeholder = PLACEHOLDER; }
+function typeExamples(questions) {
+  if (calm.matches || document.activeElement === input || input.value) return;
+  let q = 0, n = 0, step = 1;
+  const next = () => {
+    n += step;
+    input.placeholder = questions[q].slice(0, n) || "\u200b";
+    let pause = step > 0 ? 34 + Math.random() * 46 : 13;
+    if (n >= questions[q].length && step > 0) { step = -1; pause = 1900; }
+    else if (n <= 0) { step = 1; q++; pause = 350; }
+    if (q >= questions.length) return stopTyping();
+    typing = setTimeout(next, pause);
+  };
+  typing = setTimeout(next, 1600);
+}
+input.addEventListener("focus", stopTyping);
+
+// The sample receipt tilts toward the pointer, like paper held in the hand.
+if (matchMedia("(hover: hover)").matches) {
+  const hero = document.querySelector(".hero"), sample = $("sample");
+  hero.addEventListener("pointermove", (e) => {
+    if (calm.matches) return;
+    const box = sample.getBoundingClientRect(), side = (v) => Math.max(-1, Math.min(1, v));
+    sample.style.setProperty("--ry", `${side((e.clientX - box.left - box.width / 2) / 500) * 7}deg`);
+    sample.style.setProperty("--rx", `${side((e.clientY - box.top - box.height / 2) / 400) * -5}deg`);
+  });
+  hero.addEventListener("pointerleave", () => { sample.style.setProperty("--ry", "0deg"); sample.style.setProperty("--rx", "0deg"); });
+}
+
 function autosize() {
   input.style.height = "auto";
   input.style.height = Math.min(input.scrollHeight, 150) + "px";
 }
 $("composer").addEventListener("submit", (e) => { e.preventDefault(); ask(input.value); });
-input.addEventListener("input", autosize);
+input.addEventListener("input", () => {
+  autosize();
+  $("composer").classList.toggle("ready", Boolean(input.value.trim()));
+  if (busy) return;
+  if (!input.value) mood("");
+  else if (!flower.classList.contains("listen")) mood("listen");
+  if (!calm.matches) flower.animate([{ rotate: "0deg" }, { rotate: `${Math.random() < 0.5 ? -14 : 14}deg` }, { rotate: "0deg" }], { duration: 220, easing: "ease-out" });
+});
 input.addEventListener("keydown", (e) => {
   if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); ask(input.value); }
 });
@@ -348,11 +504,13 @@ get("/static/examples.json").then((list) => {
       $("quick").append(quick);
     }
   }
+  typeExamples(list.filter((ex) => ex.lang === "en" && ex.question.length < 60).slice(0, 3).map((ex) => ex.question));
 }).catch(() => {});
 
 get("/api/evaluation").then(showEvaluation).catch(() => {});
 
 get("/api/documents").then((docs) => {
+  titles = docs.map((d) => shortTitle(d.title));
   $("doc-list").innerHTML = docs.map((d) => `<li><a href="/files/${encodeURIComponent(d.id)}" target="_blank" rel="noopener">
     <span class="t">${esc(d.type.toUpperCase())}</span><span lang="${esc(d.lang)}">${esc(shortTitle(d.title))}</span>
     <small>${d.lang === "tr" ? "Turkish" : "English"}, ${d.chunks} passages</small></a></li>`).join("");

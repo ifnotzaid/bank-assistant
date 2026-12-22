@@ -7,6 +7,7 @@
   <meta name="theme-color" content="#24091f">
   <meta name="description" content="An AI assistant that answers questions from a fictional bank's documents, cites the exact passage and shows every step it took.">
   <title>Erguvan Bank · Answers with receipts</title>
+  <script src="/static/motion.js"></script>
   <link rel="stylesheet" href="/static/app.css">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-20 -20 40 40'><rect x='-20' y='-20' width='40' height='40' rx='9' fill='%2335102d'/><g fill='%23f29ac2'><ellipse cy='-8.4' rx='4.3' ry='7'/><ellipse cy='-8.4' rx='4.3' ry='7' transform='rotate(72)'/><ellipse cy='-8.4' rx='4.3' ry='7' transform='rotate(144)'/><ellipse cy='-8.4' rx='4.3' ry='7' transform='rotate(216)'/><ellipse cy='-8.4' rx='4.3' ry='7' transform='rotate(288)'/></g></svg>">
 </head>
@@ -15,13 +16,14 @@
 
   <header class="top" id="top">
     <button class="brand" id="home-btn" aria-label="Erguvan Bank, start page">
-      <svg viewBox="-16 -16 32 32" aria-hidden="true"><g><ellipse cx="0" cy="-8.4" rx="4.3" ry="7"/><ellipse cx="0" cy="-8.4" rx="4.3" ry="7" transform="rotate(72)"/><ellipse cx="0" cy="-8.4" rx="4.3" ry="7" transform="rotate(144)"/><ellipse cx="0" cy="-8.4" rx="4.3" ry="7" transform="rotate(216)"/><ellipse cx="0" cy="-8.4" rx="4.3" ry="7" transform="rotate(288)"/></g><circle r="2.2"/></svg>
+      <svg class="flower" viewBox="-16 -16 32 32" aria-hidden="true"><g><g><ellipse cx="0" cy="-8.4" rx="4.3" ry="7"/></g><g transform="rotate(72)"><ellipse cx="0" cy="-8.4" rx="4.3" ry="7"/></g><g transform="rotate(144)"><ellipse cx="0" cy="-8.4" rx="4.3" ry="7"/></g><g transform="rotate(216)"><ellipse cx="0" cy="-8.4" rx="4.3" ry="7"/></g><g transform="rotate(288)"><ellipse cx="0" cy="-8.4" rx="4.3" ry="7"/></g></g><circle r="2.2"/></svg>
       <span>Erguvan <i>Bank</i></span>
     </button>
     <nav aria-label="About this project">
       <button id="open-docs">Documents</button>
       <button id="open-eval">Test results</button>
       <a href="https://github.com/ifnotzaid/bank-assistant" target="_blank" rel="noopener">Code</a>
+      <button id="motion" class="motion"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="play" d="M4 2.2v11.6L13.5 8z"/><path class="pause" d="M4 2.5h3v11H4zM9.5 2.5h3v11h-3z"/></svg><span>Play animations</span></button>
       <button id="clear" class="solid" hidden>New chat</button>
     </nav>
   </header>
@@ -61,6 +63,7 @@
     <div class="dock" id="dock">
       <form class="composer" id="composer">
         <label class="sr" for="input">Your question</label>
+        <svg class="flower" id="mood" viewBox="-16 -16 32 32" aria-hidden="true"><g><g><ellipse cx="0" cy="-8.4" rx="4.3" ry="7"/></g><g transform="rotate(72)"><ellipse cx="0" cy="-8.4" rx="4.3" ry="7"/></g><g transform="rotate(144)"><ellipse cx="0" cy="-8.4" rx="4.3" ry="7"/></g><g transform="rotate(216)"><ellipse cx="0" cy="-8.4" rx="4.3" ry="7"/></g><g transform="rotate(288)"><ellipse cx="0" cy="-8.4" rx="4.3" ry="7"/></g></g><circle r="2.2"/></svg>
         <textarea id="input" rows="1" placeholder="Ask your own question" maxlength="1000" aria-describedby="hint"></textarea>
         <button type="submit" id="send">Ask</button>
       </form>

@@ -1,4 +1,5 @@
 import json
+import re
 
 import pytest
 from fastapi.testclient import TestClient
@@ -170,3 +171,10 @@ def test_only_the_number_of_forwarded_addresses_is_logged(make_client, caplog):
     lines = [r.getMessage() for r in caplog.records if "X-Forwarded-For" in r.getMessage()]
     assert lines == ["X-Forwarded-For has 2 entries; TRUSTED_PROXIES is 0."]
     assert "203.0.113.7" not in caplog.text
+
+
+def test_every_script_and_style_on_the_page_is_served(make_client):
+    c, _, _ = make_client()
+    paths = re.findall(r'(?:src|href)="(/static/[^"]+)"', c.get("/").text)
+    assert "/static/motion.js" in paths
+    assert all(c.get(p).status_code == 200 for p in paths)

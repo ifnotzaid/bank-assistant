@@ -4,6 +4,8 @@ A retrieval-augmented assistant that answers customer questions over a bank's PD
 
 Every answer also comes with a receipt: the steps the agent took, the tokens it used, how long it took and what it would cost. It runs on Google Gemini (free tier) with function calling, and has a demo mode that needs no API key.
 
+**Try it: [erguvan-demo.onrender.com](https://erguvan-demo.onrender.com)** (it sleeps when nobody visits, so the first load can take about a minute)
+
 ![The landing page: a question box, a receipt listing the agent's steps, time and cost, and the evaluation results, over a drawing of the Bosphorus at dusk](docs/screenshot.png)
 
 > **All documents are synthetic.** "Erguvan Bank" is a fictional bank made up for this project. *Erguvan* is the Turkish name of the Judas tree that flowers along the Bosphorus. Its rates, fees, branches and addresses are invented, and every file carries a notice saying so.
@@ -62,7 +64,7 @@ flowchart LR
 | `src/bank_assistant/server.py`, `limits.py` | API, step streaming, input limits, rate limits and the query log |
 | `src/bank_assistant/demo.py` | Recorded answers, for running without a key and for outages |
 | `src/bank_assistant/evaluation.py` | Retrieval and end-to-end evaluation, report writer |
-| `src/bank_assistant/web/` | Plain HTML/CSS/JS front end with no build step. `scene.js` draws the landing scene in code. |
+| `src/bank_assistant/web/` | Plain HTML/CSS/JS front end with no build step. `scene.js` draws the landing scene in code. While you wait for an answer, the page shows the real steps the server reports. Animations follow the system's "reduce motion" setting, and a button in the top bar overrides it. |
 | `scripts/make_docs.py` | Generates the synthetic document set |
 | `eval/questions.yaml` | The evaluation set |
 
@@ -104,7 +106,7 @@ uv run bank-assistant eval --retrieval-only
 uv run bank-assistant eval --fresh      # ignore answers cached by an earlier run
 uv run bank-assistant eval --model gemini-3.5-flash-lite   # score the backup, in its own report
 uv run bank-assistant record            # re-record the demo-mode answers
-uv run pytest                           # 108 tests, no API key needed
+uv run pytest                           # 109 tests, no API key needed
 uv run python scripts/make_docs.py      # rebuild the synthetic documents
 uv run bank-assistant embed             # then refresh data/embeddings.npz
 ```
