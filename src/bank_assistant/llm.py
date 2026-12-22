@@ -7,6 +7,7 @@ fallback when no API key is set.
 
 from __future__ import annotations
 
+import importlib
 import json
 import logging
 import random
@@ -106,18 +107,29 @@ def with_retry(fn: Callable[[], Any], attempts: int = 5, base: float = 2.0) -> A
             time.sleep(wait)
 
 
+def _network_errors() -> tuple[type[Exception], ...]:
+    """Timeouts and dropped connections. google-genai 3 talks through httpx2
+    and older versions through httpx, so either one may be missing."""
+    found = []
+    for name in ("httpx", "httpx2"):
+        try:
+            found.append(importlib.import_module(name).HTTPError)
+        except ImportError:
+            pass
+    return tuple(found)
+
+
 def quick_retry(fn: Callable[[], Any], name: str, budget: float = QUICK_TIMEOUT_MS / 1000) -> Any:
     """For use when there is something to fall back to. Retries a fast failure
     once, never a slow one, and turns every API or network error into
     ModelUnavailable."""
-    import httpx
     from google.genai import errors
 
     started = time.monotonic()
     for attempt in range(QUICK_ATTEMPTS):
         try:
             return fn()
-        except (errors.APIError, httpx.HTTPError) as e:
+        except (errors.APIError, *_network_errors()) as e:
             code = getattr(e, "code", None)
             if code == 429 and "PerDay" in str(e):
                 raise DailyQuotaExceeded(str(e)) from e

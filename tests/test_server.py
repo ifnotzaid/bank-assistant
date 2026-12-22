@@ -161,3 +161,12 @@ def test_evaluation_endpoint_reads_the_saved_results(client):
     c, _, _ = client
     data = c.get("/api/evaluation").json()
     assert data["summary"]["answer_correctness"][2] > 0 and "rows" not in data
+
+
+def test_only_the_number_of_forwarded_addresses_is_logged(make_client, caplog):
+    c, _, _ = make_client()
+    for _ in range(2):
+        c.post("/api/chat", json={"message": "kart"}, headers={"X-Forwarded-For": "203.0.113.7, 198.51.100.2"})
+    lines = [r.getMessage() for r in caplog.records if "X-Forwarded-For" in r.getMessage()]
+    assert lines == ["X-Forwarded-For has 2 entries; TRUSTED_PROXIES is 0."]
+    assert "203.0.113.7" not in caplog.text

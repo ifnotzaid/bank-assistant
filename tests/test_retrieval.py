@@ -93,3 +93,33 @@ def test_embeddings_are_kept_when_a_later_batch_fails(chunks, tmp_path):
         Index(chunks, e, cache)
     assert Index(chunks, e, cache).has_dense
     assert e.embedded == len(chunks)  # the first batch was not embedded twice
+
+
+def test_shipped_embeddings_cover_every_passage(chunks):
+    """Fails when the documents change: run `bank-assistant embed` again."""
+    from bank_assistant.index import EmbeddingCache
+
+    from .conftest import DOCS
+
+    shipped = EmbeddingCache(None, DOCS.parent / "embeddings.npz").data
+    keys = [EmbeddingCache.key("gemini-embedding-001@768", c.search_text) for c in chunks]
+    assert all(k in shipped for k in keys) and len(shipped) == len(keys)
+
+
+def test_shipped_embeddings_are_used_instead_of_calling_the_api(chunks, tmp_path):
+    class Once:
+        name = "once"
+
+        def embed_documents(self, texts):
+            return np.random.default_rng(1).random((len(texts), 4))
+
+    class Never:
+        name = "once"
+
+        def embed_documents(self, texts):
+            raise AssertionError("should not be called")
+
+    first = Index(chunks, Once())
+    first.save_embeddings(tmp_path / "embeddings.npz")
+    second = Index(chunks, Never(), tmp_path / "cache.json", shipped=tmp_path / "embeddings.npz")
+    assert np.allclose(first.vectors, second.vectors, atol=1e-6)

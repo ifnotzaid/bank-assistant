@@ -14,6 +14,7 @@ RUN useradd --uid 1000 --create-home app
 WORKDIR /app
 COPY --from=build /opt/venv /opt/venv
 COPY data/docs ./data/docs
+COPY data/embeddings.npz ./data/embeddings.npz
 COPY eval/results.json ./eval/results.json
 RUN mkdir -p var && chown app:app var
 ENV PATH=/opt/venv/bin:$PATH \

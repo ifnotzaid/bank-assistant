@@ -1,0 +1,17 @@
+# Render Blueprint for the public demo: https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: erguvan-demo
+    runtime: docker
+    plan: free
+    region: frankfurt
+    branch: main
+    autoDeployTrigger: checksPass # deploy only after the tests pass on GitHub
+    healthCheckPath: /api/health
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false # typed into Render's dashboard, never stored here
+      - key: TRUSTED_PROXIES
+        value: "3"
+      - key: LOG_TEXT
+        value: "false"

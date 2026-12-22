@@ -4,6 +4,7 @@
     bank-assistant ask "question"  answer one question in the terminal
     bank-assistant eval            run the evaluation and write eval/report.md
     bank-assistant ingest          parse the documents and print a summary
+    bank-assistant embed           save the document embeddings that ship with the repository
     bank-assistant record          save real answers to the example questions for demo mode
 """
 
@@ -21,7 +22,7 @@ def setup_logging() -> None:
     handler.addFilter(PIIRedactingFilter())
     handler.setFormatter(logging.Formatter("%(asctime)s %(levelname)s %(name)s: %(message)s", "%H:%M:%S"))
     logging.basicConfig(level=logging.INFO, handlers=[handler], force=True)
-    for noisy in ("httpx", "google_genai", "google_genai.models"):
+    for noisy in ("httpx", "httpx2", "google_genai", "google_genai.models"):
         logging.getLogger(noisy).setLevel(logging.WARNING)
 
 
@@ -41,6 +42,7 @@ def main(argv: list[str] | None = None) -> None:
     ev.add_argument("--model", help="evaluate this model instead, for example the backup")
     ev.add_argument("--note", help="a remark about this run, saved and shown with the results")
     sub.add_parser("ingest", help="parse documents and print a summary")
+    sub.add_parser("embed", help="save the document embeddings that ship with the repository")
     sub.add_parser("record", help="record real answers to the example questions for demo mode")
     args = parser.parse_args(argv)
     setup_logging()
@@ -63,6 +65,15 @@ def main(argv: list[str] | None = None) -> None:
 
         run(retrieval_only=args.retrieval_only, limit=args.limit, delay=args.delay, fresh=args.fresh,
             model=args.model, note=args.note)
+        return
+
+    if args.cmd == "embed":
+        assistant = build(fallback=False)
+        if not assistant.index.has_dense:
+            raise SystemExit("Embeddings are not available. Check GEMINI_API_KEY or try again in a few minutes.")
+        path = assistant.settings.docs_dir.parent / "embeddings.npz"
+        assistant.index.save_embeddings(path)
+        print(f"{len(assistant.index.chunks)} embeddings written to {path}")
         return
 
     if args.cmd == "record":
@@ -97,7 +108,8 @@ def main(argv: list[str] | None = None) -> None:
 
     host, port = assistant.settings.host, assistant.settings.port
     print(f"\n  Erguvan Bank assistant running at http://localhost:{port}\n")
-    uvicorn.run(create_app(assistant), host=host, port=port, log_level="warning")
+    uvicorn.run(create_app(assistant), host=host, port=port, log_level="warning",
+                proxy_headers=False)  # client_address() decides which forwarded address to trust
 
 
 if __name__ == "__main__":

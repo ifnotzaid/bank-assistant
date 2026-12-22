@@ -93,7 +93,8 @@ def build(settings: Settings | None = None, use_dense: bool = True, fallback: bo
     if not chunks:
         raise SystemExit(f"No documents found in {s.docs_dir}. Set BANK_ASSISTANT_HOME or DOCS_DIR.")
     try:
-        index = Index(chunks, embedder, cache_path=s.index_dir / "embeddings.json", keyword_backup=fallback)
+        index = Index(chunks, embedder, cache_path=s.index_dir / "embeddings.json", keyword_backup=fallback,
+                      shipped=s.docs_dir.parent / "embeddings.npz")
     except Exception as e:  # network or quota trouble: keep working with BM25 only
         log.warning("Embedding the corpus failed (%s). Falling back to keyword search.", type(e).__name__)
         index = Index(chunks)

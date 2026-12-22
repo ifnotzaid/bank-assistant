@@ -71,13 +71,20 @@ class Hit:
 
 
 class EmbeddingCache:
-    """Stores document embeddings on disk so the corpus is embedded only once."""
+    """Stores document embeddings on disk so the corpus is embedded only once.
 
-    def __init__(self, path: Path | None):
+    `shipped` is a read-only file that comes with the repository, so a fresh
+    install or container starts without embedding anything. Entries are keyed by
+    model and text, so a changed document is simply embedded again."""
+
+    def __init__(self, path: Path | None, shipped: Path | None = None):
         self.path = path
         self.data: dict[str, list[float]] = {}
+        if shipped and shipped.exists():
+            with np.load(shipped) as f:
+                self.data = dict(zip(f["keys"].tolist(), f["vectors"].tolist()))
         if path and path.exists():
-            self.data = json.loads(path.read_text(encoding="utf-8"))
+            self.data.update(json.loads(path.read_text(encoding="utf-8")))
 
     @staticmethod
     def key(model: str, text: str) -> str:
@@ -91,7 +98,7 @@ class EmbeddingCache:
 
 class Index:
     def __init__(self, chunks: list[Chunk], embedder: Embedder | None = None, cache_path: Path | None = None,
-                 keyword_backup: bool = False):
+                 keyword_backup: bool = False, shipped: Path | None = None):
         """keyword_backup: when a question cannot be embedded, answer the search
         with BM25 instead of failing. The evaluation leaves this off."""
         self.chunks = chunks
@@ -102,10 +109,10 @@ class Index:
         self._embed_down_until = 0.0
         self.vectors: np.ndarray | None = None
         if embedder is not None and chunks:
-            self.vectors = self._embed_corpus(embedder, cache_path)
+            self.vectors = self._embed_corpus(embedder, cache_path, shipped)
 
-    def _embed_corpus(self, embedder: Embedder, cache_path: Path | None) -> np.ndarray:
-        cache = EmbeddingCache(cache_path)
+    def _embed_corpus(self, embedder: Embedder, cache_path: Path | None, shipped: Path | None) -> np.ndarray:
+        cache = EmbeddingCache(cache_path, shipped)
         keys = [cache.key(embedder.name, c.search_text) for c in self.chunks]
         missing = [i for i, k in enumerate(keys) if k not in cache.data]
         for start in range(0, len(missing), EMBED_BATCH):
@@ -117,6 +124,11 @@ class Index:
             cache.save()
         mat = np.array([cache.data[k] for k in keys], dtype=np.float32)
         return mat / np.linalg.norm(mat, axis=1, keepdims=True)
+
+    def save_embeddings(self, path: Path) -> None:
+        """Write the file that EmbeddingCache reads as `shipped`."""
+        keys = [EmbeddingCache.key(self.embedder.name, c.search_text) for c in self.chunks]
+        np.savez_compressed(path, keys=np.array(keys), vectors=self.vectors.astype(np.float32))
 
     @property
     def has_dense(self) -> bool:

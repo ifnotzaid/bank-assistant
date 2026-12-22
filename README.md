@@ -89,6 +89,12 @@ docker run --rm -p 8000:8000 --env-file .env -e HOST=0.0.0.0 bank-assistant
 
 `HOST` is set again on the last line because a `.env` copied from the example sets it to `127.0.0.1`, which is not reachable from outside a container. The image runs as a non-root user and does not contain `.env`, logs or caches.
 
+### On Render
+
+[`render.yaml`](render.yaml) describes a free Render web service: in Render, choose New > Blueprint, pick this repository and type in the Gemini key. It redeploys only after the tests pass on GitHub. The free plan stops the app after 15 minutes without visitors, and the next visitor waits while it starts again.
+
+The app logs once how many `X-Forwarded-For` entries a request carries (only the number, never the addresses). For a direct visit that number is the right value for `TRUSTED_PROXIES`.
+
 Other commands:
 
 ```bash
@@ -98,8 +104,9 @@ uv run bank-assistant eval --retrieval-only
 uv run bank-assistant eval --fresh      # ignore answers cached by an earlier run
 uv run bank-assistant eval --model gemini-3.5-flash-lite   # score the backup, in its own report
 uv run bank-assistant record            # re-record the demo-mode answers
-uv run pytest                           # 103 tests, no API key needed
+uv run pytest                           # 108 tests, no API key needed
 uv run python scripts/make_docs.py      # rebuild the synthetic documents
+uv run bank-assistant embed             # then refresh data/embeddings.npz
 ```
 
 Settings can be overridden in `.env`: `GEMINI_MODEL` (default `gemini-3.1-flash-lite`), `GEMINI_BACKUP_MODEL` (default `gemini-3.5-flash-lite`, empty for none), `GEMINI_JUDGE_MODEL` (default `gemini-3.5-flash-lite`), `GEMINI_EMBED_MODEL` (default `gemini-embedding-001`), `HOST`, `PORT` and the limits below. [`.env.example`](.env.example) lists them all.
@@ -202,4 +209,4 @@ This is an estimate. The app itself runs on the free tier. The prices are in one
 - **Grounding is enforced in code, not only in the prompt.** The model sees passages as `[S1]`, `[S2]` and so on. Any id it didn't receive is dropped, and if no valid citation is left the model is asked for one once. After that the answer is replaced by a refusal.
 - **Numbers come from documents.** The loan calculator reads the rate for the requested term and the tax rows from the Excel fee schedule, and it cites those rows. If the bank changes a rate in the spreadsheet, the answers change with it.
 - **PII is masked at the boundary.** The model only ever sees `[TCKN]`, `[IBAN]` and similar placeholders. Answers are masked again for customer identifiers. The query log runs every record through the same masker, and the evaluation records everything sent to the model to confirm that no raw value got through.
-- **Built for the free tier.** Corpus embeddings are cached on disk after every batch, so the corpus is only embedded once and a rate limit does not lose finished work. The evaluation refuses to run if embeddings are unavailable, so it can never score the keyword fallback by mistake. In the evaluation, Gemini calls retry with backoff on per-minute limits and 503s, but stop at once on a daily limit. The evaluation caches each finished question, so a run cut off by the daily limit continues where it stopped.
+- **Built for the free tier.** The embeddings of the documents ship in `data/embeddings.npz`, so a new install or container starts without using any quota for them. New or changed passages are embedded at startup and cached after every batch, so a rate limit does not lose finished work. The evaluation refuses to run if embeddings are unavailable, so it can never score the keyword fallback by mistake. In the evaluation, Gemini calls retry with backoff on per-minute limits and 503s, but stop at once on a daily limit. The evaluation caches each finished question, so a run cut off by the daily limit continues where it stopped.

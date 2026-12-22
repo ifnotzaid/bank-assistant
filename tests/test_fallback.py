@@ -1,5 +1,7 @@
 """What happens when Gemini is busy, slow or out of quota."""
 
+import sys
+
 import httpx
 import numpy as np
 import pytest
@@ -225,3 +227,18 @@ def test_long_passages_are_not_cut_inside_a_word():
     assert llm._shorten("short") == "short"
     assert llm._shorten("First part is here. " * 3 + "tail", 50) == "First part is here. First part is here."
     assert llm._shorten("word " * 30, 48) == "word " * 9 + "…"
+
+
+def test_works_with_only_one_of_the_two_http_libraries(monkeypatch):
+    monkeypatch.setitem(sys.modules, "httpx", None)  # as in the Docker image, which has httpx2
+    calls, go = run_quick(monkeypatch, api_error(503), "ok")
+    assert go() == "ok"
+
+
+def test_timeouts_of_the_library_that_google_genai_uses_are_recognized():
+    from google.genai import types
+    from google.genai import Client
+
+    client = Client(api_key="x", http_options=types.HttpOptions(base_url="http://127.0.0.1:9", timeout=2000))
+    with pytest.raises(ModelUnavailable):  # nothing listens on this port
+        quick_retry(lambda: client.models.generate_content(model="m", contents="hi"), "m")

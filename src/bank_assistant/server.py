@@ -97,6 +97,7 @@ def create_app(assistant: Assistant) -> FastAPI:
     qlog = QueryLog(s.log_dir / "queries.jsonl")
     limiter = RateLimiter(s.rate_per_minute, s.rate_per_day, s.rate_total_per_day)
     index = assistant.index
+    hops_logged = threading.Event()
 
     @app.middleware("http")
     async def guard(request: Request, call_next):
@@ -115,6 +116,11 @@ def create_app(assistant: Assistant) -> FastAPI:
         peer = request.client.host if request.client else None
         # Repeated headers count as one list, as if joined by commas.
         forwarded = ",".join(request.headers.getlist("x-forwarded-for"))
+        if forwarded and not hops_logged.is_set():
+            # Only the count, never the addresses. A direct visitor's count is the value for TRUSTED_PROXIES.
+            hops_logged.set()
+            log.warning("X-Forwarded-For has %d entries; TRUSTED_PROXIES is %d.",
+                        len(forwarded.split(",")), s.trusted_proxies)
         hit = limiter.check(client_address(peer, forwarded, s.trusted_proxies))
         if hit is None:
             return
