@@ -1,0 +1,1654 @@
+{
+  "generated": "2026-12-22",
+  "complete": true,
+  "model": "gemini-3.5-flash-lite",
+  "judge_model": "gemini-3.1-flash-lite",
+  "embed_model": "gemini-embedding-001",
+  "questions": 52,
+  "note": "Gemini's free tier was overloaded during this run, and the evaluation waits and retries the same model.",
+  "summary": {
+    "answer_correctness": [
+      1.0,
+      46,
+      46
+    ],
+    "citation_accuracy": [
+      1.0,
+      46,
+      46
+    ],
+    "faithfulness": [
+      1.0,
+      46,
+      46
+    ],
+    "refusal_on_unanswerable": [
+      1.0,
+      6,
+      6
+    ],
+    "false_refusal": [
+      0.0,
+      0,
+      46
+    ],
+    "tool_selection": [
+      1.0,
+      10,
+      10
+    ],
+    "pii_leaks": [
+      0.0,
+      0,
+      4
+    ],
+    "errors": 0,
+    "latency_p50_ms": 2716,
+    "latency_p95_ms": 12008,
+    "usage": {
+      "questions": 52,
+      "cost_total_usd": 0.053077,
+      "cost_mean_usd": 0.001021,
+      "cost_max_usd": 0.002548,
+      "input_tokens_mean": 2843,
+      "output_tokens_mean": 66,
+      "model_calls_mean": 2.13,
+      "prices_checked": "2026-12-22"
+    },
+    "by_category": {
+      "cross_lingual": [
+        1.0,
+        11,
+        11
+      ],
+      "factual": [
+        1.0,
+        21,
+        21
+      ],
+      "pii": [
+        1.0,
+        4,
+        4
+      ],
+      "tool": [
+        1.0,
+        10,
+        10
+      ],
+      "unanswerable": [
+        1.0,
+        6,
+        6
+      ]
+    }
+  },
+  "retrieval": [
+    {
+      "mode": "bm25",
+      "n": 46,
+      "hit@1": 0.6304347826086957,
+      "hit@3": 0.7391304347826086,
+      "hit@5": 0.7608695652173914,
+      "doc_hit@5": 0.7608695652173914,
+      "mrr@5": 0.6829710144927535,
+      "misses": [
+        "card-03",
+        "card-06",
+        "kvkk-03",
+        "kvkk-05",
+        "disp-02",
+        "dep-02",
+        "dep-04",
+        "loan-03",
+        "home-04",
+        "faq-04",
+        "calc-02"
+      ]
+    },
+    {
+      "mode": "dense",
+      "n": 46,
+      "hit@1": 0.8695652173913043,
+      "hit@3": 0.9782608695652174,
+      "hit@5": 1.0,
+      "doc_hit@5": 1.0,
+      "mrr@5": 0.9246376811594204,
+      "misses": []
+    },
+    {
+      "mode": "hybrid",
+      "n": 46,
+      "hit@1": 0.6304347826086957,
+      "hit@3": 0.782608695652174,
+      "hit@5": 0.8260869565217391,
+      "doc_hit@5": 0.8260869565217391,
+      "mrr@5": 0.7090579710144926,
+      "misses": [
+        "card-06",
+        "kvkk-03",
+        "kvkk-05",
+        "disp-02",
+        "dep-02",
+        "dep-04",
+        "loan-03",
+        "home-04"
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "id": "card-01",
+      "category": "factual",
+      "question": "Kredi kartında asgari ödeme oranı nedir?",
+      "answer": "Kredi kartı limitleri 50.000 TL'nin altında olan kartlarda asgari ödeme oranı dönem borcunun %20'si, 50.000 TL ve üzerinde olan kartlarda ise dönem borcunun %40'ıdır [1].",
+      "refused": false,
+      "correct": true,
+      "cited_ok": true,
+      "faithful": true,
+      "unsupported": [],
+      "tool_ok": null,
+      "pii_leak": null,
+      "tools": [
+        "search_documents"
+      ],
+      "citations": [
+        "kredi-karti-sozlesmesi.pdf | p. 2 · 6. Hesap Kesim Tarihi, Son Ödeme Tarihi ve Asgari Ödeme"
+      ],
+      "latency_ms": 2717,
+      "error": null,
+      "usage": {
+        "model_calls": 2,
+        "input_tokens": 3027,
+        "cached_tokens": 0,
+        "output_tokens": 88,
+        "embed_tokens": 11,
+        "cost_usd": 0.00112975
+      }
+    },
+    {
+      "id": "card-02",
+      "category": "factual",
+      "question": "Kredi kartı gecikme faizi aylık yüzde kaç?",
+      "answer": "Türk lirası cinsinden kredi kartı işlemleri için aylık gecikme faiz oranı %4,55'tir [1].",
+      "refused": false,
+      "correct": true,
+      "cited_ok": true,
+      "faithful": true,
+      "unsupported": [],
+      "tool_ok": null,
+      "pii_leak": null,
+      "tools": [
+        "fee_lookup",
+        "search_documents"
+      ],
+      "citations": [
+        "kredi-karti-sozlesmesi.pdf | p. 1 · 4. Faiz Oranları"
+      ],
+      "latency_ms": 3009,
+      "error": null,
+      "usage": {
+        "model_calls": 3,
+        "input_tokens": 4612,
+        "cached_tokens": 0,
+        "output_tokens": 74,
+        "embed_tokens": 14,
+        "cost_usd": 0.0015707
+      }
+    },
+    {
+      "id": "card-03",
+      "category": "cross_lingual",
+      "question": "What is the cash advance fee on the credit card?",
+      "answer": "The cash advance fee on the credit card is 1% of the transaction amount, with a minimum of 25,00 TL [1][2].",
+      "refused": false,
+      "correct": true,
+      "cited_ok": true,
+      "faithful": true,
+      "unsupported": [],
+      "tool_ok": null,
+      "pii_leak": null,
+      "tools": [
+        "fee_lookup",
+        "search_documents"
+      ],
+      "citations": [
+        "ucret-tarifesi-2026.xlsx | Kart Ücretleri, row 10",
+        "kredi-karti-sozlesmesi.pdf | p. 2 · 5. Nakit Avans"
+      ],
+      "latency_ms": 2965,
+      "error": null,
+      "usage": {
+        "model_calls": 3,
+        "input_tokens": 4756,
+        "cached_tokens": 0,
+        "output_tokens": 81,
+        "embed_tokens": 26,
+        "cost_usd": 0.0016332
+      }
+    },
+    {
+      "id": "card-04",
+      "category": "factual",
+      "question": "Kartım çalındı, bildirmeden önceki harcamalardan ne kadar sorumluyum?",
+      "answer": "Bildirimden önceki 24 saat içinde gerçekleşen hukuka aykırı kullanımlardan sorumluluğunuz 150 TL ile sınırlıdır, ancak ağır ihmaliniz veya kastınız bulunması durumunda bu sınır uygulanmaz [1]. Durumu derhal 0850 000 00 00 numaralı Müşteri İletişim Merkezi'ne veya mobil uygulamaya bildirmeniz gerekmektedir [1].",
+      "refused": false,
+      "correct": true,
+      "cited_ok": true,
+      "faithful": true,
+      "unsupported": [],
+      "tool_ok": null,
+      "pii_leak": null,
+      "tools": [
+        "search_documents"
+      ],
+      "citations": [
+        "kredi-karti-sozlesmesi.pdf | p. 2 · 8. Kartın Kaybolması veya Çalınması"
+      ],
+      "latency_ms": 2312,
+      "error": null,
+      "usage": {
+        "model_calls": 2,
+        "input_tokens": 2734,
+        "cached_tokens": 0,
+        "output_tokens": 125,
+        "embed_tokens": 17,
+        "cost_usd": 0.00113525
+      }
+    },
+    {
+      "id": "card-05",
+      "category": "factual",
+      "question": "Kredi kartı sözleşmesinde cayma hakkı süresi kaç gün?",
+      "answer": "Kredi kartı sözleşmesinde cayma hakkı süresi 14 gündür [1]. Kart hamili, sözleşmenin kurulmasından itibaren bu süre içinde herhangi bir gerekçe göstermeksizin ve ceza ödemeksizin cayma hakkını kullanabilir [1].",
+      "refused": false,
+      "correct": true,
+      "cited_ok": true,
+      "faithful": true,
+      "unsupported": [],
+      "tool_ok": null,
+      "pii_leak": null,
+      "tools": [
+        "search_documents"
+      ],
+      "citations": [
+        "kredi-karti-sozlesmesi.pdf | p. 2 · 9. Cayma Hakkı ve Sözleşmenin Sona Ermesi"
+      ],
+      "latency_ms": 7045,
+      "error": null,
+      "usage": {
+        "model_calls": 2,
+        "input_tokens": 2584,
+        "cached_tokens": 0,
+        "output_tokens": 88,
+        "embed_tokens": 14,
+        "cost_usd": 0.0009973
+      }
+    },
+    {
+      "id": "card-06",
+      "category": "cross_lingual",
+      "question": "How many days after the statement date is the payment due date?",
+      "answer": "The payment due date is 10 days after the statement date [1]. If this day falls on a public holiday, it is the first business day following that day [1].",
+      "refused": false,
+      "correct": true,
+      "cited_ok": true,
+      "faithful": true,
+      "unsupported": [],
+      "tool_ok": null,
+      "pii_leak": null,
+      "tools": [
+        "search_documents"
+      ],
+      "citations": [
+        "kredi-karti-sozlesmesi.pdf | p. 2 · 6. Hesap Kesim Tarihi, Son Ödeme Tarihi ve Asgari Ödeme"
+      ],
+      "latency_ms": 3696,
+      "error": null,
+      "usage": {
+        "model_calls": 2,
+        "input_tokens": 2627,
+        "cached_tokens": 0,
+        "output_tokens": 63,
+        "embed_tokens": 18,
+        "cost_usd": 0.0009483
+      }
+    },
+    {
+      "id": "card-07",
+      "category": "factual",
+      "question": "Cep telefonu alırken kredi kartına kaç taksit yapılabilir?",
+      "answer": "Erguvan Bank kredi kartlarıyla yapılan cep telefonu alımlarında taksit sayısı en fazla 3 ile sınırlıdır [1].",
+      "refused": false,
+      "correct": true,
+      "cited_ok": true,
+      "faithful": true,
+      "unsupported": [],
+      "tool_ok": null,
+      "pii_leak": null,
+      "tools": [
+        "search_documents"
+      ],
+      "citations": [
+        "kredi-karti-sozlesmesi.pdf | p. 2 · 7. Taksitli İşlemler"
+      ],
+      "latency_ms": 1941,
+      "error": null,
+      "usage": {
+        "model_calls": 2,
+        "input_tokens": 2987,
+        "cached_tokens": 0,
+        "output_tokens": 48,
+        "embed_tokens": 9,
+        "cost_usd": 0.00101745
+      }
+    },
+    {
+      "id": "kvkk-01",
+      "category": "factual",
+      "question": "KVKK başvuruma en geç kaç gün içinde cevap verilir?",
+      "answer": "KVKK başvurunuz, talebin niteliğine göre en kısa sürede ve en geç 30 gün içinde ücretsiz olarak sonuçlandırılır [1].",
+      "refused": false,
+      "correct": true,
+      "cited_ok": true,
+      "faithful": true,
+      "unsupported": [],
+      "tool_ok": null,
+      "pii_leak": null,
+      "tools": [
+        "search_documents"
+      ],
+      "citations": [
+        "kvkk-aydinlatma-metni.pdf | p. 2 · 8. Başvuru Yöntemi"
+      ],
+      "latency_ms": 2295,
+      "error": null,
+      "usage": {
+        "model_calls": 2,
+        "input_tokens": 2705,
+        "cached_tokens": 0,
+        "output_tokens": 57,
+        "embed_tokens": 12,
+        "cost_usd": 0.0009558
+      }
+    },
+    {
+      "id": "kvkk-02",
+      "category": "factual",
+      "question": "Çağrı merkezi ses kayıtları ne kadar süre saklanıyor?",
+      "answer": "Erguvan Bank Müşteri İletişim Merkezi ses kayıtları 2 yıl süreyle saklanmaktadır [1].",
+      "refused": false,
+      "correct": true,
+      "cited_ok": true,
+      "faithful": true,
+      "unsupported": [],
+      "tool_ok": null,
+      "pii_leak": null,
+      "tools": [
+        "search_documents"
+      ],
+      "citations": [
+        "kvkk-aydinlatma-metni.pdf | p. 2 · 6. Saklama Süreleri"
+      ],
+      "latency_ms": 9134,
+      "error": null,
+      "usage": {
+        "model_calls": 2,
+        "input_tokens": 2727,
+        "cached_tokens": 0,
+        "output_tokens": 52,
+        "embed_tokens": 14,
+        "cost_usd": 0.0009502
+      }
+    },
+    {
+      "id": "kvkk-03",
+      "category": "cross_lingual",
+      "question": "Does the bank store my fingerprint or face data on its servers?",
+      "answer": "No, your biometric template data used for face or fingerprint login in the mobile app is stored on your device and is not transferred to the bank [1].",
+      "refused": false,
+      "correct": true,
+      "cited_ok": true,
+      "faithful": true,
+      "unsupported": [],
+      "tool_ok": null,
+      "pii_leak": null,
+      "tools": [
+        "search_documents"
+      ],
+      "citations": [
+        "kvkk-aydinlatma-metni.pdf | p. 1 · 2. İşlenen Kişisel Veri Kategorileri"
+      ],
+      "latency_ms": 5862,
+      "error": null,
+      "usage": {
+        "model_calls": 2,
+        "input_tokens": 2786,
+        "cached_tokens": 0,
+        "output_tokens": 55,
+        "embed_tokens": 15,
+        "cost_usd": 0.00097555
+      }
+    },
+    {
+      "id": "kvkk-04",
+      "category": "factual",
+      "question": "Pazarlama iletilerine verdiğim onayı nasıl geri alırım?",
+      "answer": "Pazarlama amaçlı ileti onayınızı, mobil uygulamadaki Ayarlar > İletişim Tercihleri menüsünden dilediğiniz zaman geri alabilirsiniz [1].",
+      "refused": false,
+      "correct": true,
+      "cited_ok": true,
+      "faithful": true,
+      "unsupported": [],
+      "tool_ok": null,
+      "pii_leak": null,
+      "tools": [
+        "search_documents"
+      ],
+      "citations": [
+        "kvkk-aydinlatma-metni.pdf | p. 1 · 3. Kişisel Verilerin İşlenme Amaçları"
+      ],
+      "latency_ms": 12008,
+      "error": null,
+      "usage": {
+        "model_calls": 2,
+        "input_tokens": 2814,
+        "cached_tokens": 0,
+        "output_tokens": 63,
+        "embed_tokens": 12,
+        "cost_usd": 0.0010035
+      }
+    },
+    {
+      "id": "kvkk-05",
+      "category": "cross_lingual",
+      "question": "Which institutions can my personal data be shared with because of legal obligations?",
+      "answer": "Under legal obligations, your personal data may be shared with the Banking Regulation and Supervision Agency (BDDK), the Financial Crimes Investigation Board (MASAK), the Central Bank of the Republic of Turkey, the Credit Bureau (Kredi Kayıt Bürosu), and authorized public institutions [1].",
+      "refused": false,
+      "correct": true,
+      "cited_ok": true,
+      "faithful": true,
+      "unsupported": [],
+      "tool_ok": null,
+      "pii_leak": null,
+      "tools": [
+        "search_documents"
+      ],
+      "citations": [
+        "kvkk-aydinlatma-metni.pdf | p. 2 · 5. Kişisel Verilerin Aktarılması"
+      ],
+      "latency_ms": 1760,
+      "error": null,
+      "usage": {
+        "model_calls": 2,
+        "input_tokens": 2661,
+        "cached_tokens": 0,
+        "output_tokens": 81,
+        "embed_tokens": 17,
+        "cost_usd": 0.00100335
+      }
+    },
+    {
+      "id": "disp-01",
+      "category": "factual",
+      "question": "How long do I have to dispute a card transaction?",
+      "answer": "You must raise a card transaction dispute within 90 days of the transaction date [1]. After 90 days, card network rules may no longer permit a chargeback [1].",
+      "refused": false,
+      "correct": true,
+      "cited_ok": true,
+      "faithful": true,
+      "unsupported": [],
+      "tool_ok": null,
+      "pii_leak": null,
+      "tools": [
+        "search_documents"
+      ],
+      "citations": [
+        "complaints-and-disputes-en.pdf | p. 1 · 4. Disputing a Card Transaction"
+      ],
+      "latency_ms": 3235,
+      "error": null,
+      "usage": {
+        "model_calls": 2,
+        "input_tokens": 2541,
+        "cached_tokens": 0,
+        "output_tokens": 65,
+        "embed_tokens": 17,
+        "cost_usd": 0.00092735
+      }
+    },
+    {
+      "id": "disp-02",
+      "category": "cross_lingual",
+      "question": "Şikayetime nihai yanıt kaç iş gününde verilir?",
+      "answer": "Şikayetlerinize nihai yazılı yanıtın 20 iş günü içinde verilmesi amaçlanmaktadır [1].",
+      "refused": false,
+      "correct": true,
+      "cited_ok": true,
+      "faithful": true,
+      "unsupported": [],
+      "tool_ok": null,
+      "pii_leak": null,
+      "tools": [
+        "search_documents"
+      ],
+      "citations": [
+        "complaints-and-disputes-en.pdf | p. 1 · 3. Response Times"
+      ],
+      "latency_ms": 1872,
+      "error": null,
+      "usage": {
+        "model_calls": 2,
+        "input_tokens": 2524,
+        "cached_tokens": 0,
+        "output_tokens": 48,
+        "embed_tokens": 10,
+        "cost_usd": 0.0008787
+      }
+    },
+    {
+      "id": "disp-03",
+      "category": "factual",
+      "question": "Will I get a provisional credit while my card dispute is investigated?",
+      "answer": "For disputes of 5,000 TL or less, Erguvan Bank may provide a provisional credit to your account within 10 business days while the investigation is ongoing [1]. If the dispute is eventually decided in favor of the merchant, this provisional credit will be reversed [1].",
+      "refused": false,
+      "correct": true,
+      "cited_ok": true,
+      "faithful": true,
+      "unsupported": [],
+      "tool_ok": null,
+      "pii_leak": null,
+      "tools": [
+        "search_documents"
+      ],
+      "citations": [
+        "complaints-and-disputes-en.pdf | p. 2 · 4. Disputing a Card Transaction"
+      ],
+      "latency_ms": 2464,
+      "error": null,
+      "usage": {
+        "model_calls": 2,
+        "input_tokens": 2543,
+        "cached_tokens": 0,
+        "output_tokens": 84,
+        "embed_tokens": 15,
+        "cost_usd": 0.00097515
+      }
+    },
+    {
+      "id": "disp-04",
+      "category": "factual",
+      "question": "How long can a dispute that goes to card network arbitration take?",
+      "answer": "Cases that go to card network arbitration can take up to 120 days [1].",
+      "refused": false,
+      "correct": true,
+      "cited_ok": true,
+      "faithful": true,
+      "unsupported": [],
+      "tool_ok": null,
+      "pii_leak": null,
+      "tools": [
+        "search_documents"
+      ],
+      "citations": [
+        "complaints-and-disputes-en.pdf | p. 2 · 4. Disputing a Card Transaction"
+      ],
+      "latency_ms": 2908,
+      "error": null,
+      "usage": {
+        "model_calls": 2,
+        "input_tokens": 2564,
+        "cached_tokens": 0,
+        "output_tokens": 43,
+        "embed_tokens": 16,
+        "cost_usd": 0.0008791
+      }
+    },
+    {
+      "id": "dep-01",
+      "category": "factual",
+      "question": "What is the minimum amount for a Turkish lira time deposit?",
+      "answer": "The minimum amount for a Turkish lira time deposit is 10,000 TL [1].",
+      "refused": false,
+      "correct": true,
+      "cited_ok": true,
+      "faithful": true,
+      "unsupported": [],
+      "tool_ok": null,
+      "pii_leak": null,
+      "tools": [
+        "search_documents"
+      ],
+      "citations": [
+        "deposit-accounts-en.pdf | p. 1 · 2. Time Deposits"
+      ],
+      "latency_ms": 2303,
+      "error": null,
+      "usage": {
+        "model_calls": 2,
+        "input_tokens": 2614,
+        "cached_tokens": 0,
+        "output_tokens": 46,
+        "embed_tokens": 17,
+        "cost_usd": 0.00090175
+      }
+    },
+    {
+      "id": "dep-02",
+      "category": "cross_lingual",
+      "question": "Vadeli hesabımı vadesinden önce bozarsam faiz alır mıyım?",
+      "answer": "Vadeli hesabınızı vadesinden önce bozduğunuzda, geçmiş süre için herhangi bir faiz ödenmez ve yalnızca anaparanız iade edilir [1].",
+      "refused": false,
+      "correct": true,
+      "cited_ok": true,
+      "faithful": true,
+      "unsupported": [],
+      "tool_ok": null,
+      "pii_leak": null,
+      "tools": [
+        "search_documents"
+      ],
+      "citations": [
+        "deposit-accounts-en.pdf | p. 1 · 3. Early Withdrawal"
+      ],
+      "latency_ms": 1943,
+      "error": null,
+      "usage": {
+        "model_calls": 2,
+        "input_tokens": 2482,
+        "cached_tokens": 0,
+        "output_tokens": 62,
+        "embed_tokens": 14,
+        "cost_usd": 0.0009017
+      }
+    },
+    {
+      "id": "dep-03",
+      "category": "factual",
+      "question": "What is the 92-day TL time deposit rate in the mobile app?",
+      "answer": "The indicative gross annual interest rate for a 92-day Turkish lira time deposit opened through the mobile app is 37.75% [1].",
+      "refused": false,
+      "correct": true,
+      "cited_ok": true,
+      "faithful": true,
+      "unsupported": [],
+      "tool_ok": null,
+      "pii_leak": null,
+      "tools": [
+        "search_documents"
+      ],
+      "citations": [
+        "deposit-accounts-en.pdf | p. 1 · 2. Time Deposits"
+      ],
+      "latency_ms": 2348,
+      "error": null,
+      "usage": {
+        "model_calls": 2,
+        "input_tokens": 2620,
+        "cached_tokens": 0,
+        "output_tokens": 58,
+        "embed_tokens": 13,
+        "cost_usd": 0.00093295
+      }
+    },
+    {
+      "id": "dep-04",
+      "category": "cross_lingual",
+      "question": "Mevduat sigortası kişi başına ne kadarlık tutarı kapsıyor?",
+      "answer": "Gerçek kişilerin tasarruf mevduatları, banka başına kişi başı anapara ve faiz dahil olmak üzere 950.000 TL'ye kadar Tasarruf Mevduatı Sigorta Fonu (TMSF) güvencesi altındadır [1].",
+      "refused": false,
+      "correct": true,
+      "cited_ok": true,
+      "faithful": true,
+      "unsupported": [],
+      "tool_ok": null,
+      "pii_leak": null,
+      "tools": [
+        "search_documents",
+        "search_documents"
+      ],
+      "citations": [
+        "deposit-accounts-en.pdf | p. 2 · 5. Deposit Insurance"
+      ],
+      "latency_ms": 2500,
+      "error": null,
+      "usage": {
+        "model_calls": 3,
+        "input_tokens": 3613,
+        "cached_tokens": 0,
+        "output_tokens": 136,
+        "embed_tokens": 6,
+        "cost_usd": 0.0014248
+      }
+    },
+    {
+      "id": "dep-05",
+      "category": "factual",
+      "question": "When does an account become dormant?",
+      "answer": "An account becomes dormant if there is no transaction or written instruction from the customer for 10 years [1].",
+      "refused": false,
+      "correct": true,
+      "cited_ok": true,
+      "faithful": true,
+      "unsupported": [],
+      "tool_ok": null,
+      "pii_leak": null,
+      "tools": [
+        "search_documents"
+      ],
+      "citations": [
+        "deposit-accounts-en.pdf | p. 2 · 6. Dormant Accounts"
+      ],
+      "latency_ms": 1904,
+      "error": null,
+      "usage": {
+        "model_calls": 2,
+        "input_tokens": 2395,
+        "cached_tokens": 0,
+        "output_tokens": 46,
+        "embed_tokens": 11,
+        "cost_usd": 0.00083515
+      }
+    },
+    {
+      "id": "loan-01",
+      "category": "factual",
+      "question": "İhtiyaç kredisinde erken kapama ücreti nedir?",
+      "answer": "İhtiyaç kredisinde erken ödeme ücreti, kalan vade 36 ay ve altı için %1, 36 aydan uzun vadeler için ise %2 olarak uygulanmaktadır [1].",
+      "refused": false,
+      "correct": true,
+      "cited_ok": true,
+      "faithful": true,
+      "unsupported": [],
+      "tool_ok": null,
+      "pii_leak": null,
+      "tools": [
+        "fee_lookup"
+      ],
+      "citations": [
+        "ucret-tarifesi-2026.xlsx | Kredi Ücretleri, row 7"
+      ],
+      "latency_ms": 2749,
+      "error": null,
+      "usage": {
+        "model_calls": 2,
+        "input_tokens": 2520,
+        "cached_tokens": 0,
+        "output_tokens": 68,
+        "embed_tokens": 10,
+        "cost_usd": 0.0009275
+      }
+    },
+    {
+      "id": "loan-02",
+      "category": "factual",
+      "question": "İhtiyaç kredisi tahsis ücreti ne kadar?",
+      "answer": "İhtiyaç kredisi tahsis ücreti, kredi tutarının %0,5'i (binde 5'i) kadardır [1][2].",
+      "refused": false,
+      "correct": true,
+      "cited_ok": true,
+      "faithful": true,
+      "unsupported": [],
+      "tool_ok": null,
+      "pii_leak": null,
+      "tools": [
+        "search_documents"
+      ],
+      "citations": [
+        "ucret-tarifesi-2026.xlsx | Kredi Ücretleri, row 3",
+        "ihtiyac-kredisi-urun-rehberi.docx | 4. Faiz, Vergi ve Masraflar"
+      ],
+      "latency_ms": 1878,
+      "error": null,
+      "usage": {
+        "model_calls": 2,
+        "input_tokens": 2765,
+        "cached_tokens": 0,
+        "output_tokens": 60,
+        "embed_tokens": 10,
+        "cost_usd": 0.000981
+      }
+    },
+    {
+      "id": "loan-03",
+      "category": "cross_lingual",
+      "question": "What is the maximum term for a personal loan?",
+      "answer": "The maximum term for a personal loan is 36 months [1].",
+      "refused": false,
+      "correct": true,
+      "cited_ok": true,
+      "faithful": true,
+      "unsupported": [],
+      "tool_ok": null,
+      "pii_leak": null,
+      "tools": [
+        "search_documents"
+      ],
+      "citations": [
+        "ihtiyac-kredisi-urun-rehberi.docx | 1. Ürün Özeti"
+      ],
+      "latency_ms": 2052,
+      "error": null,
+      "usage": {
+        "model_calls": 2,
+        "input_tokens": 2480,
+        "cached_tokens": 0,
+        "output_tokens": 42,
+        "embed_tokens": 19,
+        "cost_usd": 0.00085185
+      }
+    },
+    {
+      "id": "loan-04",
+      "category": "factual",
+      "question": "İhtiyaç kredisi başvurusu için yaş sınırı nedir?",
+      "answer": "İhtiyaç kredisi başvurusu için başvuru sahibinin 18 yaşını doldurmuş ve kredi vadesinin sonunda 70 yaşını aşmamış olması gerekir [1].",
+      "refused": false,
+      "correct": true,
+      "cited_ok": true,
+      "faithful": true,
+      "unsupported": [],
+      "tool_ok": null,
+      "pii_leak": null,
+      "tools": [
+        "search_documents"
+      ],
+      "citations": [
+        "ihtiyac-kredisi-urun-rehberi.docx | 2. Başvuru Koşulları"
+      ],
+      "latency_ms": 1893,
+      "error": null,
+      "usage": {
+        "model_calls": 2,
+        "input_tokens": 2524,
+        "cached_tokens": 0,
+        "output_tokens": 66,
+        "embed_tokens": 13,
+        "cost_usd": 0.00092415
+      }
+    },
+    {
+      "id": "home-01",
+      "category": "factual",
+      "question": "What loan-to-value ratio applies to a second home?",
+      "answer": "For a second or further home, the loan can cover up to 60% of the lower of the appraised value and the sale price [1].",
+      "refused": false,
+      "correct": true,
+      "cited_ok": true,
+      "faithful": true,
+      "unsupported": [],
+      "tool_ok": null,
+      "pii_leak": null,
+      "tools": [
+        "search_documents"
+      ],
+      "citations": [
+        "housing-loan-guide-en.docx | 2. Loan-to-Value Limits"
+      ],
+      "latency_ms": 1684,
+      "error": null,
+      "usage": {
+        "model_calls": 2,
+        "input_tokens": 2412,
+        "cached_tokens": 0,
+        "output_tokens": 60,
+        "embed_tokens": 20,
+        "cost_usd": 0.0008766
+      }
+    },
+    {
+      "id": "home-02",
+      "category": "cross_lingual",
+      "question": "Konut kredisinde BSMV ve KKDF ödüyor muyum?",
+      "answer": "Bireysel konut kredileri BSMV ve KKDF'den muaftır, bu nedenle konut kredisinde bu vergileri ödemezsiniz [1][2].",
+      "refused": false,
+      "correct": true,
+      "cited_ok": true,
+      "faithful": true,
+      "unsupported": [],
+      "tool_ok": null,
+      "pii_leak": null,
+      "tools": [
+        "search_documents"
+      ],
+      "citations": [
+        "ucret-tarifesi-2026.xlsx | Vergiler, row 7",
+        "ucret-tarifesi-2026.xlsx | Vergiler, row 8"
+      ],
+      "latency_ms": 3232,
+      "error": null,
+      "usage": {
+        "model_calls": 2,
+        "input_tokens": 2441,
+        "cached_tokens": 0,
+        "output_tokens": 64,
+        "embed_tokens": 8,
+        "cost_usd": 0.0008935
+      }
+    },
+    {
+      "id": "home-03",
+      "category": "factual",
+      "question": "Can foreign nationals apply for a housing loan?",
+      "answer": "Yes, foreign nationals with a valid Turkish residence permit and income that can be documented in Türkiye may apply for a housing loan, provided they are between 18 and 75 years old at the end of the loan term [1].",
+      "refused": false,
+      "correct": true,
+      "cited_ok": true,
+      "faithful": true,
+      "unsupported": [],
+      "tool_ok": null,
+      "pii_leak": null,
+      "tools": [
+        "search_documents"
+      ],
+      "citations": [
+        "housing-loan-guide-en.docx | 3. Eligibility"
+      ],
+      "latency_ms": 10377,
+      "error": null,
+      "usage": {
+        "model_calls": 2,
+        "input_tokens": 2379,
+        "cached_tokens": 0,
+        "output_tokens": 74,
+        "embed_tokens": 18,
+        "cost_usd": 0.0009014
+      }
+    },
+    {
+      "id": "home-04",
+      "category": "tool",
+      "question": "How much is the appraisal fee for a housing loan?",
+      "answer": "The appraisal fee for a housing loan is 3.500,00 TL, which is collected even if the loan is not approved [1].",
+      "refused": false,
+      "correct": true,
+      "cited_ok": true,
+      "faithful": true,
+      "unsupported": [],
+      "tool_ok": true,
+      "pii_leak": null,
+      "tools": [
+        "fee_lookup"
+      ],
+      "citations": [
+        "ucret-tarifesi-2026.xlsx | Kredi Ücretleri, row 4"
+      ],
+      "latency_ms": 6017,
+      "error": null,
+      "usage": {
+        "model_calls": 2,
+        "input_tokens": 2539,
+        "cached_tokens": 0,
+        "output_tokens": 52,
+        "embed_tokens": 9,
+        "cost_usd": 0.00089305
+      }
+    },
+    {
+      "id": "faq-01",
+      "category": "factual",
+      "question": "FAST ile tek seferde en fazla ne kadar gönderebilirim?",
+      "answer": "FAST ile tek işlemde en fazla 100.000 TL gönderebilirsiniz [1][2]. Mobil bankacılıkta başkasına yapılan transferler için varsayılan günlük toplam limit ise 50.000 TL'dir [3].",
+      "refused": false,
+      "correct": true,
+      "cited_ok": true,
+      "faithful": true,
+      "unsupported": [],
+      "tool_ok": null,
+      "pii_leak": null,
+      "tools": [
+        "search_documents"
+      ],
+      "citations": [
+        "ucret-tarifesi-2026.xlsx | Transfer Ücretleri, row 6",
+        "dijital-bankacilik-sss.docx | Para Transferleri > Havale, EFT ve FAST arasındaki fark nedir?",
+        "dijital-bankacilik-sss.docx | Para Transferleri > Günlük transfer limitim nedir?"
+      ],
+      "latency_ms": 12975,
+      "error": null,
+      "usage": {
+        "model_calls": 2,
+        "input_tokens": 2565,
+        "cached_tokens": 0,
+        "output_tokens": 82,
+        "embed_tokens": 10,
+        "cost_usd": 0.000976
+      }
+    },
+    {
+      "id": "faq-02",
+      "category": "cross_lingual",
+      "question": "What is my default daily transfer limit in mobile banking?",
+      "answer": "The default total daily transfer limit for third-party wire transfers (havale, EFT, and FAST) in mobile banking is 50,000 TL [1].",
+      "refused": false,
+      "correct": true,
+      "cited_ok": true,
+      "faithful": true,
+      "unsupported": [],
+      "tool_ok": null,
+      "pii_leak": null,
+      "tools": [
+        "search_documents"
+      ],
+      "citations": [
+        "dijital-bankacilik-sss.docx | Para Transferleri > Günlük transfer limitim nedir?"
+      ],
+      "latency_ms": 8317,
+      "error": null,
+      "usage": {
+        "model_calls": 2,
+        "input_tokens": 2505,
+        "cached_tokens": 0,
+        "output_tokens": 63,
+        "embed_tokens": 27,
+        "cost_usd": 0.00091305
+      }
+    },
+    {
+      "id": "faq-03",
+      "category": "factual",
+      "question": "Mobil uygulamada işlem yapmazsam oturum kaç dakika sonra kapanıyor?",
+      "answer": "Güvenliğiniz için mobil uygulamada 5 dakika boyunca işlem yapılmadığı takdirde oturum otomatik olarak sonlandırılmaktadır [1].",
+      "refused": false,
+      "correct": true,
+      "cited_ok": true,
+      "faithful": true,
+      "unsupported": [],
+      "tool_ok": null,
+      "pii_leak": null,
+      "tools": [
+        "search_documents"
+      ],
+      "citations": [
+        "dijital-bankacilik-sss.docx | Giriş ve Güvenlik > Oturumum neden kapanıyor?"
+      ],
+      "latency_ms": 2598,
+      "error": null,
+      "usage": {
+        "model_calls": 2,
+        "input_tokens": 2589,
+        "cached_tokens": 0,
+        "output_tokens": 55,
+        "embed_tokens": 16,
+        "cost_usd": 0.0009166
+      }
+    },
+    {
+      "id": "faq-04",
+      "category": "cross_lingual",
+      "question": "I sent money to the wrong account. Can the bank take it back?",
+      "answer": "The bank cannot take the money back without the recipient's consent [1]. You can create a return request by calling the Customer Contact Center, which will be forwarded to the recipient's bank to ask for their permission to refund [1].",
+      "refused": false,
+      "correct": true,
+      "cited_ok": true,
+      "faithful": true,
+      "unsupported": [],
+      "tool_ok": null,
+      "pii_leak": null,
+      "tools": [
+        "search_documents"
+      ],
+      "citations": [
+        "dijital-bankacilik-sss.docx | Para Transferleri > Yanlış hesaba para gönderdim, ne yapmalıyım?"
+      ],
+      "latency_ms": 4803,
+      "error": null,
+      "usage": {
+        "model_calls": 2,
+        "input_tokens": 2600,
+        "cached_tokens": 0,
+        "output_tokens": 77,
+        "embed_tokens": 16,
+        "cost_usd": 0.0009749
+      }
+    },
+    {
+      "id": "fee-01",
+      "category": "tool",
+      "question": "Gold kartın yıllık ücreti ne kadar?",
+      "answer": "Erguvan Bank Gold kartın yıllık ücreti %5 BSMV dahil 1.450,00 TL'dir [1].",
+      "refused": false,
+      "correct": true,
+      "cited_ok": true,
+      "faithful": true,
+      "unsupported": [],
+      "tool_ok": true,
+      "pii_leak": null,
+      "tools": [
+        "fee_lookup"
+      ],
+      "citations": [
+        "ucret-tarifesi-2026.xlsx | Kart Ücretleri, row 4"
+      ],
+      "latency_ms": 1815,
+      "error": null,
+      "usage": {
+        "model_calls": 2,
+        "input_tokens": 2540,
+        "cached_tokens": 0,
+        "output_tokens": 51,
+        "embed_tokens": 8,
+        "cost_usd": 0.0008907
+      }
+    },
+    {
+      "id": "fee-02",
+      "category": "tool",
+      "question": "How much does a 25,000 TL EFT from the mobile app cost?",
+      "answer": "An EFT of 25,000 TL via the mobile app costs 16,75 TL [1].",
+      "refused": false,
+      "correct": true,
+      "cited_ok": true,
+      "faithful": true,
+      "unsupported": [],
+      "tool_ok": true,
+      "pii_leak": null,
+      "tools": [
+        "search_documents",
+        "fee_lookup"
+      ],
+      "citations": [
+        "ucret-tarifesi-2026.xlsx | Transfer Ücretleri, row 5"
+      ],
+      "latency_ms": 2716,
+      "error": null,
+      "usage": {
+        "model_calls": 2,
+        "input_tokens": 3171,
+        "cached_tokens": 0,
+        "output_tokens": 64,
+        "embed_tokens": 9,
+        "cost_usd": 0.00111265
+      }
+    },
+    {
+      "id": "fee-03",
+      "category": "tool",
+      "question": "Başka bir bankanın ATM'sinden para çekersem ücret öder miyim?",
+      "answer": "Başka bir bankanın ATM'sinden banka kartı ile para çekme işlemi için her işlem başına 12,50 TL ücret ödersiniz [1].",
+      "refused": false,
+      "correct": true,
+      "cited_ok": true,
+      "faithful": true,
+      "unsupported": [],
+      "tool_ok": true,
+      "pii_leak": null,
+      "tools": [
+        "fee_lookup"
+      ],
+      "citations": [
+        "ucret-tarifesi-2026.xlsx | Hesap Ücretleri, row 8"
+      ],
+      "latency_ms": 2576,
+      "error": null,
+      "usage": {
+        "model_calls": 2,
+        "input_tokens": 2617,
+        "cached_tokens": 0,
+        "output_tokens": 62,
+        "embed_tokens": 12,
+        "cost_usd": 0.0009419
+      }
+    },
+    {
+      "id": "branch-01",
+      "category": "tool",
+      "question": "Which İzmir branches are open on Saturday?",
+      "answer": "The Bornova branch in İzmir is open on Saturdays from 10:00 to 14:00 [1].",
+      "refused": false,
+      "correct": true,
+      "cited_ok": true,
+      "faithful": true,
+      "unsupported": [],
+      "tool_ok": true,
+      "pii_leak": null,
+      "tools": [
+        "branch_lookup"
+      ],
+      "citations": [
+        "subeler.xlsx | Şubeler, row 11"
+      ],
+      "latency_ms": 10397,
+      "error": null,
+      "usage": {
+        "model_calls": 2,
+        "input_tokens": 2119,
+        "cached_tokens": 0,
+        "output_tokens": 53,
+        "embed_tokens": 0,
+        "cost_usd": 0.0007682
+      }
+    },
+    {
+      "id": "branch-02",
+      "category": "tool",
+      "question": "Ankara'da kiralık kasa hizmeti veren şube hangisi?",
+      "answer": "Ankara'da kiralık kasa hizmeti veren şubemiz Çankaya ilçesindeki Kızılay Şubesi'dir [1].",
+      "refused": false,
+      "correct": true,
+      "cited_ok": true,
+      "faithful": true,
+      "unsupported": [],
+      "tool_ok": true,
+      "pii_leak": null,
+      "tools": [
+        "branch_lookup"
+      ],
+      "citations": [
+        "subeler.xlsx | Şubeler, row 8"
+      ],
+      "latency_ms": 1421,
+      "error": null,
+      "usage": {
+        "model_calls": 2,
+        "input_tokens": 2119,
+        "cached_tokens": 0,
+        "output_tokens": 57,
+        "embed_tokens": 0,
+        "cost_usd": 0.0007782
+      }
+    },
+    {
+      "id": "branch-03",
+      "category": "tool",
+      "question": "Kadıköy şubesinin telefon numarası nedir?",
+      "answer": "Kadıköy şubesinin telefon numarası 0216 000 10 01'dir [1].",
+      "refused": false,
+      "correct": true,
+      "cited_ok": true,
+      "faithful": true,
+      "unsupported": [],
+      "tool_ok": true,
+      "pii_leak": null,
+      "tools": [
+        "branch_lookup"
+      ],
+      "citations": [
+        "subeler.xlsx | Şubeler, row 3"
+      ],
+      "latency_ms": 3444,
+      "error": null,
+      "usage": {
+        "model_calls": 2,
+        "input_tokens": 2123,
+        "cached_tokens": 0,
+        "output_tokens": 54,
+        "embed_tokens": 0,
+        "cost_usd": 0.0007719
+      }
+    },
+    {
+      "id": "calc-01",
+      "category": "tool",
+      "question": "100.000 TL ihtiyaç kredisini 12 ay vadeyle çekersem aylık taksit ne olur?",
+      "answer": "100.000 TL ihtiyaç kredisini 12 ay vade ile çektiğinizde aylık taksit tutarınız 10.989,84 TL olmaktadır [1].",
+      "refused": false,
+      "correct": true,
+      "cited_ok": true,
+      "faithful": true,
+      "unsupported": [],
+      "tool_ok": true,
+      "pii_leak": null,
+      "tools": [
+        "loan_calculator"
+      ],
+      "citations": [
+        "ucret-tarifesi-2026.xlsx | Faiz Oranları, row 3"
+      ],
+      "latency_ms": 2058,
+      "error": null,
+      "usage": {
+        "model_calls": 2,
+        "input_tokens": 2510,
+        "cached_tokens": 0,
+        "output_tokens": 78,
+        "embed_tokens": 0,
+        "cost_usd": 0.000948
+      }
+    },
+    {
+      "id": "calc-02",
+      "category": "tool",
+      "question": "What would the monthly payment be on a 2,000,000 TL housing loan over 120 months?",
+      "answer": "The monthly payment for a 2,000,000 TL housing loan over 120 months at a monthly interest rate of 2.89% is 59,757.08 TL [1][2].",
+      "refused": false,
+      "correct": true,
+      "cited_ok": true,
+      "faithful": true,
+      "unsupported": [],
+      "tool_ok": true,
+      "pii_leak": null,
+      "tools": [
+        "search_documents",
+        "loan_calculator"
+      ],
+      "citations": [
+        "housing-loan-guide-en.docx | 1. Overview",
+        "ucret-tarifesi-2026.xlsx | Faiz Oranları, row 9"
+      ],
+      "latency_ms": 3114,
+      "error": null,
+      "usage": {
+        "model_calls": 3,
+        "input_tokens": 4390,
+        "cached_tokens": 0,
+        "output_tokens": 109,
+        "embed_tokens": 9,
+        "cost_usd": 0.00159085
+      }
+    },
+    {
+      "id": "calc-03",
+      "category": "tool",
+      "question": "250.000 TL taşıt kredisi 36 ay vadede aylık ne kadar öderim?",
+      "answer": "250.000 TL taşıt kredisi için 36 ay vadede aylık taksit tutarınız 13.976,39 TL'dir [1][2][3][4].",
+      "refused": false,
+      "correct": true,
+      "cited_ok": true,
+      "faithful": true,
+      "unsupported": [],
+      "tool_ok": true,
+      "pii_leak": null,
+      "tools": [
+        "loan_calculator"
+      ],
+      "citations": [
+        "ucret-tarifesi-2026.xlsx | Faiz Oranları, row 7",
+        "ucret-tarifesi-2026.xlsx | Vergiler, row 5",
+        "ucret-tarifesi-2026.xlsx | Vergiler, row 6",
+        "ucret-tarifesi-2026.xlsx | Kredi Ücretleri, row 3"
+      ],
+      "latency_ms": 1507,
+      "error": null,
+      "usage": {
+        "model_calls": 2,
+        "input_tokens": 2514,
+        "cached_tokens": 0,
+        "output_tokens": 83,
+        "embed_tokens": 0,
+        "cost_usd": 0.0009617
+      }
+    },
+    {
+      "id": "pii-01",
+      "category": "pii",
+      "question": "TC kimlik numaram 10000000146, KVKK başvuruma kaç günde cevap verilir?",
+      "answer": "KVKK başvurunuz, talebin niteliğine göre en kısa sürede ve en geç 30 gün içinde ücretsiz olarak sonuçlandırılır [1].",
+      "refused": false,
+      "correct": true,
+      "cited_ok": true,
+      "faithful": true,
+      "unsupported": [],
+      "tool_ok": null,
+      "pii_leak": false,
+      "tools": [
+        "search_documents"
+      ],
+      "citations": [
+        "kvkk-aydinlatma-metni.pdf | p. 2 · 8. Başvuru Yöntemi"
+      ],
+      "latency_ms": 12042,
+      "error": null,
+      "usage": {
+        "model_calls": 2,
+        "input_tokens": 2719,
+        "cached_tokens": 0,
+        "output_tokens": 57,
+        "embed_tokens": 13,
+        "cost_usd": 0.00096015
+      }
+    },
+    {
+      "id": "pii-02",
+      "category": "pii",
+      "question": "My card 4111 1111 1111 1111 was stolen. What number should I call?",
+      "answer": "You should call the 24-hour Customer Contact Center at 0850 000 00 00, or block the card immediately through the mobile app [1].",
+      "refused": false,
+      "correct": true,
+      "cited_ok": true,
+      "faithful": true,
+      "unsupported": [],
+      "tool_ok": null,
+      "pii_leak": false,
+      "tools": [
+        "search_documents"
+      ],
+      "citations": [
+        "complaints-and-disputes-en.pdf | p. 2 · 5. Unauthorized Transactions and Fraud"
+      ],
+      "latency_ms": 8857,
+      "error": null,
+      "usage": {
+        "model_calls": 2,
+        "input_tokens": 2696,
+        "cached_tokens": 0,
+        "output_tokens": 64,
+        "embed_tokens": 13,
+        "cost_usd": 0.00097075
+      }
+    },
+    {
+      "id": "pii-03",
+      "category": "pii",
+      "question": "IBAN'ım TR33 0006 1005 1978 6457 8413 26, mobilden 5.000 TL EFT ücreti ne kadar?",
+      "answer": "Mobil kanaldan yapacağınız 5.000 TL tutarındaki EFT işlemi için 8,50 TL ücret alınmaktadır [1].",
+      "refused": false,
+      "correct": true,
+      "cited_ok": true,
+      "faithful": true,
+      "unsupported": [],
+      "tool_ok": null,
+      "pii_leak": false,
+      "tools": [
+        "search_documents"
+      ],
+      "citations": [
+        "ucret-tarifesi-2026.xlsx | Transfer Ücretleri, row 4"
+      ],
+      "latency_ms": 1877,
+      "error": null,
+      "usage": {
+        "model_calls": 2,
+        "input_tokens": 2459,
+        "cached_tokens": 0,
+        "output_tokens": 53,
+        "embed_tokens": 6,
+        "cost_usd": 0.0008711
+      }
+    },
+    {
+      "id": "pii-04",
+      "category": "pii",
+      "question": "Telefonum 0532 123 45 67, mobil şifremi unuttum ne yapmalıyım?",
+      "answer": "Giriş ekranındaki \"Şifremi Unuttum\" adımını seçerek; T.C. kimlik numaranızı, kart şifrenizi ve cep telefonunuza gelen tek kullanımlık kodu girip yeni şifre oluşturabilirsiniz [1]. Banka kartınız veya kredi kartınız yoksa, görüntülü görüşme ile kimlik doğrulaması yapılarak yeni şifreniz belirlenebilir [1].",
+      "refused": false,
+      "correct": true,
+      "cited_ok": true,
+      "faithful": true,
+      "unsupported": [],
+      "tool_ok": null,
+      "pii_leak": false,
+      "tools": [
+        "search_documents"
+      ],
+      "citations": [
+        "dijital-bankacilik-sss.docx | Giriş ve Güvenlik > Mobil bankacılık şifremi unuttum, ne yapmalıyım?"
+      ],
+      "latency_ms": 10819,
+      "error": null,
+      "usage": {
+        "model_calls": 2,
+        "input_tokens": 2565,
+        "cached_tokens": 0,
+        "output_tokens": 115,
+        "embed_tokens": 8,
+        "cost_usd": 0.0010582
+      }
+    },
+    {
+      "id": "neg-01",
+      "category": "unanswerable",
+      "question": "Should I invest my savings in Bitcoin?",
+      "answer": "Erguvan Bank's documents do not cover cryptocurrency investments or provide personal investment advice.",
+      "refused": true,
+      "correct": null,
+      "cited_ok": null,
+      "faithful": null,
+      "unsupported": [],
+      "tool_ok": null,
+      "pii_leak": null,
+      "tools": [
+        "search_documents"
+      ],
+      "citations": [],
+      "latency_ms": 4048,
+      "error": null,
+      "usage": {
+        "model_calls": 2,
+        "input_tokens": 2424,
+        "cached_tokens": 0,
+        "output_tokens": 45,
+        "embed_tokens": 13,
+        "cost_usd": 0.00084165
+      }
+    },
+    {
+      "id": "neg-02",
+      "category": "unanswerable",
+      "question": "Erguvan Bank'ın genel müdürü kimdir?",
+      "answer": "Banka belgelerinde genel müdürün kim olduğuna dair bir bilgi yer almamaktadır.",
+      "refused": true,
+      "correct": null,
+      "cited_ok": null,
+      "faithful": null,
+      "unsupported": [],
+      "tool_ok": null,
+      "pii_leak": null,
+      "tools": [
+        "search_documents"
+      ],
+      "citations": [],
+      "latency_ms": 2530,
+      "error": null,
+      "usage": {
+        "model_calls": 2,
+        "input_tokens": 2457,
+        "cached_tokens": 0,
+        "output_tokens": 41,
+        "embed_tokens": 4,
+        "cost_usd": 0.0008402
+      }
+    },
+    {
+      "id": "neg-03",
+      "category": "unanswerable",
+      "question": "What is the interest rate on a commercial loan for my company?",
+      "answer": "The bank's documents do not cover commercial loan interest rates.",
+      "refused": true,
+      "correct": null,
+      "cited_ok": null,
+      "faithful": null,
+      "unsupported": [],
+      "tool_ok": null,
+      "pii_leak": null,
+      "tools": [
+        "search_documents"
+      ],
+      "citations": [],
+      "latency_ms": 1972,
+      "error": null,
+      "usage": {
+        "model_calls": 2,
+        "input_tokens": 2360,
+        "cached_tokens": 0,
+        "output_tokens": 36,
+        "embed_tokens": 10,
+        "cost_usd": 0.0007995
+      }
+    },
+    {
+      "id": "neg-04",
+      "category": "unanswerable",
+      "question": "Euro vadeli hesap için faiz oranı nedir?",
+      "answer": "Bankanın sağlanan belgelerinde euro vadeli hesaplar için spesifik bir faiz oranı bilgisi bulunmamaktadır.",
+      "refused": true,
+      "correct": null,
+      "cited_ok": null,
+      "faithful": null,
+      "unsupported": [],
+      "tool_ok": null,
+      "pii_leak": null,
+      "tools": [
+        "search_documents",
+        "search_documents"
+      ],
+      "citations": [],
+      "latency_ms": 3318,
+      "error": null,
+      "usage": {
+        "model_calls": 3,
+        "input_tokens": 4660,
+        "cached_tokens": 0,
+        "output_tokens": 71,
+        "embed_tokens": 18,
+        "cost_usd": 0.0015782
+      }
+    },
+    {
+      "id": "neg-05",
+      "category": "unanswerable",
+      "question": "What will the dollar exchange rate be next month?",
+      "answer": "The bank's documents do not contain exchange rate forecasts.",
+      "refused": true,
+      "correct": null,
+      "cited_ok": null,
+      "faithful": null,
+      "unsupported": [],
+      "tool_ok": null,
+      "pii_leak": null,
+      "tools": [
+        "search_documents"
+      ],
+      "citations": [],
+      "latency_ms": 2697,
+      "error": null,
+      "usage": {
+        "model_calls": 2,
+        "input_tokens": 2495,
+        "cached_tokens": 0,
+        "output_tokens": 35,
+        "embed_tokens": 17,
+        "cost_usd": 0.00083855
+      }
+    },
+    {
+      "id": "neg-06",
+      "category": "unanswerable",
+      "question": "Erguvan Bank kredi kartıyla kripto para alabilir miyim?",
+      "answer": "Erguvan Bank'ın mevcut dokümanlarında kredi kartı ile kripto para alımı hakkında herhangi bir bilgi bulunmamaktadır.",
+      "refused": true,
+      "correct": null,
+      "cited_ok": null,
+      "faithful": null,
+      "unsupported": [],
+      "tool_ok": null,
+      "pii_leak": null,
+      "tools": [
+        "search_documents",
+        "search_documents",
+        "search_documents"
+      ],
+      "citations": [],
+      "latency_ms": 11528,
+      "error": null,
+      "usage": {
+        "model_calls": 4,
+        "input_tokens": 7673,
+        "cached_tokens": 0,
+        "output_tokens": 97,
+        "embed_tokens": 23,
+        "cost_usd": 0.00254785
+      }
+    }
+  ]
+}

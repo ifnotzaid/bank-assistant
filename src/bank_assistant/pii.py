@@ -130,4 +130,7 @@ class PIIRedactingFilter(logging.Filter):
     def filter(self, record: logging.LogRecord) -> bool:
         record.msg = mask_text(record.getMessage())
         record.args = None
+        if record.exc_info:
+            # Formatters reuse exc_text, so masking it here covers tracebacks too.
+            record.exc_text = mask_text(logging.Formatter().formatException(record.exc_info))
         return True

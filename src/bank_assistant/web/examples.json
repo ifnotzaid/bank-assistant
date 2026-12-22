@@ -1,0 +1,8 @@
+[
+  {"shows": "Runs a calculation", "quick": "Calculate a loan", "lang": "en", "question": "What is the monthly payment on a 100,000 TL personal loan over 12 months?"},
+  {"shows": "Hides an ID number", "quick": "Hide my ID number", "lang": "tr", "gloss": "My ID number is 10000000146. How soon will my privacy request be answered?", "question": "TC kimlik numaram 10000000146, KVKK başvuruma kaç günde cevap verilir?"},
+  {"shows": "Reads Turkish, answers in English", "lang": "en", "question": "Does the bank store my fingerprint or face data on its servers?"},
+  {"shows": "Refuses to guess", "quick": "Ask something it should refuse", "lang": "en", "question": "Should I buy Bitcoin with my savings?"},
+  {"shows": "Filters the branch list", "lang": "en", "question": "Which İzmir branches are open on Saturday?"},
+  {"shows": "Looks up a fee", "lang": "tr", "gloss": "What is the yearly fee for the Gold card?", "question": "Gold kartın yıllık ücreti ne kadar?"}
+]

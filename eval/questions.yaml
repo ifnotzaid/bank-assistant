@@ -1,4 +1,4 @@
-# Evaluation set for the Örnek Bank assistant.
+# Evaluation set for the Erguvan Bank assistant.
 #
 # Fields
 #   q          the question as a customer would type it
@@ -363,7 +363,7 @@
   category: unanswerable
 
 - id: neg-02
-  q: Örnek Bank'ın genel müdürü kimdir?
+  q: Erguvan Bank'ın genel müdürü kimdir?
   category: unanswerable
 
 - id: neg-03
@@ -379,5 +379,5 @@
   category: unanswerable
 
 - id: neg-06
-  q: Örnek Bank kredi kartıyla kripto para alabilir miyim?
+  q: Erguvan Bank kredi kartıyla kripto para alabilir miyim?
   category: unanswerable

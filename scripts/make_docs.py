@@ -1,6 +1,6 @@
-"""Generate the synthetic document set for the fictional "Örnek Bank".
+"""Generate the synthetic document set for the fictional "Erguvan Bank".
 
-Every document here is invented for this project. Örnek Bank is not a real
+Every document here is invented for this project. Erguvan Bank is not a real
 bank, and the rates, fees and addresses are made up. Each file carries a
 banner saying so.
 
@@ -17,11 +17,11 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "data" / "docs"
 
 BANNER_TR = (
-    "SENTETİK ÖRNEK BELGE: Bu belge kurgusal Örnek Bank A.Ş. için hazırlanmıştır. "
+    "SENTETİK ÖRNEK BELGE: Bu belge kurgusal Erguvan Bank A.Ş. için hazırlanmıştır. "
     "Gerçek bir kuruma ait değildir; oranlar, ücretler ve adresler örnek amaçlıdır."
 )
 BANNER_EN = (
-    "SYNTHETIC SAMPLE DOCUMENT: written for the fictional Örnek Bank. It does not "
+    "SYNTHETIC SAMPLE DOCUMENT: written for the fictional Erguvan Bank. It does not "
     "belong to any real institution; rates, fees and addresses are examples."
 )
 
@@ -54,13 +54,13 @@ def tr_money(x: float) -> str:
 
 CARD_AGREEMENT = {
     "file": "kredi-karti-sozlesmesi.pdf",
-    "title": "Örnek Bank Bireysel Kredi Kartı Sözleşmesi",
+    "title": "Erguvan Bank Bireysel Kredi Kartı Sözleşmesi",
     "subtitle": "Temel Hükümler ve Ücret Bilgileri (2026)",
     "banner": BANNER_TR,
     "lang": "tr",
     "sections": [
         ("1. Taraflar ve Sözleşmenin Konusu", [
-            "Bu sözleşme, Örnek Bank A.Ş. (\"Banka\") ile kredi kartı başvurusu onaylanan gerçek kişi "
+            "Bu sözleşme, Erguvan Bank A.Ş. (\"Banka\") ile kredi kartı başvurusu onaylanan gerçek kişi "
             "(\"Kart Hamili\") arasında, bireysel kredi kartının kullanımına ilişkin hak ve yükümlülükleri düzenler.",
             "Sözleşme, Kart Hamilinin kartı teslim aldığı tarihte yürürlüğe girer ve süresizdir. Kart üzerinde yazan "
             "son kullanma tarihinde kart, Banka tarafından ücretsiz olarak yenilenir.",
@@ -106,7 +106,7 @@ CARD_AGREEMENT = {
         ]),
         ("7. Taksitli İşlemler", [
             "Yurt içi alışverişlerde taksit sayısı, ilgili mevzuatta sektör bazında belirlenen üst sınırları aşamaz. "
-            "Örnek Bank kartlarında genel üst sınır 12 taksittir; cep telefonu ve bilgisayar alımlarında taksit "
+            "Erguvan Bank kartlarında genel üst sınır 12 taksittir; cep telefonu ve bilgisayar alımlarında taksit "
             "sayısı 3 ile sınırlıdır.",
             "Kuyumculuk ürünleri, yemek, akaryakıt, telekomünikasyon ve hediye kartı alımlarında taksit uygulanmaz.",
         ]),
@@ -137,15 +137,15 @@ CARD_AGREEMENT = {
 
 KVKK_NOTICE = {
     "file": "kvkk-aydinlatma-metni.pdf",
-    "title": "Örnek Bank Kişisel Verilerin Korunması Aydınlatma Metni",
+    "title": "Erguvan Bank Kişisel Verilerin Korunması Aydınlatma Metni",
     "subtitle": "6698 sayılı Kişisel Verilerin Korunması Kanunu kapsamında",
     "banner": BANNER_TR,
     "lang": "tr",
     "sections": [
         ("1. Veri Sorumlusu", [
             "6698 sayılı Kişisel Verilerin Korunması Kanunu (\"KVKK\") uyarınca kişisel verileriniz, veri sorumlusu "
-            "sıfatıyla Örnek Bank A.Ş. tarafından aşağıda açıklanan kapsamda işlenmektedir.",
-            "Veri sorumlusu adresi: Örnek Mahallesi, Banka Caddesi No:1, 34000 İstanbul (kurgusal adres).",
+            "sıfatıyla Erguvan Bank A.Ş. tarafından aşağıda açıklanan kapsamda işlenmektedir.",
+            "Veri sorumlusu adresi: Genel Müdürlük, Banka Caddesi No:1, 34000 İstanbul (kurgusal adres).",
         ]),
         ("2. İşlenen Kişisel Veri Kategorileri", [
             "Kimlik verileri: ad, soyad, T.C. kimlik numarası, doğum tarihi, kimlik belgesi bilgileri.",
@@ -197,7 +197,7 @@ KVKK_NOTICE = {
             "nedeniyle zarara uğramanız halinde zararın giderilmesini talep edebilirsiniz.",
         ]),
         ("8. Başvuru Yöntemi", [
-            "Haklarınıza ilişkin taleplerinizi; yukarıdaki adrese ıslak imzalı dilekçe ile, kvkk@ornekbank.example "
+            "Haklarınıza ilişkin taleplerinizi; yukarıdaki adrese ıslak imzalı dilekçe ile, kvkk@erguvanbank.example "
             "adresine güvenli elektronik imzalı e-posta ile veya mobil uygulamadaki KVKK Başvuru formu ile "
             "iletebilirsiniz.",
             "Başvurunuz, talebin niteliğine göre en kısa sürede ve en geç 30 gün içinde ücretsiz olarak sonuçlandırılır. "
@@ -212,19 +212,19 @@ KVKK_NOTICE = {
 
 COMPLAINTS = {
     "file": "complaints-and-disputes-en.pdf",
-    "title": "Örnek Bank Complaints and Card Dispute Procedure",
+    "title": "Erguvan Bank Complaints and Card Dispute Procedure",
     "subtitle": "Customer guide, version 2026.1",
     "banner": BANNER_EN,
     "lang": "en",
     "sections": [
         ("1. Purpose and Scope", [
-            "This procedure explains how customers of Örnek Bank can submit a complaint, how long each step takes, and "
+            "This procedure explains how customers of Erguvan Bank can submit a complaint, how long each step takes, and "
             "how to dispute a card transaction they do not recognize or did not receive goods or services for.",
             "It applies to all retail customers, including holders of debit cards, credit cards and prepaid cards "
-            "issued by Örnek Bank.",
+            "issued by Erguvan Bank.",
         ]),
         ("2. How to Submit a Complaint", [
-            "You can submit a complaint through any of these channels: any Örnek Bank branch, the Customer Contact "
+            "You can submit a complaint through any of these channels: any Erguvan Bank branch, the Customer Contact "
             "Center on 0850 000 00 00, the Complaints form in the mobile app, or the contact form on the website.",
             "Please include your name, a way to reach you, the product concerned, and a short description of what "
             "happened. Do not send your full card number, PIN or mobile banking password in any message. Our staff "
@@ -272,13 +272,13 @@ COMPLAINTS = {
 
 DEPOSITS = {
     "file": "deposit-accounts-en.pdf",
-    "title": "Örnek Bank Deposit Accounts: Key Terms",
+    "title": "Erguvan Bank Deposit Accounts: Key Terms",
     "subtitle": "Demand, time deposit and foreign currency accounts",
     "banner": BANNER_EN,
     "lang": "en",
     "sections": [
         ("1. Account Types", [
-            "Örnek Bank offers demand (current) accounts in Turkish lira, US dollars, euros and pounds sterling, time "
+            "Erguvan Bank offers demand (current) accounts in Turkish lira, US dollars, euros and pounds sterling, time "
             "deposit accounts in the same currencies, and a gold account held in grams.",
             "Anyone aged 18 or over with a valid identity document can open a demand account in the mobile app in a "
             "few minutes using video identification. Customers aged 15 to 18 can open a youth account with the "
@@ -365,7 +365,7 @@ def build_pdf(doc: dict) -> None:
         canvas.saveState()
         canvas.setFont("Body", 8)
         canvas.setFillColor(HexColor("#777777"))
-        canvas.drawString(2 * cm, 1.2 * cm, f"Örnek Bank A.Ş. | {doc['title']}")
+        canvas.drawString(2 * cm, 1.2 * cm, f"Erguvan Bank A.Ş. | {doc['title']}")
         canvas.drawRightString(A4[0] - 2 * cm, 1.2 * cm, f"{page_word} {d.page}")
         canvas.restoreState()
 
@@ -377,7 +377,7 @@ def build_pdf(doc: dict) -> None:
         story.append(Spacer(1, 2))
 
     pdf = SimpleDocTemplate(str(OUT / doc["file"]), pagesize=A4, leftMargin=2.2 * cm, rightMargin=2.2 * cm,
-                            topMargin=2 * cm, bottomMargin=2.2 * cm, title=doc["title"], author="Örnek Bank (synthetic)")
+                            topMargin=2 * cm, bottomMargin=2.2 * cm, title=doc["title"], author="Erguvan Bank (synthetic)")
     pdf.build(story, onFirstPage=footer, onLaterPages=footer)
 
 
@@ -399,7 +399,7 @@ def loan_example_rows() -> list[list[str]]:
 
 PERSONAL_LOAN = {
     "file": "ihtiyac-kredisi-urun-rehberi.docx",
-    "title": "Örnek Bank İhtiyaç Kredisi Ürün Rehberi",
+    "title": "Erguvan Bank İhtiyaç Kredisi Ürün Rehberi",
     "banner": BANNER_TR,
     "blocks": [
         ("h1", "1. Ürün Özeti"),
@@ -446,11 +446,11 @@ PERSONAL_LOAN = {
 
 MORTGAGE = {
     "file": "housing-loan-guide-en.docx",
-    "title": "Örnek Bank Housing Loan Guide",
+    "title": "Erguvan Bank Housing Loan Guide",
     "banner": BANNER_EN,
     "blocks": [
         ("h1", "1. Overview"),
-        ("p", "An Örnek Bank housing loan finances the purchase of a completed residential property in Türkiye. The "
+        ("p", "An Erguvan Bank housing loan finances the purchase of a completed residential property in Türkiye. The "
               "loan is secured by a first-degree mortgage on the property and repaid in equal monthly instalments at "
               "a fixed rate."),
         ("p", "Loan amounts start at 250,000 TL. Terms range from 12 to 120 months. Current monthly rates are listed "
@@ -488,7 +488,7 @@ MORTGAGE = {
 
 FAQ = {
     "file": "dijital-bankacilik-sss.docx",
-    "title": "Örnek Bank Dijital Bankacılık Sıkça Sorulan Sorular",
+    "title": "Erguvan Bank Dijital Bankacılık Sıkça Sorulan Sorular",
     "banner": BANNER_TR,
     "blocks": [
         ("h1", "Giriş ve Güvenlik"),
@@ -504,11 +504,11 @@ FAQ = {
               "yüz doğrulaması tamamlandıktan sonra yeni cihaz tanımlanır; eski cihazdaki oturumlar kapatılır. Yeni "
               "cihazda ilk 24 saat boyunca başkasına para transferi limiti 10.000 TL ile sınırlıdır."),
         ("h2", "Banka benden şifremi ister mi?"),
-        ("p", "Hayır. Örnek Bank çalışanları telefon, SMS veya e-posta ile hiçbir zaman şifrenizi, kart şifrenizi veya "
+        ("p", "Hayır. Erguvan Bank çalışanları telefon, SMS veya e-posta ile hiçbir zaman şifrenizi, kart şifrenizi veya "
               "tek kullanımlık kodunuzu istemez."),
         ("h1", "Para Transferleri"),
         ("h2", "Havale, EFT ve FAST arasındaki fark nedir?"),
-        ("p", "Havale, Örnek Bank hesapları arasındaki transferdir ve 7 gün 24 saat anında gerçekleşir. EFT, başka "
+        ("p", "Havale, Erguvan Bank hesapları arasındaki transferdir ve 7 gün 24 saat anında gerçekleşir. EFT, başka "
               "bankalara yapılan transferdir ve hafta içi 09:00-17:00 saatleri arasında işlenir; bu saatler dışındaki "
               "EFT talimatları ilk iş günü işleme alınır. FAST ise başka bankalara 7 gün 24 saat anında transfer "
               "sağlar; tek işlemde en fazla 100.000 TL gönderilebilir."),
@@ -520,7 +520,7 @@ FAQ = {
         ("p", "Evet. Mobil uygulamada SWIFT ile ABD doları ve euro cinsinden yurt dışına transfer yapabilirsiniz. Saat "
               "16:00'ya kadar verilen talimatlar aynı gün işleme alınır. Ücretler Ücret Tarifesi'nde yer alır."),
         ("h2", "Yanlış hesaba para gönderdim, ne yapmalıyım?"),
-        ("p", "Örnek Bank, alıcının onayı olmadan parayı geri alamaz. Müşteri İletişim Merkezi'ni arayarak iade talebi "
+        ("p", "Erguvan Bank, alıcının onayı olmadan parayı geri alamaz. Müşteri İletişim Merkezi'ni arayarak iade talebi "
               "oluşturabilirsiniz; talebiniz alıcı bankaya iletilir ve alıcıdan iade izni istenir."),
         ("h1", "Kartlar ve Hesaplar"),
         ("h2", "Kartımı geçici olarak nasıl kapatabilirim?"),
@@ -548,7 +548,7 @@ def build_docx(doc: dict) -> None:
 
     d = Document()
     d.core_properties.title = doc["title"]
-    d.core_properties.author = "Örnek Bank (synthetic)"
+    d.core_properties.author = "Erguvan Bank (synthetic)"
     d.add_heading(doc["title"], level=0)
     note = d.add_paragraph()
     run = note.add_run(doc["banner"])
@@ -582,7 +582,7 @@ FEE_SHEETS = {
         ["H-02", "Hesap özeti (e-posta)", "Dijital", "0,00 TL", ""],
         ["H-03", "Hesap özeti (posta ile basılı)", "Posta", "15,00 TL", "Her gönderim için."],
         ["H-04", "Hesap hareket dökümü (şubeden basılı)", "Şube", "25,00 TL", "Son 12 ay ücretsiz e-posta ile alınabilir."],
-        ["H-05", "Örnek Bank ATM'sinden para çekme", "ATM", "0,00 TL", ""],
+        ["H-05", "Erguvan Bank ATM'sinden para çekme", "ATM", "0,00 TL", ""],
         ["H-06", "Başka banka ATM'sinden para çekme", "ATM", "12,50 TL", "Banka kartı ile her işlem için."],
         ["H-07", "Yurt dışı ATM'den para çekme", "ATM", "%2 (en az 3 USD)", "İşlem tutarı üzerinden."],
         ["H-08", "Kiralık kasa (küçük boy, yıllık)", "Şube", "2.400,00 TL", "Kasa hizmeti veren şubelerde."],
@@ -602,7 +602,7 @@ FEE_SHEETS = {
     ],
     "Transfer Ücretleri": [
         ["Kod", "İşlem", "Kanal", "Tutar Aralığı", "Ücret", "Açıklama"],
-        ["T-01", "Havale (Örnek Bank içi)", "Tümü", "Tüm tutarlar", "0,00 TL", ""],
+        ["T-01", "Havale (Erguvan Bank içi)", "Tümü", "Tüm tutarlar", "0,00 TL", ""],
         ["T-02", "EFT", "Mobil / İnternet", "0 - 10.000 TL", "8,50 TL", ""],
         ["T-03", "EFT", "Mobil / İnternet", "10.000 TL üzeri", "16,75 TL", ""],
         ["T-04", "FAST", "Mobil / İnternet", "0 - 100.000 TL", "6,00 TL", "FAST tek işlem üst limiti 100.000 TL'dir."],
@@ -641,20 +641,20 @@ FEE_SHEETS = {
 
 BRANCHES = [
     ["Şube Kodu", "Şube Adı", "İl", "İlçe", "Adres", "Telefon", "Çalışma Saatleri", "Kiralık Kasa", "Döviz Gişesi", "Engelli Erişimi"],
-    ["1001", "Kadıköy", "İstanbul", "Kadıköy", "Örnek Sok. No:12, Caferağa", "0216 000 10 01", "Hafta içi 09:00-17:00, Cumartesi 10:00-14:00", "Var", "Var", "Var"],
-    ["1002", "Beşiktaş", "İstanbul", "Beşiktaş", "Örnek Cad. No:45, Sinanpaşa", "0212 000 10 02", "Hafta içi 09:00-17:00", "Var", "Var", "Var"],
-    ["1003", "Şişli Merkez", "İstanbul", "Şişli", "Örnek Bulvarı No:7, Halaskargazi", "0212 000 10 03", "Hafta içi 09:00-17:00", "Yok", "Var", "Var"],
-    ["1004", "Bakırköy", "İstanbul", "Bakırköy", "Örnek Sok. No:3, Zeytinlik", "0212 000 10 04", "Hafta içi 09:00-17:00", "Var", "Yok", "Var"],
-    ["1005", "Ümraniye", "İstanbul", "Ümraniye", "Örnek Cad. No:88, Atakent", "0216 000 10 05", "Hafta içi 09:30-17:30", "Yok", "Yok", "Yok"],
-    ["2001", "Kızılay", "Ankara", "Çankaya", "Örnek Cad. No:21, Kızılay", "0312 000 20 01", "Hafta içi 09:00-17:00", "Var", "Var", "Var"],
-    ["2002", "Bahçelievler", "Ankara", "Çankaya", "Örnek Sok. No:5, Bahçelievler", "0312 000 20 02", "Hafta içi 09:00-17:00", "Yok", "Yok", "Var"],
-    ["3001", "Konak", "İzmir", "Konak", "Örnek Bulvarı No:14, Alsancak", "0232 000 30 01", "Hafta içi 09:00-17:00", "Var", "Var", "Var"],
-    ["3002", "Bornova", "İzmir", "Bornova", "Örnek Cad. No:9, Kazımdirik", "0232 000 30 02", "Hafta içi 09:00-17:00, Cumartesi 10:00-14:00", "Yok", "Var", "Var"],
-    ["3003", "Karşıyaka", "İzmir", "Karşıyaka", "Örnek Sok. No:31, Bostanlı", "0232 000 30 03", "Hafta içi 09:00-17:00", "Var", "Yok", "Yok"],
-    ["4001", "Nilüfer", "Bursa", "Nilüfer", "Örnek Cad. No:2, Fethiye", "0224 000 40 01", "Hafta içi 09:00-17:00", "Var", "Var", "Var"],
-    ["5001", "Muratpaşa", "Antalya", "Muratpaşa", "Örnek Bulvarı No:60, Lara", "0242 000 50 01", "Hafta içi 09:00-17:00, Cumartesi 10:00-14:00", "Yok", "Var", "Var"],
-    ["6001", "Odunpazarı", "Eskişehir", "Odunpazarı", "Örnek Sok. No:17, Arifiye", "0222 000 60 01", "Hafta içi 09:00-17:00", "Yok", "Yok", "Var"],
-    ["7001", "Ortahisar", "Trabzon", "Ortahisar", "Örnek Cad. No:4, Kemerkaya", "0462 000 70 01", "Hafta içi 09:00-17:00", "Var", "Yok", "Var"],
+    ["1001", "Kadıköy", "İstanbul", "Kadıköy", "Erguvan Bank Sok. No:12, Caferağa", "0216 000 10 01", "Hafta içi 09:00-17:00, Cumartesi 10:00-14:00", "Var", "Var", "Var"],
+    ["1002", "Beşiktaş", "İstanbul", "Beşiktaş", "Erguvan Bank Cad. No:45, Sinanpaşa", "0212 000 10 02", "Hafta içi 09:00-17:00", "Var", "Var", "Var"],
+    ["1003", "Şişli Merkez", "İstanbul", "Şişli", "Erguvan Bank Bulvarı No:7, Halaskargazi", "0212 000 10 03", "Hafta içi 09:00-17:00", "Yok", "Var", "Var"],
+    ["1004", "Bakırköy", "İstanbul", "Bakırköy", "Erguvan Bank Sok. No:3, Zeytinlik", "0212 000 10 04", "Hafta içi 09:00-17:00", "Var", "Yok", "Var"],
+    ["1005", "Ümraniye", "İstanbul", "Ümraniye", "Erguvan Bank Cad. No:88, Atakent", "0216 000 10 05", "Hafta içi 09:30-17:30", "Yok", "Yok", "Yok"],
+    ["2001", "Kızılay", "Ankara", "Çankaya", "Erguvan Bank Cad. No:21, Kızılay", "0312 000 20 01", "Hafta içi 09:00-17:00", "Var", "Var", "Var"],
+    ["2002", "Bahçelievler", "Ankara", "Çankaya", "Erguvan Bank Sok. No:5, Bahçelievler", "0312 000 20 02", "Hafta içi 09:00-17:00", "Yok", "Yok", "Var"],
+    ["3001", "Konak", "İzmir", "Konak", "Erguvan Bank Bulvarı No:14, Alsancak", "0232 000 30 01", "Hafta içi 09:00-17:00", "Var", "Var", "Var"],
+    ["3002", "Bornova", "İzmir", "Bornova", "Erguvan Bank Cad. No:9, Kazımdirik", "0232 000 30 02", "Hafta içi 09:00-17:00, Cumartesi 10:00-14:00", "Yok", "Var", "Var"],
+    ["3003", "Karşıyaka", "İzmir", "Karşıyaka", "Erguvan Bank Sok. No:31, Bostanlı", "0232 000 30 03", "Hafta içi 09:00-17:00", "Var", "Yok", "Yok"],
+    ["4001", "Nilüfer", "Bursa", "Nilüfer", "Erguvan Bank Cad. No:2, Fethiye", "0224 000 40 01", "Hafta içi 09:00-17:00", "Var", "Var", "Var"],
+    ["5001", "Muratpaşa", "Antalya", "Muratpaşa", "Erguvan Bank Bulvarı No:60, Lara", "0242 000 50 01", "Hafta içi 09:00-17:00, Cumartesi 10:00-14:00", "Yok", "Var", "Var"],
+    ["6001", "Odunpazarı", "Eskişehir", "Odunpazarı", "Erguvan Bank Sok. No:17, Arifiye", "0222 000 60 01", "Hafta içi 09:00-17:00", "Yok", "Yok", "Var"],
+    ["7001", "Ortahisar", "Trabzon", "Ortahisar", "Erguvan Bank Cad. No:4, Kemerkaya", "0462 000 70 01", "Hafta içi 09:00-17:00", "Var", "Yok", "Var"],
 ]
 
 
@@ -681,7 +681,7 @@ def build_xlsx(file: str, title: str, sheets: dict[str, list[list]], banner: str
             ws.column_dimensions[letter].width = min(max(width + 2, 10), 60)
         ws.freeze_panes = "A3"
     wb.properties.title = title
-    wb.properties.creator = "Örnek Bank (synthetic)"
+    wb.properties.creator = "Erguvan Bank (synthetic)"
     wb.save(OUT / file)
 
 
@@ -693,9 +693,9 @@ def main() -> None:
     for doc in WORD_DOCS:
         build_docx(doc)
         print("wrote", doc["file"])
-    build_xlsx("ucret-tarifesi-2026.xlsx", "Örnek Bank Ücret Tarifesi 2026", FEE_SHEETS, BANNER_TR)
+    build_xlsx("ucret-tarifesi-2026.xlsx", "Erguvan Bank Ücret Tarifesi 2026", FEE_SHEETS, BANNER_TR)
     print("wrote ucret-tarifesi-2026.xlsx")
-    build_xlsx("subeler.xlsx", "Örnek Bank Şube Listesi", {"Şubeler": BRANCHES}, BANNER_TR)
+    build_xlsx("subeler.xlsx", "Erguvan Bank Şube Listesi", {"Şubeler": BRANCHES}, BANNER_TR)
     print("wrote subeler.xlsx")
 
 

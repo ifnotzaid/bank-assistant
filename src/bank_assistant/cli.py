@@ -4,6 +4,7 @@
     bank-assistant ask "question"  answer one question in the terminal
     bank-assistant eval            run the evaluation and write eval/report.md
     bank-assistant ingest          parse the documents and print a summary
+    bank-assistant record          save real answers to the example questions for demo mode
 """
 
 from __future__ import annotations
@@ -37,7 +38,10 @@ def main(argv: list[str] | None = None) -> None:
     ev.add_argument("--limit", type=int, default=None, help="only the first N questions")
     ev.add_argument("--delay", type=float, default=4.0, help="seconds between questions (free-tier rate limits)")
     ev.add_argument("--fresh", action="store_true", help="ignore answers cached by an earlier run")
+    ev.add_argument("--model", help="evaluate this model instead, for example the backup")
+    ev.add_argument("--note", help="a remark about this run, saved and shown with the results")
     sub.add_parser("ingest", help="parse documents and print a summary")
+    sub.add_parser("record", help="record real answers to the example questions for demo mode")
     args = parser.parse_args(argv)
     setup_logging()
 
@@ -57,12 +61,19 @@ def main(argv: list[str] | None = None) -> None:
     if args.cmd == "eval":
         from .evaluation import run
 
-        run(retrieval_only=args.retrieval_only, limit=args.limit, delay=args.delay, fresh=args.fresh)
+        run(retrieval_only=args.retrieval_only, limit=args.limit, delay=args.delay, fresh=args.fresh,
+            model=args.model, note=args.note)
+        return
+
+    if args.cmd == "record":
+        from .demo import record
+
+        record()
         return
 
     assistant = build()
     if not assistant.settings.api_key:
-        logging.warning("GEMINI_API_KEY is not set: running in offline mode (keyword search, passages only).")
+        logging.warning("GEMINI_API_KEY is not set: running in demo mode (recorded answers and keyword search).")
 
     if args.cmd == "ask":
         r = assistant.agent.ask(args.question)
@@ -71,15 +82,22 @@ def main(argv: list[str] | None = None) -> None:
             print(f"  [{c.n}] {c.doc_title} — {c.location}")
         if r.tool_calls:
             print("  tools:", ", ".join(t.name for t in r.tool_calls))
+        u = r.usage
+        if r.switched_from:
+            print(f"  {r.switched_from} did not respond; answered by {r.model}")
+        if u.model_calls:
+            cost = "unknown" if u.cost_usd is None else f"${u.cost_usd:.5f} at paid rates"
+            print(f"  usage: {u.model_calls} model calls, {u.input_tokens:,} tokens in, {u.output_tokens:,} out, "
+                  f"estimated cost {cost}")
         return
 
     import uvicorn
 
     from .server import create_app
 
-    port = assistant.settings.port
-    print(f"\n  Örnek Bank assistant running at http://localhost:{port}\n")
-    uvicorn.run(create_app(assistant), host="127.0.0.1", port=port, log_level="warning")
+    host, port = assistant.settings.host, assistant.settings.port
+    print(f"\n  Erguvan Bank assistant running at http://localhost:{port}\n")
+    uvicorn.run(create_app(assistant), host=host, port=port, log_level="warning")
 
 
 if __name__ == "__main__":

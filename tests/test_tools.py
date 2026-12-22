@@ -68,3 +68,11 @@ def test_source_ids_are_stable_within_a_turn(toolbox, index):
 def test_unknown_tool_and_bad_args(toolbox):
     assert "error" in toolbox.call("transfer_money", {}, SourceRegistry())
     assert "error" in toolbox.call("loan_calculator", {"amount": 1}, SourceRegistry())
+
+
+def test_loan_calculator_rejects_absurd_input_quickly(toolbox):
+    call = lambda **a: toolbox.call("loan_calculator", {"product": "ihtiyac", **a}, SourceRegistry())  # noqa: E731
+    assert "error" in call(amount=1000, months=10**12, monthly_rate_percent=1)
+    assert "error" in call(amount=10**30, months=12)
+    assert "error" in call(amount=1000, months=12, monthly_rate_percent=-5)
+    assert "error" in call(amount="lots", months=12)

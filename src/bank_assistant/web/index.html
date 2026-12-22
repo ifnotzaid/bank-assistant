@@ -3,79 +3,95 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Örnek Bank · Document Assistant</title>
+  <meta name="theme-color" content="#24091f">
+  <meta name="description" content="An AI assistant that answers questions from a fictional bank's documents, cites the exact passage and shows every step it took.">
+  <title>Erguvan Bank · Answers with receipts</title>
   <link rel="stylesheet" href="/static/app.css">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%2316324f'/><path d='M8 13l8-5 8 5M10 14v8M16 14v8M22 14v8M7 24h18' stroke='white' stroke-width='2' fill='none' stroke-linecap='round'/></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-20 -20 40 40'><rect x='-20' y='-20' width='40' height='40' rx='9' fill='%2335102d'/><g fill='%23f29ac2'><ellipse cy='-8.4' rx='4.3' ry='7'/><ellipse cy='-8.4' rx='4.3' ry='7' transform='rotate(72)'/><ellipse cy='-8.4' rx='4.3' ry='7' transform='rotate(144)'/><ellipse cy='-8.4' rx='4.3' ry='7' transform='rotate(216)'/><ellipse cy='-8.4' rx='4.3' ry='7' transform='rotate(288)'/></g></svg>">
 </head>
-<body>
-  <div class="layout">
-    <aside class="sidebar">
-      <div class="brand">
-        <div class="logo" aria-hidden="true">
-          <svg viewBox="0 0 32 32"><path d="M8 13l8-5 8 5M10 14v8M16 14v8M22 14v8M7 24h18" /></svg>
-        </div>
-        <div>
-          <div class="brand-name">Örnek Bank</div>
-          <div class="brand-sub">Document Assistant</div>
-        </div>
-      </div>
+<body class="at-home">
+  <a class="skip" href="#input">Skip to the question box</a>
 
-      <div class="status" id="status">
-        <span class="dot"></span><span id="status-text">Connecting…</span>
-      </div>
+  <header class="top" id="top">
+    <button class="brand" id="home-btn" aria-label="Erguvan Bank, start page">
+      <svg viewBox="-16 -16 32 32" aria-hidden="true"><g><ellipse cx="0" cy="-8.4" rx="4.3" ry="7"/><ellipse cx="0" cy="-8.4" rx="4.3" ry="7" transform="rotate(72)"/><ellipse cx="0" cy="-8.4" rx="4.3" ry="7" transform="rotate(144)"/><ellipse cx="0" cy="-8.4" rx="4.3" ry="7" transform="rotate(216)"/><ellipse cx="0" cy="-8.4" rx="4.3" ry="7" transform="rotate(288)"/></g><circle r="2.2"/></svg>
+      <span>Erguvan <i>Bank</i></span>
+    </button>
+    <nav aria-label="About this project">
+      <button id="open-docs">Documents</button>
+      <button id="open-eval">Test results</button>
+      <a href="https://github.com/ifnotzaid/bank-assistant" target="_blank" rel="noopener">Code</a>
+      <button id="clear" class="solid" hidden>New chat</button>
+    </nav>
+  </header>
 
-      <section>
-        <h2>Documents</h2>
-        <ul class="docs" id="docs"></ul>
-        <p class="note">All documents are synthetic and belong to a fictional bank.</p>
-      </section>
-
-      <section>
-        <h2>Try asking</h2>
-        <div class="examples" id="examples"></div>
-      </section>
-    </aside>
-
-    <main class="chat">
-      <header class="chat-head">
-        <div>
-          <h1>Ask about cards, loans, fees and branches</h1>
-          <p>Answers come only from the bank's documents and cite the page, section or table row they used.</p>
-        </div>
-        <button class="ghost" id="clear" title="Start a new conversation">New chat</button>
-      </header>
-
-      <div class="messages" id="messages">
-        <div class="empty" id="empty">
-          <div class="empty-icon">
-            <svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg>
+  <main id="scroll">
+    <div class="home" id="home">
+      <section class="hero">
+        <canvas id="scene" aria-hidden="true"></canvas>
+        <div class="hero-in">
+          <div class="pitch">
+            <h1>Every answer comes with a receipt.</h1>
+            <p class="lede">Ask Erguvan about cards, loans, fees or branches, in English or Turkish. The assistant
+              reads the bank's own documents, shows you the exact passage, and itemizes every step it took.</p>
+            <div id="hero-dock"></div>
+            <ul class="quick" id="quick" aria-label="Example questions"></ul>
           </div>
-          <p>Ask a question in Turkish or English.</p>
-          <p class="muted">Personal data such as T.C. kimlik numbers, IBANs and card numbers is masked before the question is sent to the model.</p>
+          <div class="sample" id="sample"></div>
         </div>
-      </div>
+        <div class="proof" id="proof" hidden></div>
+      </section>
 
+      <section class="show" aria-labelledby="show-title">
+        <h2 id="show-title">Six things worth trying</h2>
+        <ul class="examples" id="examples"></ul>
+      </section>
+
+      <footer class="foot">
+        <p>Erguvan is the Turkish name of the Judas tree, which turns the hills of the Bosphorus pink every spring.</p>
+        <p>Erguvan Bank is fictional. It is a portfolio project, and its documents, rates, fees and branches are invented.
+          It offers no banking services.</p>
+      </footer>
+    </div>
+    <div class="thread" id="thread"></div>
+  </main>
+
+  <div id="chat-dock">
+    <div class="dock" id="dock">
       <form class="composer" id="composer">
-        <textarea id="input" rows="1" placeholder="Ask a question…" maxlength="2000"></textarea>
-        <button type="submit" id="send" aria-label="Send">
-          <svg viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-2-7z"/></svg>
-        </button>
+        <label class="sr" for="input">Your question</label>
+        <textarea id="input" rows="1" placeholder="Ask your own question" maxlength="1000" aria-describedby="hint"></textarea>
+        <button type="submit" id="send">Ask</button>
       </form>
-    </main>
-
-    <aside class="source-panel" id="source-panel" aria-hidden="true">
-      <div class="source-head">
-        <div>
-          <div class="source-kicker" id="src-kicker"></div>
-          <div class="source-title" id="src-title"></div>
-          <div class="source-loc" id="src-loc"></div>
-        </div>
-        <button class="ghost icon" id="src-close" aria-label="Close">✕</button>
-      </div>
-      <div class="source-body" id="src-body"></div>
-      <a class="source-file" id="src-file" target="_blank" rel="noopener">Open original file</a>
-    </aside>
+      <p class="hint" id="hint">Connecting…</p>
+    </div>
   </div>
+  <div class="sr" role="status" id="announce"></div>
+
+  <dialog class="drawer" id="source" aria-labelledby="src-title">
+    <button class="close" data-close aria-label="Close">✕</button>
+    <p class="label" id="src-kicker"></p>
+    <h2 id="src-title"></h2>
+    <p class="loc" id="src-loc"></p>
+    <div class="passage" id="src-body"></div>
+    <p class="marked-note" id="src-note" hidden><mark>Highlighted</mark> figures also appear in the answer.</p>
+    <a id="src-file" target="_blank" rel="noopener">Open the original file</a>
+  </dialog>
+
+  <dialog class="drawer" id="docs" aria-labelledby="docs-title">
+    <button class="close" data-close aria-label="Close">✕</button>
+    <h2 id="docs-title">What the assistant can read</h2>
+    <p>Nine files in Turkish and English, written for this project. Click one to open the original.</p>
+    <ul class="doc-list" id="doc-list"></ul>
+  </dialog>
+
+  <dialog class="drawer wide" id="eval" aria-labelledby="eval-title">
+    <button class="close" data-close aria-label="Close">✕</button>
+    <h2 id="eval-title">Test results</h2>
+    <div id="eval-body"><p>No saved results yet. Run <code>uv run bank-assistant eval</code>.</p></div>
+  </dialog>
+
+  <script src="/static/scene.js"></script>
   <script src="/static/app.js"></script>
 </body>
 </html>

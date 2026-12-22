@@ -67,3 +67,29 @@ def test_bm25_baseline_on_eval_set(index):
     scores = retrieval_scores(index, load_questions(), "bm25")
     assert scores["hit@5"] >= 0.72
     assert scores["mrr@5"] >= 0.65
+
+
+def test_embeddings_are_kept_when_a_later_batch_fails(chunks, tmp_path):
+    import numpy as np
+    import pytest
+
+    class Flaky:
+        name = "flaky"
+        calls, embedded = 0, 0
+        fail_on = 2
+
+        def embed_documents(self, texts):
+            self.calls += 1
+            if self.calls == self.fail_on:
+                raise RuntimeError("rate limit")
+            self.embedded += len(texts)
+            return np.ones((len(texts), 4))
+
+        def embed_query(self, text):
+            return np.ones(4)
+
+    e, cache = Flaky(), tmp_path / "embeddings.json"
+    with pytest.raises(RuntimeError):
+        Index(chunks, e, cache)
+    assert Index(chunks, e, cache).has_dense
+    assert e.embedded == len(chunks)  # the first batch was not embedded twice

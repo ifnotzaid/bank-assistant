@@ -29,7 +29,7 @@ class SourceRegistry:
 
 SEARCH = ToolSpec(
     "search_documents",
-    "Search Örnek Bank's documents (card agreement, KVKK notice, loan guides, deposit terms, complaints "
+    "Search Erguvan Bank's documents (card agreement, KVKK notice, loan guides, deposit terms, complaints "
     "procedure, digital banking FAQ, fee schedule, branch list). Returns passages with source ids to cite. "
     "Documents are in Turkish and English; searching in either language works.",
     {
@@ -73,7 +73,7 @@ LOAN = ToolSpec(
 
 BRANCHES = ToolSpec(
     "branch_lookup",
-    "Find Örnek Bank branches by city or district and optionally by service. Returns address, phone and "
+    "Find Erguvan Bank branches by city or district and optionally by service. Returns address, phone and "
     "opening hours.",
     {
         "type": "object",
@@ -86,6 +86,10 @@ BRANCHES = ToolSpec(
         },
     },
 )
+
+# Upper bounds keep a silly request ("a billion months") from tying up the server.
+MAX_LOAN_AMOUNT = 1_000_000_000
+MAX_LOAN_MONTHS = 600
 
 PRODUCT_NAMES = {"ihtiyac": "ihtiyac kredisi", "tasit": "tasit kredisi", "konut": "konut kredisi"}
 SERVICE_COLUMNS = {"safe_deposit": "Kiralık Kasa", "fx_desk": "Döviz Gişesi", "accessible": "Engelli Erişimi"}
@@ -126,7 +130,7 @@ class Toolbox:
             return {"error": f"Unknown tool {name}"}
         try:
             return fn(sources=sources, **args)
-        except TypeError as e:
+        except (TypeError, ValueError) as e:
             return {"error": f"Bad arguments for {name}: {e}"}
 
     # -- tools ---------------------------------------------------------------
@@ -169,6 +173,10 @@ class Toolbox:
         amount, months = float(amount), int(months)
         if amount <= 0 or months <= 0:
             return {"error": "amount and months must be positive"}
+        if amount > MAX_LOAN_AMOUNT or months > MAX_LOAN_MONTHS:
+            return {"error": f"amount must be at most {MAX_LOAN_AMOUNT:,} TL and months at most {MAX_LOAN_MONTHS}"}
+        if monthly_rate_percent is not None and not 0 <= float(monthly_rate_percent) <= 100:
+            return {"error": "monthly_rate_percent must be between 0 and 100"}
         name = PRODUCT_NAMES[product]
         used: list[str] = []
 

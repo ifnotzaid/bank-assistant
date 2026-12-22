@@ -38,7 +38,7 @@ def test_xlsx_rows_become_chunks_with_fields(chunks):
     assert c.sheet == "Kart Ücretleri"
     assert c.row == 4  # row 1 is the synthetic-data note, row 2 the header
     assert c.fields["Ücret"] == "1.450,00 TL"
-    assert c.label == "Örnek Bank Ücret Tarifesi 2026 — Kart Ücretleri, row 4"
+    assert c.label == "Erguvan Bank Ücret Tarifesi 2026 — Kart Ücretleri, row 4"
 
 
 def test_chunks_have_unique_ids_and_bounded_size(chunks):

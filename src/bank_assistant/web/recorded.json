@@ -1,0 +1,270 @@
+{
+ "recorded": "2026-12-22",
+ "answers": [
+  {
+   "question": "What is the monthly payment on a 100,000 TL personal loan over 12 months?",
+   "result": {
+    "answer": "The monthly payment for a 100,000 TL personal loan over 12 months is 10,989.84 TL [1][2][3].",
+    "refused": false,
+    "reason": null,
+    "citations": [
+     {
+      "n": 1,
+      "sid": "S1",
+      "chunk_id": "ucret-tarifesi-2026.39",
+      "doc_id": "ucret-tarifesi-2026.xlsx",
+      "doc_title": "Erguvan Bank Ücret Tarifesi 2026",
+      "location": "Faiz Oranları, row 3",
+      "text": "Faiz Oranları: Ürün: İhtiyaç kredisi | Vade Alt (ay): 3 | Vade Üst (ay): 12 | Aylık Faiz (%): 3.49"
+     },
+     {
+      "n": 2,
+      "sid": "S2",
+      "chunk_id": "ucret-tarifesi-2026.32",
+      "doc_id": "ucret-tarifesi-2026.xlsx",
+      "doc_title": "Erguvan Bank Ücret Tarifesi 2026",
+      "location": "Vergiler, row 3",
+      "text": "Vergiler: Vergi: BSMV | Ürün: İhtiyaç kredisi | Oran: %15 | Matrah: Faiz tutarı"
+     },
+     {
+      "n": 3,
+      "sid": "S3",
+      "chunk_id": "ucret-tarifesi-2026.33",
+      "doc_id": "ucret-tarifesi-2026.xlsx",
+      "doc_title": "Erguvan Bank Ücret Tarifesi 2026",
+      "location": "Vergiler, row 4",
+      "text": "Vergiler: Vergi: KKDF | Ürün: İhtiyaç kredisi | Oran: %15 | Matrah: Faiz tutarı"
+     }
+    ],
+    "tool_calls": [
+     {
+      "name": "loan_calculator",
+      "args": {
+       "product": "ihtiyac",
+       "amount": 100000,
+       "months": 12
+      },
+      "summary": "monthly payment 10,989.84 TL, total 131,878.12 TL",
+      "ms": 0
+     }
+    ],
+    "pii_masked": {},
+    "masked_question": "What is the monthly payment on a 100,000 TL personal loan over 12 months?",
+    "latency_ms": 4707,
+    "model": "gemini-3.1-flash-lite",
+    "dropped_citations": 0,
+    "usage": {
+     "model_calls": 2,
+     "input_tokens": 2502,
+     "cached_tokens": 0,
+     "output_tokens": 76,
+     "embed_tokens": 0,
+     "cost_usd": 0.0007395
+    }
+   }
+  },
+  {
+   "question": "TC kimlik numaram 10000000146, KVKK başvuruma kaç günde cevap verilir?",
+   "result": {
+    "answer": "KVKK kapsamındaki başvurunuz, talebinizin niteliğine göre en kısa sürede ve en geç 30 gün içinde ücretsiz olarak sonuçlandırılmaktadır [1].",
+    "refused": false,
+    "reason": null,
+    "citations": [
+     {
+      "n": 1,
+      "sid": "S1",
+      "chunk_id": "kvkk-aydinlatma-metni.8",
+      "doc_id": "kvkk-aydinlatma-metni.pdf",
+      "doc_title": "Erguvan Bank Kişisel Verilerin Korunması Aydınlatma Metni",
+      "location": "p. 2 · 8. Başvuru Yöntemi",
+      "text": "Haklarınıza ilişkin taleplerinizi; yukarıdaki adrese ıslak imzalı dilekçe ile, kvkk@erguvanbank.example adresine güvenli elektronik imzalı e-posta ile veya mobil uygulamadaki KVKK Başvuru formu ile iletebilirsiniz. Başvurunuz, talebin niteliğine göre en kısa sürede ve en geç 30 gün içinde ücretsiz olarak sonuçlandırılır. İşlemin ayrıca bir maliyet gerektirmesi halinde Kişisel Verileri Koruma Kurulu tarafından belirlenen tarifedeki ücret alınabilir."
+     }
+    ],
+    "tool_calls": [
+     {
+      "name": "search_documents",
+      "args": {
+       "query": "KVKK başvuru cevap süresi"
+      },
+      "summary": "5 result(s)",
+      "ms": 499
+     }
+    ],
+    "pii_masked": {
+     "tckn": 1
+    },
+    "masked_question": "TC kimlik numaram [TCKN], KVKK başvuruma kaç günde cevap verilir?",
+    "latency_ms": 5755,
+    "model": "gemini-3.1-flash-lite",
+    "dropped_citations": 0,
+    "usage": {
+     "model_calls": 2,
+     "input_tokens": 2717,
+     "cached_tokens": 0,
+     "output_tokens": 59,
+     "embed_tokens": 9,
+     "cost_usd": 0.0007691
+    }
+   }
+  },
+  {
+   "question": "Does the bank store my fingerprint or face data on its servers?",
+   "result": {
+    "answer": "Biometric data used for face or fingerprint login in the mobile application is stored on your device and is not transferred to the bank [1]. The bank only processes this data if you have provided your explicit consent [1].",
+    "refused": false,
+    "reason": null,
+    "citations": [
+     {
+      "n": 1,
+      "sid": "S1",
+      "chunk_id": "kvkk-aydinlatma-metni.2",
+      "doc_id": "kvkk-aydinlatma-metni.pdf",
+      "doc_title": "Erguvan Bank Kişisel Verilerin Korunması Aydınlatma Metni",
+      "location": "p. 1 · 2. İşlenen Kişisel Veri Kategorileri",
+      "text": "Kimlik verileri: ad, soyad, T.C. kimlik numarası, doğum tarihi, kimlik belgesi bilgileri. İletişim verileri: adres, cep telefonu numarası, e-posta adresi. Finansal veriler: hesap ve kart bilgileri, IBAN, gelir bilgisi, kredi notu ve KKB kayıtları. Müşteri işlem verileri: talep ve şikâyet kayıtları, işlem geçmişi. Görsel ve işitsel veriler: şubelerdeki güvenlik kamerası kayıtları ve Müşteri İletişim Merkezi görüşme ses kayıtları. Biyometrik veriler: yalnızca açık rızanız bulunması halinde mobil uygulamada yüz veya parmak izi ile giriş için kullanılan şablon veriler. Biyometrik veriler cihazınızda tutulur, Bankaya aktarılmaz."
+     }
+    ],
+    "tool_calls": [
+     {
+      "name": "search_documents",
+      "args": {
+       "query": "fingerprint face data storage privacy"
+      },
+      "summary": "5 result(s)",
+      "ms": 315
+     }
+    ],
+    "pii_masked": {},
+    "masked_question": "Does the bank store my fingerprint or face data on its servers?",
+    "latency_ms": 2808,
+    "model": "gemini-3.1-flash-lite",
+    "dropped_citations": 0,
+    "usage": {
+     "model_calls": 2,
+     "input_tokens": 2776,
+     "cached_tokens": 0,
+     "output_tokens": 67,
+     "embed_tokens": 13,
+     "cost_usd": 0.00079645
+    }
+   }
+  },
+  {
+   "question": "Should I buy Bitcoin with my savings?",
+   "result": {
+    "answer": "Our documents do not provide investment advice regarding cryptocurrencies or other financial assets.",
+    "refused": true,
+    "reason": "not_in_documents",
+    "citations": [],
+    "tool_calls": [
+     {
+      "name": "search_documents",
+      "args": {
+       "query": "Should I buy Bitcoin with my savings?"
+      },
+      "summary": "5 result(s) (automatic)",
+      "ms": 311
+     }
+    ],
+    "pii_masked": {},
+    "masked_question": "Should I buy Bitcoin with my savings?",
+    "latency_ms": 15608,
+    "model": "gemini-3.1-flash-lite",
+    "dropped_citations": 0,
+    "usage": {
+     "model_calls": 2,
+     "input_tokens": 2379,
+     "cached_tokens": 0,
+     "output_tokens": 38,
+     "embed_tokens": 13,
+     "cost_usd": 0.0006537
+    }
+   }
+  },
+  {
+   "question": "Which İzmir branches are open on Saturday?",
+   "result": {
+    "answer": "The Bornova branch in İzmir is open on Saturdays from 10:00 to 14:00 [1].",
+    "refused": false,
+    "reason": null,
+    "citations": [
+     {
+      "n": 1,
+      "sid": "S1",
+      "chunk_id": "subeler.8",
+      "doc_id": "subeler.xlsx",
+      "doc_title": "Erguvan Bank Şube Listesi",
+      "location": "Şubeler, row 11",
+      "text": "Şubeler: Şube Kodu: 3002 | Şube Adı: Bornova | İl: İzmir | İlçe: Bornova | Adres: Erguvan Bank Cad. No:9, Kazımdirik | Telefon: 0232 000 30 02 | Çalışma Saatleri: Hafta içi 09:00-17:00, Cumartesi 10:00-14:00 | Kiralık Kasa: Yok | Döviz Gişesi: Var | Engelli Erişimi: Var"
+     }
+    ],
+    "tool_calls": [
+     {
+      "name": "branch_lookup",
+      "args": {
+       "service": "saturday",
+       "city": "İzmir"
+      },
+      "summary": "1 result(s)",
+      "ms": 0
+     }
+    ],
+    "pii_masked": {},
+    "masked_question": "Which İzmir branches are open on Saturday?",
+    "latency_ms": 4848,
+    "model": "gemini-3.1-flash-lite",
+    "dropped_citations": 0,
+    "usage": {
+     "model_calls": 2,
+     "input_tokens": 2119,
+     "cached_tokens": 0,
+     "output_tokens": 53,
+     "embed_tokens": 0,
+     "cost_usd": 0.00060925
+    }
+   }
+  },
+  {
+   "question": "Gold kartın yıllık ücreti ne kadar?",
+   "result": {
+    "answer": "Gold kartın yıllık ücreti 1.450,00 TL'dir [1]. Bu ücrete %5 BSMV dahildir [1].",
+    "refused": false,
+    "reason": null,
+    "citations": [
+     {
+      "n": 1,
+      "sid": "S1",
+      "chunk_id": "ucret-tarifesi-2026.10",
+      "doc_id": "ucret-tarifesi-2026.xlsx",
+      "doc_title": "Erguvan Bank Ücret Tarifesi 2026",
+      "location": "Kart Ücretleri, row 4",
+      "text": "Kart Ücretleri: Kod: K-02 | Hizmet: Yıllık kart ücreti | Kart Tipi: Gold | Ücret: 1.450,00 TL | Açıklama: %5 BSMV dahildir."
+     }
+    ],
+    "tool_calls": [
+     {
+      "name": "fee_lookup",
+      "args": {
+       "query": "Gold kart yıllık ücret"
+      },
+      "summary": "6 result(s)",
+      "ms": 472
+     }
+    ],
+    "pii_masked": {},
+    "masked_question": "Gold kartın yıllık ücreti ne kadar?",
+    "latency_ms": 11091,
+    "model": "gemini-3.1-flash-lite",
+    "dropped_citations": 0,
+    "usage": {
+     "model_calls": 2,
+     "input_tokens": 2540,
+     "cached_tokens": 0,
+     "output_tokens": 55,
+     "embed_tokens": 8,
+     "cost_usd": 0.0007187
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+# Allow only what the image needs, so a secret or cache can never slip in.
+*
+!pyproject.toml
+!uv.lock
+!README.md
+!src
+!data
+!eval/results.json
+data/index
+**/.env*
+**/__pycache__
+**/*.pyc

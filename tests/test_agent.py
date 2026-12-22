@@ -135,3 +135,32 @@ def test_refusal_after_search_is_accepted(make_agent):
     agent, model = make_agent(search_then_answer(lambda res: "NO_ANSWER"))
     r = agent.ask("Who is the CEO?")
     assert r.refused and [t.name for t in r.tool_calls] == ["search_documents"]
+
+
+def test_a_forgotten_citation_is_asked_for_once(make_agent):
+    turns = []
+
+    def script(step, data):
+        turns.append(data)
+        if len(turns) == 1:
+            return ModelTurn(tool_calls=[ToolCall("search_documents", {"query": "gold kart"})])
+        return ModelTurn(text="The fee is 1,450 TL." if len(turns) == 2 else "The fee is 1,450 TL [S1].")
+
+    agent, _ = make_agent(script)
+    r = agent.ask("What is the Gold card fee?")
+    assert r.answer == "The fee is 1,450 TL [1]." and not r.refused
+    assert len(turns) == 3 and "cites no passage" in turns[2]
+
+
+def test_an_answer_that_stays_uncited_is_refused_after_one_reminder(make_agent):
+    turns = []
+
+    def script(step, data):
+        turns.append(data)
+        if len(turns) == 1:
+            return ModelTurn(tool_calls=[ToolCall("search_documents", {"query": "gold kart"})])
+        return ModelTurn(text="It is free.")
+
+    agent, _ = make_agent(script)
+    r = agent.ask("What is the Gold card fee?")
+    assert r.refused and r.reason == "no_citation" and len(turns) == 3

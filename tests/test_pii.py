@@ -61,3 +61,19 @@ def test_logging_filter_masks_records(caplog):
         logger.info("user %s asked", "10000000146")
     assert "10000000146" not in caplog.text
     assert "[TCKN]" in caplog.text
+
+
+def test_logged_tracebacks_are_masked():
+    import io
+    import logging
+
+    out = io.StringIO()
+    handler = logging.StreamHandler(out)
+    handler.addFilter(PIIRedactingFilter())
+    logger = logging.Logger("t")
+    logger.addHandler(handler)
+    try:
+        raise ValueError("bad id 10000000146")
+    except ValueError:
+        logger.exception("failed")
+    assert "ValueError" in out.getvalue() and "10000000146" not in out.getvalue()

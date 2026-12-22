@@ -18,7 +18,7 @@ from __future__ import annotations
 import json
 import statistics
 import time
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import datetime
 from pathlib import Path
 
@@ -28,6 +28,7 @@ from .config import ROOT, Settings, build
 from .index import Index
 from .llm import ChatModel, DailyQuotaExceeded, GeminiModel
 from .text import norm_for_match
+from .usage import PRICES_CHECKED
 
 EVAL_DIR = ROOT / "eval"
 RUNS_DIR = EVAL_DIR / "runs"
@@ -161,6 +162,7 @@ class Row:
     citations: list = field(default_factory=list)
     latency_ms: int = 0
     error: str | None = None
+    usage: dict | None = None
 
 
 def _cache_key(q: dict) -> str:
@@ -204,6 +206,7 @@ def run_end_to_end(assistant, questions: list[dict], judge: GeminiModel | None, 
             time.sleep(delay)
             continue
         row.answer, row.refused, row.latency_ms = r.answer, r.refused, r.latency_ms
+        row.usage = r.usage.to_dict()
         row.tools = [t.name for t in r.tool_calls]
         row.citations = [f"{c.doc_id} | {c.location}" for c in r.citations]
         if q["category"] != "unanswerable":
@@ -260,6 +263,20 @@ def summarize(rows: list[Row]) -> dict:
         "latency_p50_ms": int(statistics.median(lat)) if lat else None,
         "latency_p95_ms": int(lat[min(len(lat) - 1, int(len(lat) * 0.95))]) if lat else None,
     }
+    used = [r.usage for r in rows if r.usage and r.usage["cost_usd"] is not None]
+    if used:
+        n = len(used)
+        costs = sorted(u["cost_usd"] for u in used)
+        out["usage"] = {
+            "questions": n,
+            "cost_total_usd": round(sum(costs), 6),
+            "cost_mean_usd": round(sum(costs) / n, 6),
+            "cost_max_usd": round(costs[-1], 6),
+            "input_tokens_mean": round(sum(u["input_tokens"] for u in used) / n),
+            "output_tokens_mean": round(sum(u["output_tokens"] for u in used) / n),
+            "model_calls_mean": round(sum(u["model_calls"] for u in used) / n, 2),
+            "prices_checked": PRICES_CHECKED,
+        }
     by_cat = {}
     for cat in sorted({r.category for r in rows}):
         rs = [r for r in rows if r.category == cat]
@@ -282,7 +299,8 @@ def _pct(v: tuple | None) -> str:
 
 
 def write_report(settings: Settings, index: Index, questions, retrieval: list[dict], rows: list[Row] | None,
-                 summary: dict | None, complete: bool = True) -> Path:
+                 summary: dict | None, complete: bool = True, suffix: str = "",
+                 note: str | None = None) -> Path:
     now = datetime.now().strftime("%Y-%m-%d %H:%M")
     docs = len({c.doc_id for c in index.chunks})
     lines = [
@@ -332,6 +350,21 @@ def write_report(settings: Settings, index: Index, questions, retrieval: list[di
             f"| Expected tool called | {_pct(s['tool_selection'])} |",
             f"| Raw PII sent to the model | {_pct(s['pii_leaks'])} |",
             f"| Latency p50 / p95 | {s['latency_p50_ms']} ms / {s['latency_p95_ms']} ms |",
+        ]
+        if s.get("usage"):
+            u = s["usage"]
+            lines += [
+                f"| Tokens per question, mean | {u['input_tokens_mean']:,} in / {u['output_tokens_mean']:,} out, "
+                f"over {u['model_calls_mean']} model calls |",
+                f"| Estimated cost per question, mean / max | ${u['cost_mean_usd']:.5f} / ${u['cost_max_usd']:.5f} |",
+                f"| Estimated cost of all {u['questions']} questions | ${u['cost_total_usd']:.4f} |",
+                "",
+                f"Cost is an estimate at Google's paid rates, checked {u['prices_checked']}. The run itself used the "
+                "free tier. The judge model is not included.",
+            ]
+        if note:
+            lines += ["", f"Note: {note}"]
+        lines += [
             "",
             "### By category",
             "",
@@ -364,18 +397,31 @@ def write_report(settings: Settings, index: Index, questions, retrieval: list[di
     else:
         lines += ["", "## Answers", "", "Not run (no GEMINI_API_KEY, or `--retrieval-only`)."]
 
-    path = EVAL_DIR / "report.md"
+    path = EVAL_DIR / f"report{suffix}.md"
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
     return path
 
 
-def run(retrieval_only: bool = False, limit: int | None = None, delay: float = 4.0, fresh: bool = False) -> None:
+def run(retrieval_only: bool = False, limit: int | None = None, delay: float = 4.0, fresh: bool = False,
+        model: str | None = None, note: str | None = None) -> None:
+    """model: evaluate another model, for example the backup. Its results go to
+    files named after it, and the main results stay as they are.
+    note: a remark about this run, shown with the results."""
     settings = Settings.load()
+    suffix = ""
+    if model and model != settings.model:
+        suffix = f"-{model}"
+        # A model should not judge its own answers.
+        judge_name = settings.model if model == settings.judge_model else settings.judge_model
+        settings = replace(settings, model=model, judge_model=judge_name)
     questions = load_questions()
     if limit:
         questions = questions[:limit]
-    assistant = build(settings)
+    assistant = build(settings, fallback=False)
     index = assistant.index
+    if settings.api_key and not index.has_dense:
+        raise SystemExit("Embeddings are not available right now, so the results would describe the fallback search. "
+                         "Try again in a few minutes.")
 
     modes = ["bm25"] + (["dense", "hybrid"] if index.has_dense else [])
     retrieval = [retrieval_scores(index, questions, m) for m in modes]
@@ -391,11 +437,14 @@ def run(retrieval_only: bool = False, limit: int | None = None, delay: float = 4
             cache.unlink()
         rows, complete = run_end_to_end(assistant, questions, judge, delay, cache)
         summary = summarize(rows)
-        (EVAL_DIR / "results.json").write_text(
-            json.dumps({"summary": summary, "retrieval": retrieval, "rows": [r.__dict__ for r in rows]},
+        (EVAL_DIR / f"results{suffix}.json").write_text(
+            json.dumps({"generated": datetime.now().strftime("%Y-%m-%d"), "complete": complete,
+                        "model": settings.model, "judge_model": settings.judge_model,
+                        "embed_model": settings.embed_model, "questions": len(questions), "note": note,
+                        "summary": summary, "retrieval": retrieval, "rows": [r.__dict__ for r in rows]},
                        ensure_ascii=False, indent=2), encoding="utf-8")
     elif not settings.api_key:
         print("GEMINI_API_KEY is not set: only retrieval (BM25) was evaluated.")
 
-    path = write_report(settings, index, questions, retrieval, rows, summary, complete)
+    path = write_report(settings, index, questions, retrieval, rows, summary, complete, suffix, note)
     print(f"report written to {path.relative_to(ROOT)}")

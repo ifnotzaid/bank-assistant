@@ -10,7 +10,9 @@ from __future__ import annotations
 
 import hashlib
 import json
+import logging
 import math
+import time
 from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
@@ -22,6 +24,9 @@ from .ingest import Chunk
 from .text import tokenize
 
 RRF_K = 60
+EMBED_BATCH = 50
+EMBED_COOLDOWN = 60  # seconds to use keyword search after embeddings failed
+log = logging.getLogger(__name__)
 
 
 class Embedder(Protocol):
@@ -85,11 +90,16 @@ class EmbeddingCache:
 
 
 class Index:
-    def __init__(self, chunks: list[Chunk], embedder: Embedder | None = None, cache_path: Path | None = None):
+    def __init__(self, chunks: list[Chunk], embedder: Embedder | None = None, cache_path: Path | None = None,
+                 keyword_backup: bool = False):
+        """keyword_backup: when a question cannot be embedded, answer the search
+        with BM25 instead of failing. The evaluation leaves this off."""
         self.chunks = chunks
         self.by_id = {c.id: c for c in chunks}
         self.bm25 = BM25([tokenize(c.search_text) for c in chunks])
         self.embedder = embedder
+        self.keyword_backup = keyword_backup
+        self._embed_down_until = 0.0
         self.vectors: np.ndarray | None = None
         if embedder is not None and chunks:
             self.vectors = self._embed_corpus(embedder, cache_path)
@@ -98,9 +108,11 @@ class Index:
         cache = EmbeddingCache(cache_path)
         keys = [cache.key(embedder.name, c.search_text) for c in self.chunks]
         missing = [i for i, k in enumerate(keys) if k not in cache.data]
-        if missing:
-            vecs = embedder.embed_documents([self.chunks[i].search_text for i in missing])
-            for i, v in zip(missing, vecs):
+        for start in range(0, len(missing), EMBED_BATCH):
+            # Saved after every batch, so a rate limit does not lose finished work.
+            batch = missing[start:start + EMBED_BATCH]
+            vecs = embedder.embed_documents([self.chunks[i].search_text for i in batch])
+            for i, v in zip(batch, vecs):
                 cache.data[keys[i]] = [round(float(x), 6) for x in v]
             cache.save()
         mat = np.array([cache.data[k] for k in keys], dtype=np.float32)
@@ -121,7 +133,21 @@ class Index:
         """mode is "bm25", "dense" or "hybrid" (reciprocal rank fusion). The
         default is dense when an embedder is configured, otherwise BM25.
         Hybrid without an embedder is BM25."""
+        backup = mode is None and self.keyword_backup
         mode = mode or self.default_mode
+        query_vector = None
+        if mode in ("dense", "hybrid") and self.has_dense:
+            if backup and time.monotonic() < self._embed_down_until:
+                mode = "bm25"
+            else:
+                try:
+                    query_vector = self.embedder.embed_query(query)
+                except Exception as e:
+                    if not backup:
+                        raise
+                    log.warning("Embedding the question failed (%s). Using keyword search.", type(e).__name__)
+                    self._embed_down_until = time.monotonic() + EMBED_COOLDOWN
+                    mode = "bm25"
         allowed = np.array([doc_ids is None or c.doc_id in doc_ids for c in self.chunks])
         rankings: dict[str, list[int]] = {}
 
@@ -130,9 +156,8 @@ class Index:
             s[~allowed] = -1
             order = [i for i in np.argsort(-s) if s[i] > 0][:pool]
             rankings["bm25"] = order
-        if mode in ("dense", "hybrid") and self.has_dense:
-            q = self.embedder.embed_query(query)
-            q = q / np.linalg.norm(q)
+        if query_vector is not None:
+            q = query_vector / np.linalg.norm(query_vector)
             s = self.vectors @ q
             s[~allowed] = -2
             rankings["dense"] = [i for i in np.argsort(-s) if allowed[i]][:pool]
